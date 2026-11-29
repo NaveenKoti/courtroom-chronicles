@@ -16,7 +16,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
 
-## Season 1 (59 episodes so far)
+## Season 1 (60 episodes so far)
 
 Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with case notes, timelines and the law behind each one.
 
@@ -195,6 +195,9 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP059: The Governor's Midnight Report and the Floor Test Rule](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep059-the-governors-midnight-report-and-the-floor-test-rule/): After a state government was dismissed overnight without a legislative vote, a nine-judge Constitution Bench rewrote the limits of President's Rule.
   - Outcome: Proclamations in Karnataka, Meghalaya, and Nagaland declared unconstitutional (without restoring expired terms); December 1992 proclamations in four states upheld as valid measures to protect secularism.
   - Topics: Constitutional law, Federalism, Executive power, Judicial review
+- [EP060: Fourteen Years After Acquittal and the Birth of Constitutional Compensation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep060-fourteen-years-after-acquittal-and-the-birth-of/): Kept behind bars for more than fourteen years after a court acquitted him, a former prisoner won the Supreme Court's first constitutional tort damages.
+  - Outcome: Writ petition allowed with directions; State of Bihar ordered to pay 30,000 rupees in interim compensation within two weeks (in addition to 5,000 rupees already paid), without prejudice to a civil suit for full damages.
+  - Topics: Constitutional law, Human rights, Criminal procedure, Public law remedies
 
 ## Topics
 
@@ -203,10 +206,10 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 4 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 34 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 35 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 38 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 23 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 24 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 4 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 36 episodes
@@ -218,7 +221,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 17 episodes
 - [Gender justice](https://naveenkoti.github.io/courtroom-chronicles/topics/gender-justice/): 1 episode
 - [Human dignity](https://naveenkoti.github.io/courtroom-chronicles/topics/human-dignity/): 2 episodes
-- [Human rights](https://naveenkoti.github.io/courtroom-chronicles/topics/human-rights/): 1 episode
+- [Human rights](https://naveenkoti.github.io/courtroom-chronicles/topics/human-rights/): 2 episodes
 - [Information technology](https://naveenkoti.github.io/courtroom-chronicles/topics/information-technology/): 1 episode
 - [Judicial review](https://naveenkoti.github.io/courtroom-chronicles/topics/judicial-review/): 1 episode
 - [Malicious prosecution](https://naveenkoti.github.io/courtroom-chronicles/topics/malicious-prosecution/): 1 episode
@@ -228,6 +231,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
 - [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 4 episodes
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 1 episode
+- [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
 - [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 26 episodes
 - [Tort law](https://naveenkoti.github.io/courtroom-chronicles/topics/tort-law/): 1 episode
