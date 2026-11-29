@@ -1,0 +1,249 @@
+{
+  "id": "ep067",
+  "title": "The Vanished Police-Seized Gold and the Colonial Shield of Sovereign Immunity",
+  "hook": "When a head constable stole 103 tolas of seized gold from a police storeroom and fled across the border, could the State refuse to pay a single rupee?",
+  "topics": [
+    "Constitutional law",
+    "Criminal procedure",
+    "Fundamental rights",
+    "Property law"
+  ],
+  "laws": [
+    "Constitution of India, Article 300(1)",
+    "Code of Criminal Procedure, 1898, Sections 51, 54(1)(iv), 523, and 550",
+    "Indian Penal Code, 1860, Section 409",
+    "Uttar Pradesh Police Regulations, Chapter XIV, Regulations 165(5) and 166",
+    "Government of India Act, 1858, Section 65"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India (5-Judge Constitution Bench)"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "29 September 1964"
+    },
+    {
+      "label": "Seized Property",
+      "value": "103 tolas, 6 mashas, and 1 ratti of gold, plus over 2 maunds of silver"
+    },
+    {
+      "label": "Claim Amount",
+      "value": "Rs. 11,075-10-0 for the gold plus Rs. 355 in interest (Rs. 11,430-10-0 total)"
+    },
+    {
+      "label": "Key Provision",
+      "value": "Article 300(1) of the Constitution of India"
+    },
+    {
+      "label": "Outcome",
+      "value": "Appeal dismissed; State held immune despite gross police negligence"
+    }
+  ],
+  "summary": [
+    "Around midnight on 20 September 1947, a bullion merchant from Amritsar arrived in Meerut by train carrying gold and silver to sell in the local market. Three police constables stopped him in a bazaar, suspected the bullion was stolen, searched him, and locked him up at the local police station. Officers seized over 103 tolas of gold and more than two maunds of silver, placing the valuables in the station storeroom, known as the malkhana.",
+    "Although the merchant was released on bail the next day and eventually received his silver back on 26 October 1947, the gold had vanished. Investigators discovered that the head constable in charge of the storeroom had stolen the gold along with other valuables and fled across the border to Pakistan on 17 October 1947. Because the fugitive officer could not be arrested, the merchant's firm filed a civil suit against the State seeking compensation for the lost gold. A trial court ordered the State to pay, but the High Court reversed that decree.",
+    "When the appeal reached a five-judge Constitution Bench of the Supreme Court of India, the court first examined whether the police had been careless. Trial testimony showed that officers failed to weigh the gold, failed to prepare a proper inventory list, and failed to transfer the bullion to a locked box in the government treasury as required by police regulations. The bench ruled that the High Court had misread those rules and found the police guilty of gross negligence.",
+    "Despite proving gross negligence, the merchant's firm still lost on the decisive constitutional question under Article 300(1) of the Constitution of India. Because no Indian legislature had passed a law defining government liability for civil wrongs, known as torts, the court traced liability back to an 1858 colonial statute and an 1861 ruling that separated ordinary commercial tasks from sovereign powers. Because arresting a suspect and seizing property are statutory sovereign functions that only the State can authorise, the bench reluctantly held the State immune from paying damages and urged Parliament to reform the law."
+  ],
+  "timeline": [
+    {
+      "date": "1947-09-20",
+      "title": "Midnight Arrest and Bullion Seizure",
+      "text": "Police constables stop an Amritsar bullion merchant in Meerut on suspicion of possessing stolen property and seize over 103 tolas of gold and over 2 maunds of silver.",
+      "key": true
+    },
+    {
+      "date": "1947-09-21",
+      "title": "Release on Bail",
+      "text": "The merchant is released on bail by the magistrate and begins seeking the return of his seized bullion.",
+      "key": false
+    },
+    {
+      "date": "1947-10-17",
+      "title": "Theft by Head Constable",
+      "text": "The head constable in charge of the police storeroom steals the seized gold and other valuables and flees across the border without permission.",
+      "key": true
+    },
+    {
+      "date": "1947-10-26",
+      "title": "Silver Returned, Gold Missing",
+      "text": "A police officer returns the seized silver articles to the merchant, but the gold is missing from the storeroom.",
+      "key": false
+    },
+    {
+      "date": "1960-03-18",
+      "title": "High Court Reverses Trial Decree",
+      "text": "The High Court sets aside the trial court's compensation decree of Rs. 11,430-10-0, finding neither negligence nor State liability.",
+      "key": false
+    },
+    {
+      "date": "1964-09-29",
+      "title": "Supreme Court Dismisses Appeal",
+      "text": "A five-judge Constitution Bench finds gross police negligence but holds the State immune under Article 300(1) because arrest and seizure are sovereign powers.",
+      "key": true
+    },
+    {
+      "date": "1994-09-06",
+      "title": "Sovereign Immunity Narrowed",
+      "text": "In a later ruling involving seized fertiliser that spoiled in custody, the Supreme Court narrows sovereign immunity to core functions like defence, foreign affairs, and law and order.",
+      "key": true
+    }
+  ],
+  "judgment": {
+    "outcome": "Appeal dismissed; each party directed to bear its own costs.",
+    "points": [
+      "Police officers were guilty of gross negligence for failing to weigh the seized gold, record it properly, and deposit it in the government treasury as required by Uttar Pradesh Police Regulations 165(5) and 166.",
+      "Under Article 300(1) of the Constitution of India, in the absence of a statute, a State's civil liability for wrongful acts matches the pre-Independence liability of the Provinces and the East India Company under Section 65 of the Government of India Act, 1858.",
+      "Following the 1861 colonial distinction, the State is liable for negligence during ordinary non-sovereign tasks, such as driving a government vehicle from a repair workshop, but immune when officers exercise delegated sovereign powers.",
+      "Arresting a suspect without a warrant, conducting a search, and seizing suspected stolen property are statutory sovereign powers conferred exclusively by law, so the State could not be sued in tort for the resulting loss.",
+      "The bench expressed deep discomfort with leaving a citizen without a remedy and urged Indian legislatures to enact a modern tort liability law similar to the United Kingdom's Crown Proceedings Act, 1947."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Sovereign Immunity in Tort",
+      "meaning": "A legal doctrine shielding the State from civil lawsuits for damages when its officers cause harm while performing core sovereign functions authorised exclusively by law.",
+      "inThisCase": "Although police negligence caused the loss of the gold, the court held the State immune because arrest and property seizure are sovereign police powers."
+    },
+    {
+      "name": "Vicarious Liability of an Employer",
+      "latin": "Respondeat superior",
+      "meaning": "An employer is normally held legally responsible for wrongful or negligent acts committed by employees during the course of their employment.",
+      "inThisCase": "The court recognised that vicarious liability applies when public servants perform ordinary tasks, but carved out an exception when they exercise delegated sovereign powers."
+    },
+    {
+      "name": "Accountability Under Statutory Custody Rules",
+      "meaning": "When officers seize private property under statutory authority, they must strictly follow mandatory storage, inventory, and safekeeping regulations.",
+      "inThisCase": "The bench found gross negligence because police ignored mandatory regulations requiring high-value bullion to be weighed, logged, and locked in the government treasury."
+    },
+    {
+      "name": "Constitutional Tort Remedy",
+      "meaning": "A public law remedy allowing courts to award monetary compensation directly when State officials violate fundamental rights, bypassing traditional sovereign immunity.",
+      "inThisCase": "Decades after this 1964 ruling, Indian courts narrowed sovereign immunity and developed constitutional tort compensation for violations of life and personal liberty under Article 21."
+    }
+  ],
+  "takeaways": [
+    "Proving gross negligence by public officials is not enough to win a civil tort suit against the State if the court classifies the underlying duty as a sovereign power.",
+    "Article 300(1) of the Constitution of India linked State tort liability to colonial-era rules because Parliament never enacted a comprehensive government tort liability statute.",
+    "Later Supreme Court decisions sharply narrowed sovereign immunity, ensuring the State cannot use it as a shield in commercial, welfare, or fundamental rights cases."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "Constitution of India",
+        "section": "Article 300(1)",
+        "title": "Suits and proceedings",
+        "url": "https://indiankanoon.org/doc/1415462/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "Indian Penal Code, 1860",
+        "section": "Section 409",
+        "title": "Criminal breach of trust by public servant, or by banker, merchant or agent",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html"
+      },
+      "new": {
+        "act": "Bharatiya Nyaya Sanhita, 2023",
+        "section": "Section 316(5)",
+        "title": "Criminal breach of trust",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html"
+      },
+      "change": "Consolidated under the unified criminal breach of trust provision as sub-section (5)."
+    },
+    {
+      "old": {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "Section 41",
+        "title": "When police may arrest without warrant",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html"
+      },
+      "new": {
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "Section 35",
+        "title": "When police may arrest without warrant",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html"
+      },
+      "change": "Expanded with safeguards and notice-of-appearance rules for offences punishable up to seven years."
+    },
+    {
+      "old": {
+        "act": "Code of Criminal Procedure, 1973",
+        "section": "Section 102",
+        "title": "Power of police officer to seize certain property",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html"
+      },
+      "new": {
+        "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "section": "Section 106",
+        "title": "Power of police officer to seize certain property",
+        "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html"
+      },
+      "change": "Retained substantially in the same form under the new procedural code."
+    }
+  ],
+  "lawNote": "Because the arrest, seizure, and theft occurred in 1947—well before 1 July 2024—the old laws applied, specifically the Indian Penal Code, 1860, and the Code of Criminal Procedure, 1898 (under Sections 54(1)(iv) for arrest without warrant and 550 for property seizure, which later became Sections 41 and 102 of the Code of Criminal Procedure, 1973, and now correspond to Sections 35 and 106 of the Bharatiya Nagarik Suraksha Sanhita, 2023).",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 1964 (State Liability for Police Negligence)",
+      "url": "https://indiankanoon.org/doc/1199558/"
+    },
+    {
+      "label": "Judgment of the Supreme Court of India, 1994 (Narrowing Sovereign Immunity)",
+      "url": "https://indiankanoon.org/doc/1929784/"
+    },
+    {
+      "label": "Constitution of India — Article 300 (Suits and Proceedings)",
+      "url": "https://indiankanoon.org/doc/1415462/"
+    },
+    {
+      "label": "Bharatiya Nyaya Sanhita, 2023 — Official Concordance Table (NCRB Sankalan Portal)",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNS.html"
+    },
+    {
+      "label": "Bharatiya Nagarik Suraksha Sanhita, 2023 — Official Concordance Table (NCRB Sankalan Portal)",
+      "url": "https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html"
+    }
+  ],
+  "social": {
+    "hook": "Police seized 103 tolas of gold from a merchant, lost it to a fleeing constable, and refused to pay.",
+    "script": "Police seized 103 tolas of gold from a merchant, lost it to a fleeing constable, and refused to pay. In 1947, Meerut police arrested a bullion merchant at midnight and locked his gold and silver in the station storeroom. Weeks later, the silver came back, but the gold vanished after the head constable in charge fled across the border. The Supreme Court found the police grossly negligent for ignoring treasury safekeeping rules. Yet under Article 300(1), the court dismissed the merchant's claim because arrest and seizure are sovereign powers. Even while ruling for the State, the bench urged Parliament to reform this colonial rule. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "In 1947, police seized 103 tolas of gold from a merchant, failed to lock it in the treasury, and lost it when a head constable fled. The Supreme Court found gross negligence—yet awarded zero compensation under sovereign immunity.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#SovereignImmunity",
+      "#ConstitutionalLaw",
+      "#SupremeCourtOfIndia",
+      "#Article300",
+      "#LawOfTorts"
+    ],
+    "shortTitle": "Police Lost Seized Gold—Why the State Paid Nothing",
+    "carousel": [
+      {
+        "heading": "103 Tolas of Gold Vanished",
+        "text": "Police seized 103 tolas of gold from a merchant, lost it to a fleeing constable, and refused to pay."
+      },
+      {
+        "heading": "What Happened in 1947",
+        "text": "Meerut police arrested a bullion merchant at midnight, ignored treasury rules, and let a head constable steal the gold."
+      },
+      {
+        "heading": "The Constitutional Question",
+        "text": "Can a citizen sue the State for compensation when police lose seized property through gross negligence?"
+      },
+      {
+        "heading": "The Supreme Court Ruling",
+        "text": "The bench found gross negligence but dismissed the claim under Article 300(1), calling arrest and seizure sovereign powers."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It exposed a harsh colonial immunity shield that Indian courts later narrowed to protect citizens and fundamental rights."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
