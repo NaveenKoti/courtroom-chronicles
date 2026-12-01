@@ -537,8 +537,9 @@ def apple_embed(ln):
 
 
 # ---------- episode page ----------
-THEME_LABELS = {"murder": "Murder & forensic", "constitutional": "Constitutional & rights", "civil": "Civil & human drama",
-                "corporate": "Corporate & environment", "commercial": "Commercial & patent", "quirky": "Quirky, serious ruling"}
+THEME_LABELS = {"criminal": "Criminal & forensic", "constitutional": "Constitutional & rights", "civil": "Civil & human drama",
+                "family": "Family & personal law", "privacy": "Privacy & personal safety", "corporate": "Corporate & environment",
+                "commercial": "Commercial & patent", "quirky": "Quirky, serious ruling"}
 
 
 def fb_block(x, label=False):
