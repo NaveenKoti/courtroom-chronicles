@@ -493,7 +493,7 @@ def header(depth):
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
-<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)s#about">About</a></nav>
+<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)s#about">About</a></nav>
 </div></header>
 """ % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
 
@@ -945,6 +945,36 @@ def render_glossary():
     return "".join(out)
 
 
+# ---------- key rulings ----------
+def render_rulings():
+    url = BASE + "/key-rulings/"
+    eps = [x for x in sorted(episodes, key=lambda r: -r["n"]) if (x.get("judgment") or {}).get("points") or x.get("principles")]
+    desc = short("What the courts actually held: outcomes, key rulings and the principles applied in %d Indian cases, explained in plain English." % len(eps), 158)
+    out = [head("Key rulings and legal principles from Indian cases | " + site["title"], desc, url, 1)]
+    out.append("<body>\n" + header(1) + '<main id="main" class="wrap">\n')
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Key rulings</span></nav>\n' % esc(site["title"]))
+    out.append('<h1>Key rulings and principles</h1><p class="lead">What the court decided in each case, and the principles it applied, '
+               'in plain words. These are our summaries, not quotations from the judgments.</p>\n'
+               '<div class="tools"><label class="sr" for="lq">Filter rulings</label>'
+               '<input id="lq" type="search" placeholder="Filter (e.g. bail, negligence, Article 21)" autocomplete="off"></div>\n')
+    for x in eps:
+        j = x.get("judgment") or {}
+        out.append('<section class="sec lawgroup"><h2><a href="../episodes/%s/">EP%03d: %s</a></h2>' % (esc(x["slug"]), x["n"], esc(label_with_case(x))))
+        if j.get("outcome"):
+            out.append('<p><strong>Outcome:</strong> %s</p>' % esc(j["outcome"]))
+        out.append('<ul class="lawlist glosslist">')
+        for p in (j.get("points") or []):
+            out.append('<li data-s="%s"><span class="lt">%s</span></li>' % (esc(norm(p)), esc(p)))
+        for p in (x.get("principles") or []):
+            if p.get("name") and p.get("inThisCase"):
+                out.append('<li data-s="%s"><span class="ls">%s</span><span class="lt">%s</span></li>' % (
+                    esc(norm(p["name"] + " " + p["inThisCase"])), esc(p["name"]), esc(p["inThisCase"])))
+        out.append("</ul></section>\n")
+    out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
+    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
 # ---------- index ----------
 def season_chips():
     if len(SEASON_EPS) < 2:
@@ -1056,7 +1086,7 @@ def llms_text(full):
          "- [Apple Podcasts](%s)" % LINKS.get("apple", BASE + "/"), "- [YouTube](%s)" % LINKS.get("youtube", BASE + "/"),
          "- [RSS feed](%s)" % LINKS.get("rss", BASE + "/"), "", "## Site",
          "- [All episodes](%s/)" % BASE, "- [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](%s/laws/)" % BASE,
-         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
+         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Key rulings and principles](%s/key-rulings/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
     if FEEDBACK_URL:
         L += ["- [Feedback and questions](%s)" % FEEDBACK_URL]
     L.append("")
@@ -1123,6 +1153,7 @@ def main():
         write("topics/%s/index.html" % s, render_topic(t))
     write("laws/index.html", render_laws_index())
     write("glossary/index.html", render_glossary())
+    write("key-rulings/index.html", render_rulings())
     for s, p in PAGES.items():
         write("laws/%s/index.html" % s, render_prov(p))
     # remove share images that no longer match an episode
@@ -1136,7 +1167,7 @@ def main():
             fs = sorted(glob.glob("assets/og/%s-*.png" % x["id"]), key=os.path.getmtime)
             for f in fs[:-1]:
                 os.remove(f)
-    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None)]
+    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None), (BASE + "/key-rulings/", "0.7", None)]
     urls += [(ep_url(x), "0.8", (x.get("audio") or {}).get("date")) for x in episodes]
     urls += [("%s/laws/%s/" % (BASE, s), "0.6", None) for s in PAGES]
     urls += [("%s/topics/%s/" % (BASE, s), "0.6", None) for s in TOPICS]
