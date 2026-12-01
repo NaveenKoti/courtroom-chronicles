@@ -67,6 +67,7 @@ function publishNewEpisodes() {
 }
 
 function publishNewEpisodesLocked_() {
+  RUN_START_ = new Date().getTime();
   var c = cfg();
   var access = checkAccess_(c);
   if (access.indexOf('OK') !== 0) {
@@ -105,13 +106,26 @@ function ghFetch_(url, params) {
   throw last;
 }
 
+// Apps Script stops any run after 6 minutes. Stop at 4.5 minutes; the next run picks up the rest.
+var RUN_START_ = 0;
+function outOfTime_() { return new Date().getTime() - RUN_START_ > 270000; }
+
 function scanFolder_(folder, c, report) {
   var files = folder.getFiles();
+  var props = PropertiesService.getScriptProperties();
   while (files.hasNext()) {
     var f = files.next();
     if (/^ep\d{3}\.json$/i.test(f.getName())) {
+      if (outOfTime_()) { report.push('deferred ' + f.getName() + ' (time limit; next run)'); continue; }
       try {
-        report.push(publishEpisodeFile(f, c));
+        // Skip files whose Drive copy has not changed since they were last published successfully.
+        var text = f.getBlob().getDataAsString('UTF-8');
+        var digest = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8));
+        var key = 'pub_' + f.getId();
+        if (props.getProperty(key) === digest) { report.push('unchanged ' + f.getName()); continue; }
+        var result = publishEpisodeFile(f, c);
+        props.setProperty(key, digest);
+        report.push(result);
       } catch (e) {
         report.push('FAILED ' + f.getName() + ': ' + e.message);
       }
@@ -133,20 +147,27 @@ function publishEpisodeFile(file, c) {
 
   var api = 'https://api.github.com/repos/' + c.repo + '/contents/data/episodes/' + name;
   var headers = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
-  var body = JSON.stringify(ep, null, 2) + '\n';
+  var body = null;
 
   // Up to 3 attempts. Each attempt re-reads the file so it always writes against the current version.
   for (var attempt = 1; attempt <= 3; attempt++) {
     var cur = ghFetch_(api + '?ref=' + c.branch, { headers: headers, muteHttpExceptions: true });
     var sha = null;
+    // Start from the Drive copy, then keep any field GitHub has that Drive lacks (for example "theme" or the
+    // "social" block, which are set on GitHub). Without this, a publish silently deletes them.
+    var merged = ep;
     if (cur.getResponseCode() === 200) {
       var j = JSON.parse(cur.getContentText());
       sha = j.sha;
-      var old = Utilities.newBlob(Utilities.base64Decode(j.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
-      if (JSON.stringify(JSON.parse(old)) === JSON.stringify(ep)) return 'unchanged ' + name;
+      var old = JSON.parse(Utilities.newBlob(Utilities.base64Decode(j.content.replace(/\n/g, ''))).getDataAsString('UTF-8'));
+      merged = {};
+      Object.keys(old).forEach(function (k) { merged[k] = old[k]; });
+      Object.keys(ep).forEach(function (k) { merged[k] = ep[k]; });
+      if (JSON.stringify(old) === JSON.stringify(merged)) return 'unchanged ' + name;
     } else if (cur.getResponseCode() !== 404) {
       throw new Error('GitHub read failed: ' + cur.getContentText());
     }
+    body = JSON.stringify(merged, null, 2) + '\n';
 
     var payload = {
       message: (sha ? 'Update ' : 'Add ') + ep.id,
