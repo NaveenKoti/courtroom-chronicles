@@ -16,7 +16,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
 
-## Season 1 (60 episodes so far)
+## Season 1 (62 episodes so far)
 
 Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with case notes, timelines and the law behind each one.
 
@@ -198,6 +198,12 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP060: Fourteen Years After Acquittal and the Birth of Constitutional Compensation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep060-fourteen-years-after-acquittal-and-the-birth-of/): Kept behind bars for more than fourteen years after a court acquitted him, a former prisoner won the Supreme Court's first constitutional tort damages.
   - Outcome: Writ petition allowed with directions; State of Bihar ordered to pay 30,000 rupees in interim compensation within two weeks (in addition to 5,000 rupees already paid), without prejudice to a civil suit for full damages.
   - Topics: Constitutional law, Human rights, Criminal procedure, Public law remedies
+- [EP061: The Governor Who Became a Parliament and the End of Ordinance Raj](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep061-the-governor-who-became-a-parliament-and-the-end-of/): After a state kept hundreds of temporary emergency ordinances alive for up to fourteen years without a legislative vote, the Supreme Court struck down the practice as a fraud on the Constitution.
+  - Outcome: Writ petitions allowed; the Bihar Intermediate Education Council Ordinance, 1983 struck down as unconstitutional and void, with 10,000 rupees in costs awarded to the first petitioner.
+  - Topics: Constitutional law, Executive power, Separation of powers, Public interest litigation
+- [EP062: The Rain on the Footpath and the Right to Livelihood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep062-the-rain-on-the-footpath-and-the-right-to-livelihood/): When monsoon bulldozers tore down roadside shelters in Bombay, the Supreme Court held that stripping away a person's livelihood deprives them of life itself.
+  - Outcome: Writ petitions disposed of with directions; right to livelihood affirmed under Article 21, Section 314 of the Bombay Municipal Corporation Act upheld as discretionary rather than arbitrary, and evictions stayed until October 31, 1985.
+  - Topics: Constitutional law, Fundamental rights, Natural justice, Property law
 
 ## Topics
 
@@ -206,34 +212,35 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 4 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 35 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 37 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 38 episodes
 - [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 24 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 4 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 36 episodes
-- [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 1 episode
+- [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 4 episodes
 - [Federalism](https://naveenkoti.github.io/courtroom-chronicles/topics/federalism/): 1 episode
 - [Forensic science](https://naveenkoti.github.io/courtroom-chronicles/topics/forensic-science/): 3 episodes
 - [Freedom of speech](https://naveenkoti.github.io/courtroom-chronicles/topics/freedom-of-speech/): 1 episode
-- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 17 episodes
+- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 18 episodes
 - [Gender justice](https://naveenkoti.github.io/courtroom-chronicles/topics/gender-justice/): 1 episode
 - [Human dignity](https://naveenkoti.github.io/courtroom-chronicles/topics/human-dignity/): 2 episodes
 - [Human rights](https://naveenkoti.github.io/courtroom-chronicles/topics/human-rights/): 2 episodes
 - [Information technology](https://naveenkoti.github.io/courtroom-chronicles/topics/information-technology/): 1 episode
 - [Judicial review](https://naveenkoti.github.io/courtroom-chronicles/topics/judicial-review/): 1 episode
 - [Malicious prosecution](https://naveenkoti.github.io/courtroom-chronicles/topics/malicious-prosecution/): 1 episode
-- [Natural justice](https://naveenkoti.github.io/courtroom-chronicles/topics/natural-justice/): 13 episodes
+- [Natural justice](https://naveenkoti.github.io/courtroom-chronicles/topics/natural-justice/): 14 episodes
 - [Personal law](https://naveenkoti.github.io/courtroom-chronicles/topics/personal-law/): 1 episode
 - [Privacy](https://naveenkoti.github.io/courtroom-chronicles/topics/privacy/): 5 episodes
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
-- [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 4 episodes
-- [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 1 episode
+- [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 5 episodes
+- [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
 - [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 26 episodes
+- [Separation of powers](https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/): 1 episode
 - [Tort law](https://naveenkoti.github.io/courtroom-chronicles/topics/tort-law/): 1 episode
 
 ## Laws covered
@@ -241,6 +248,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 136 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-136/)
 - [Article 14 Constitution (now Article 14 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-14/)
 - [Article 142 Constitution (now Article 142 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-142/)
+- [Article 19 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19/)
 - [Article 19(1)(a) Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19-1-a/)
 - [Article 21 Constitution (now Article 21 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-21/)
 - [Article 32 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-32/)
@@ -264,6 +272,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Section 9 Evidence Act (now Section 7 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-9/)
 - [Section 120B IPC (now Section 61 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-120b/)
 - [Section 121 IPC (now Section 147 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-121/)
+- [Section 166 IPC (now Section 198 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-166/)
 - [Section 201 IPC (now Section 238 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-201/)
 - [Section 300 IPC (now Section 101 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-300/)
 - [Section 302 IPC (now Section 103 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-302/)
