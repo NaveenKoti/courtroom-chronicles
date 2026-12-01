@@ -19,7 +19,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
 
-## Season 1 (62 episodes so far)
+## Season 1 (63 episodes so far)
 
 Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with case notes, timelines and the law behind each one.
 
@@ -86,6 +86,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP060: Fourteen Years After Acquittal and the Birth of Constitutional Compensation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep060-fourteen-years-after-acquittal-and-the-birth-of/): Kept behind bars for more than fourteen years after a court acquitted him, a former prisoner won the Supreme Court's first constitutional tort damages.
 - [EP061: The Governor Who Became a Parliament and the End of Ordinance Raj](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep061-the-governor-who-became-a-parliament-and-the-end-of/): After a state kept hundreds of temporary emergency ordinances alive for up to fourteen years without a legislative vote, the Supreme Court struck down the…
 - [EP062: The Rain on the Footpath and the Right to Livelihood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep062-the-rain-on-the-footpath-and-the-right-to-livelihood/): When monsoon bulldozers tore down roadside shelters in Bombay, the Supreme Court held that stripping away a person's livelihood deprives them of life itself.
+- [EP063: The Eleven Commandments of the Lock-Up and Custodial Accountability](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep063-the-eleven-commandments-of-the-lock-up-and-custodial/): Prompted by a lawyer's letter about unexplained deaths in police lock-ups, the Supreme Court issued eleven mandatory arrest rules backed by contempt.
 
 ## Topics
 
@@ -94,10 +95,10 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 4 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 37 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 38 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
-- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 38 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 24 episodes
+- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 39 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 25 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 4 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 36 episodes
@@ -106,7 +107,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Federalism](https://naveenkoti.github.io/courtroom-chronicles/topics/federalism/): 1 episode
 - [Forensic science](https://naveenkoti.github.io/courtroom-chronicles/topics/forensic-science/): 3 episodes
 - [Freedom of speech](https://naveenkoti.github.io/courtroom-chronicles/topics/freedom-of-speech/): 1 episode
-- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 18 episodes
+- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 19 episodes
 - [Gender justice](https://naveenkoti.github.io/courtroom-chronicles/topics/gender-justice/): 1 episode
 - [Human dignity](https://naveenkoti.github.io/courtroom-chronicles/topics/human-dignity/): 2 episodes
 - [Human rights](https://naveenkoti.github.io/courtroom-chronicles/topics/human-rights/): 2 episodes
@@ -133,6 +134,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 19 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19/)
 - [Article 19(1)(a) Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19-1-a/)
 - [Article 21 Constitution (now Article 21 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-21/)
+- [Article 22 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-22/)
 - [Article 32 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-32/)
 - [Section 125 CrPC (now Section 144 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-125/)
 - [Section 133 CrPC (now Section 152 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-133/)
@@ -161,6 +163,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Section 304 IPC (now Section 105 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-304/)
 - [Section 304A IPC (now Section 106 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-304a/)
 - [Section 307 IPC (now Section 109 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-307/)
+- [Section 330 IPC (now Section 118 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-330/)
 - [Section 336 IPC (now Section 125 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-336/)
 - [Section 34 IPC (now Section 3(5) BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-34/)
 - [Section 498A IPC (now Section 85 BNS)](https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-498a/)
