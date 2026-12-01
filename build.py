@@ -493,7 +493,7 @@ def header(depth):
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
-<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)s#about">About</a></nav>
+<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)s#about">About</a></nav>
 </div></header>
 """ % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
 
@@ -882,6 +882,69 @@ def render_laws_index():
     return "".join(out)
 
 
+# ---------- glossary ----------
+def glossary_entries():
+    """Plain-English terms collected from every episode's 'principles', plus optional data/glossary.json extras."""
+    ents = {}
+    for x in episodes:
+        for p in (x.get("principles") or []):
+            name = (p.get("name") or "").strip()
+            meaning = (p.get("meaning") or "").strip()
+            if not name or not meaning:
+                continue
+            k = norm(name)
+            e = ents.setdefault(k, {"name": name, "latin": "", "meaning": meaning, "eps": []})
+            if p.get("latin") and not e["latin"]:
+                e["latin"] = p["latin"].strip()
+            if len(meaning) > len(e["meaning"]) and len(meaning) < 400:
+                e["meaning"] = meaning
+            if all(r["n"] != x["n"] for r in e["eps"]):
+                e["eps"].append({"n": x["n"], "slug": x["slug"]})
+    extra = os.path.join("data", "glossary.json")
+    if os.path.isfile(extra):
+        try:
+            for it in json.load(open(extra, encoding="utf-8")):
+                k = norm(it.get("name", ""))
+                if k and it.get("meaning"):
+                    e = ents.setdefault(k, {"name": it["name"], "latin": it.get("latin", ""), "meaning": it["meaning"], "eps": []})
+                    e["meaning"] = it["meaning"]
+                    e["latin"] = it.get("latin", e["latin"])
+        except Exception as ex:
+            print("glossary.json skipped:", ex)
+    return sorted(ents.values(), key=lambda e: e["name"].lower())
+
+
+def render_glossary():
+    url = BASE + "/glossary/"
+    ents = glossary_entries()
+    desc = short("Plain-English meanings of %d legal terms and principles from Indian court cases, with the episodes where each one mattered." % len(ents), 158)
+    out = [head("Legal terms in plain English: Indian law glossary | " + site["title"], desc, url, 1,
+                extra=jsonld({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Courtroom Chronicles legal glossary",
+                              "url": url, "hasDefinedTerm": [{"@type": "DefinedTerm", "name": e["name"], "description": e["meaning"]} for e in ents]}))]
+    out.append("<body>\n" + header(1) + '<main id="main" class="wrap">\n')
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Glossary</span></nav>\n' % esc(site["title"]))
+    out.append('<h1>Legal terms in plain English</h1><p class="lead">%d terms and principles from the cases, each explained in everyday words '
+               'with the episodes where it mattered.</p>\n'
+               '<div class="tools"><label class="sr" for="lq">Filter terms</label>'
+               '<input id="lq" type="search" placeholder="Filter (e.g. bail, evidence, immunity)" autocomplete="off"></div>\n' % len(ents))
+    groups = {}
+    for e in ents:
+        L = e["name"][:1].upper()
+        groups.setdefault(L if L.isalpha() else "#", []).append(e)
+    for L in sorted(groups):
+        out.append('<section class="sec lawgroup"><h2>%s</h2><ul class="lawlist glosslist">' % esc(L))
+        for e in groups[L]:
+            eps = ", ".join('<a href="../episodes/%s/">EP%03d</a>' % (esc(r["slug"]), r["n"]) for r in sorted(e["eps"], key=lambda r: r["n"])[:6])
+            lat = (' <em class="lat">(%s)</em>' % esc(e["latin"])) if e["latin"] else ""
+            out.append('<li data-s="%s"><span class="ls">%s%s</span><span class="lt">%s</span><span class="lc">%s</span></li>' % (
+                esc(norm(e["name"] + " " + e["latin"] + " " + e["meaning"])), esc(e["name"]), lat, esc(e["meaning"]),
+                ("Seen in " + eps) if eps else ""))
+        out.append("</ul></section>\n")
+    out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
+    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
 # ---------- index ----------
 def season_chips():
     if len(SEASON_EPS) < 2:
@@ -993,7 +1056,7 @@ def llms_text(full):
          "- [Apple Podcasts](%s)" % LINKS.get("apple", BASE + "/"), "- [YouTube](%s)" % LINKS.get("youtube", BASE + "/"),
          "- [RSS feed](%s)" % LINKS.get("rss", BASE + "/"), "", "## Site",
          "- [All episodes](%s/)" % BASE, "- [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](%s/laws/)" % BASE,
-         "- [Sitemap](%s/sitemap.xml)" % BASE]
+         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
     if FEEDBACK_URL:
         L += ["- [Feedback and questions](%s)" % FEEDBACK_URL]
     L.append("")
@@ -1059,6 +1122,7 @@ def main():
     for s, t in TOPICS.items():
         write("topics/%s/index.html" % s, render_topic(t))
     write("laws/index.html", render_laws_index())
+    write("glossary/index.html", render_glossary())
     for s, p in PAGES.items():
         write("laws/%s/index.html" % s, render_prov(p))
     # remove share images that no longer match an episode
@@ -1072,7 +1136,7 @@ def main():
             fs = sorted(glob.glob("assets/og/%s-*.png" % x["id"]), key=os.path.getmtime)
             for f in fs[:-1]:
                 os.remove(f)
-    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None)]
+    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None)]
     urls += [(ep_url(x), "0.8", (x.get("audio") or {}).get("date")) for x in episodes]
     urls += [("%s/laws/%s/" % (BASE, s), "0.6", None) for s in PAGES]
     urls += [("%s/topics/%s/" % (BASE, s), "0.6", None) for s in TOPICS]
