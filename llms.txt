@@ -15,6 +15,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](https://naveenkoti.github.io/courtroom-chronicles/laws/)
 - [Glossary: legal terms in plain English](https://naveenkoti.github.io/courtroom-chronicles/glossary/)
 - [Key rulings and principles](https://naveenkoti.github.io/courtroom-chronicles/key-rulings/)
+- [Case files and study packs (PDF)](https://naveenkoti.github.io/courtroom-chronicles/case-files/)
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
 
