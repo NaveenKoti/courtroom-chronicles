@@ -504,7 +504,7 @@ def footer(extra_disclaimer=""):
 <p class="disc">%s</p>
 <p class="small">© %s %s. Case notes are drawn from public court records.%s</p>
 </div></footer>
-%s""" % (platform_links(LINKS, plain=True), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
+%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
          " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "",
          ('<a class="fab" id="feedback" href="%s" target="_blank" rel="noopener" aria-label="Send feedback or ask a question">'
           '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" '
