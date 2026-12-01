@@ -1,0 +1,14 @@
+[
+  {"slug": "pack-constitutional-10", "title": "Constitutional Law Pack: 10 landmark cases",
+   "blurb": "The ten most recent constitutional cases: fundamental rights, basic structure, privacy and due process.",
+   "picks": [{"topic": "Constitutional law", "count": 10}]},
+  {"slug": "pack-criminal-evidence-10", "title": "Criminal Law and Evidence Pack: 10 cases",
+   "blurb": "Ten recent criminal trials where proof, procedure and evidence decided the outcome.",
+   "picks": [{"topic": "Criminal law", "count": 5}, {"topic": "Evidence", "count": 5}]},
+  {"slug": "pack-constitutional-and-quirky-10", "title": "Constitution and Curiosities Pack: 5 + 5",
+   "blurb": "Five constitutional cases and five of the stranger, more surprising cases from the show.",
+   "picks": [{"topic": "Constitutional law", "count": 5}, {"theme": "quirky", "count": 5}]},
+  {"slug": "pack-mixed-10", "title": "Mixed Pack: the 10 newest case files",
+   "blurb": "A cross-section of the newest cases across every area of law, always the latest ten.",
+   "picks": [{"count": 10}]}
+]

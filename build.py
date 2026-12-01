@@ -493,7 +493,7 @@ def header(depth):
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
-<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)s#about">About</a></nav>
+<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
 </div></header>
 """ % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
 
@@ -992,6 +992,43 @@ def render_rulings():
     return "".join(out)
 
 
+# ---------- case files and packs ----------
+def render_casefiles(cf):
+    url = BASE + "/case-files/"
+    cases, packs = cf["cases"], cf["packs"]
+    desc = short("Downloadable PDF case files and study packs of Indian court cases: timeline, ruling, principles, old and new law and sources.", 158)
+    out = [head("Case files and study packs (PDF) | " + site["title"], desc, url, 1)]
+    out.append("<body>\n" + header(1) + '<main id="main" class="wrap">\n')
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Case files</span></nav>\n' % esc(site["title"]))
+    out.append('<h1>Case files and study packs</h1><p class="lead">Revision-ready PDFs built from the episodes: facts, timeline, what the court decided, '
+               'principles in plain English, old and new law, and links to the sources. They update on their own when a new episode is published.</p>\n')
+    if not cases:
+        out.append("<p>Case files are being prepared.</p>")
+    if packs:
+        out.append('<section class="sec"><h2>Study packs</h2><ul class="cards">')
+        for p in packs:
+            pk = p["pack"]
+            eps = ", ".join("EP%03d" % x["n"] for x in sorted(p["cases"], key=lambda r: r["n"]))
+            out.append('<li class="card"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
+                       '<p class="meta"><a class="btn" href="../%s" download>Download PDF (%d KB)</a></p></li>' % (
+                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(p["file"]), p["kb"]))
+        out.append("</ul></section>\n")
+    if cases:
+        out.append('<section class="sec"><h2>Individual case files</h2>'
+                   '<div class="tools"><label class="sr" for="lq">Filter case files</label>'
+                   '<input id="lq" type="search" placeholder="Filter (e.g. privacy, bail, evidence)" autocomplete="off"></div>'
+                   '<ul class="lawlist glosslist">')
+        for c in cases:
+            x = c["x"]
+            out.append('<li data-s="%s"><span class="ls"><a href="../episodes/%s/">EP%03d</a></span><span class="lt">%s</span>'
+                       '<span class="lc"><a href="../%s" download>PDF (%d KB)</a></span></li>' % (
+                           esc(norm(x["title"] + " " + " ".join(x.get("topics", [])))), esc(x["slug"]), x["n"], esc(label_with_case(x)), esc(c["file"]), c["kb"]))
+        out.append("</ul></section>\n")
+    out.append('<p class="note">%s Sources in each file are links to public judgments and official texts; check details against the original judgment before relying on them.</p></main>\n' % esc(site.get("disclaimer", "")))
+    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
 # ---------- index ----------
 def season_chips():
     if len(SEASON_EPS) < 2:
@@ -1103,7 +1140,7 @@ def llms_text(full):
          "- [Apple Podcasts](%s)" % LINKS.get("apple", BASE + "/"), "- [YouTube](%s)" % LINKS.get("youtube", BASE + "/"),
          "- [RSS feed](%s)" % LINKS.get("rss", BASE + "/"), "", "## Site",
          "- [All episodes](%s/)" % BASE, "- [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](%s/laws/)" % BASE,
-         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Key rulings and principles](%s/key-rulings/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
+         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Key rulings and principles](%s/key-rulings/)" % BASE, "- [Case files and study packs (PDF)](%s/case-files/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
     if FEEDBACK_URL:
         L += ["- [Feedback and questions](%s)" % FEEDBACK_URL]
     L.append("")
@@ -1139,6 +1176,9 @@ def llms_text(full):
     return "\n".join(L)
 
 
+import casefiles
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -1171,6 +1211,8 @@ def main():
     write("laws/index.html", render_laws_index())
     write("glossary/index.html", render_glossary())
     write("key-rulings/index.html", render_rulings())
+    CF = casefiles.build(episodes, site)
+    write("case-files/index.html", render_casefiles(CF))
     for s, p in PAGES.items():
         write("laws/%s/index.html" % s, render_prov(p))
     # remove share images that no longer match an episode
@@ -1184,7 +1226,7 @@ def main():
             fs = sorted(glob.glob("assets/og/%s-*.png" % x["id"]), key=os.path.getmtime)
             for f in fs[:-1]:
                 os.remove(f)
-    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None), (BASE + "/key-rulings/", "0.7", None)]
+    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None), (BASE + "/key-rulings/", "0.7", None), (BASE + "/case-files/", "0.8", None)]
     urls += [(ep_url(x), "0.8", (x.get("audio") or {}).get("date")) for x in episodes]
     urls += [("%s/laws/%s/" % (BASE, s), "0.6", None) for s in PAGES]
     urls += [("%s/topics/%s/" % (BASE, s), "0.6", None) for s in TOPICS]

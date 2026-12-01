@@ -10,6 +10,9 @@ on:
       - "fetch_youtube.py"
       - "site.json"
       - "build.py"
+      - "casefiles.py"
+      - "data/packs.json"
+      - "data/themes.json"
       - "assets/style.css"
       - "assets/app.js"
   schedule:
@@ -35,8 +38,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Pillow (share images)
-        run: pip install pillow
+      - name: Install Pillow (share images) and ReportLab (PDF case files)
+        run: pip install pillow reportlab
 
       - name: Refresh audio links from the RSS feed
         run: python3 fetch_audio.py || true
