@@ -545,6 +545,7 @@ def player_block(x):
              % (esc(norm(x["title"])), x["n"], esc(LINKS.get("rss") or ""), esc(ln.get("spotifyShowId") or ""),
                 esc(apple_embed(ln)), esc(x["id"]))]
     parts.append('<h2>Listen</h2>')
+    parts.append('<p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p>')
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
     parts.append('<div class="pbar"><span class="pstat" aria-live="polite"></span>'
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1×</button></div>')
@@ -975,7 +976,7 @@ def render_index():
         out.append('<section class="wrap" id="laws"><h2>Browse by law</h2><p>Jump to a provision and see the old and new law with the cases behind it.</p>'
                    '<p class="chips">%s<a class="chip" href="laws/">All provisions →</a></p></section>\n' % "".join(
                        '<a class="chip" href="laws/%s/">%s</a>' % (esc(p["slug"]), esc("%s %s" % (p["section"], ACT_SHORT.get(p["code"], "")))) for p in top))
-    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p></section>\n</main>\n' % esc(site["about"]))
+    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p><p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p></section>\n</main>\n' % esc(site["about"]))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
