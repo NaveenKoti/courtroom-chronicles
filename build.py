@@ -191,6 +191,7 @@ def season_url(num):
 
 
 # Analytics and feedback (both optional, set in site.json). Values are validated before use.
+SUPPORT_URL = safe_url(str((site.get("support") or {}).get("url", "")).strip()) or ""
 _ga = str((site.get("analytics") or {}).get("gaMeasurementId", "")).strip()
 GA_ID = _ga if re.match(r"^G-[A-Z0-9]{6,14}$", _ga) else ""
 _fb = str(site.get("feedbackFormUrl", "")).strip()
@@ -504,7 +505,7 @@ def footer(extra_disclaimer=""):
 <p class="disc">%s</p>
 <p class="small">© %s %s. Case notes are drawn from public court records.%s</p>
 </div></footer>
-%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
+%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Support the show</a>' % esc(SUPPORT_URL) if SUPPORT_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
          " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "",
          ('<a class="fab" id="feedback" href="%s" target="_blank" rel="noopener" aria-label="Send feedback or ask a question">'
           '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" '

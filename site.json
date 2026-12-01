@@ -49,5 +49,9 @@
       "region": "IN",
       "placename": "India"
     }
+  },
+  "support": {
+    "url": "",
+    "note": "Paste your tip jar link (Razorpay Payment Page, UPI page, etc). The footer shows 'Support the show' once this is filled."
   }
 }
