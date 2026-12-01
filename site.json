@@ -53,5 +53,9 @@
   "support": {
     "url": "",
     "note": "Paste your tip jar link (Razorpay Payment Page, UPI page, etc). The footer shows 'Support the show' once this is filled."
+  },
+  "caseFiles": {
+    "pdfEnabled": false,
+    "note": "Set pdfEnabled to true only when the store is ready to charge for PDFs."
   }
 }

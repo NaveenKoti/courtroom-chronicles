@@ -537,6 +537,10 @@ def apple_embed(ln):
 
 
 # ---------- episode page ----------
+THEME_LABELS = {"murder": "Murder & forensic", "constitutional": "Constitutional & rights", "civil": "Civil & human drama",
+                "corporate": "Corporate & environment", "commercial": "Commercial & patent", "quirky": "Quirky, serious ruling"}
+
+
 def fb_block(x, label=False):
     """Like / dislike buttons. Hidden until app.js runs; the choice is kept in localStorage and sent to Google Analytics."""
     return ('<div class="fb" data-ep="%s" data-n="%d" hidden>%s'
@@ -560,6 +564,7 @@ def player_block(x):
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1×</button></div>')
     parts.append('<div class="embed" hidden></div>')
     parts.append('<div class="btns">%s</div>' % platform_links(ln))
+    parts.append(fb_block(x, True))
     parts.append('<noscript><p class="small">Turn on JavaScript to play here, or use the links above.</p></noscript></section>')
     return "".join(parts)
 
@@ -685,7 +690,6 @@ def render_episode(x, prev, nxt):
         out.append('<aside class="verdict"><strong>The decision in one line</strong><p>%s</p></aside>\n' % esc(x["judgment"]["outcome"]))
 
     out.append(player_block(x) + "\n")
-    out.append(fb_block(x, True) + "\n")
     share_text = "%s: %s" % (x["title"], url)
     out.append('<p class="share"><a class="btn ghost" rel="noopener" target="_blank" href="https://wa.me/?text=%s">Share on WhatsApp</a>'
                '<button type="button" class="btn ghost" data-copy="%s">Copy link</button>'
@@ -1001,8 +1005,9 @@ def render_casefiles(cf):
     out = [head("Case files and study packs (PDF) | " + site["title"], desc, url, 1)]
     out.append("<body>\n" + header(1) + '<main id="main" class="wrap">\n')
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Case files</span></nav>\n' % esc(site["title"]))
-    out.append('<h1>Case files and study packs</h1><p class="lead">Revision-ready PDFs built from the episodes: facts, timeline, what the court decided, '
-               'principles in plain English, old and new law, and links to the sources. They update on their own when a new episode is published.</p>\n')
+    out.append('<h1>Case files and study packs</h1><p class="lead">Each case file sets out the facts, timeline, what the court decided, the principles in plain English, '
+               'old and new law, and sources. Study packs group cases for revision. Both update on their own when a new episode is published. '
+               'Downloads will be available in the store.</p>\n')
     if not cases:
         out.append("<p>Case files are being prepared.</p>")
     if packs:
@@ -1011,8 +1016,8 @@ def render_casefiles(cf):
             pk = p["pack"]
             eps = ", ".join("EP%03d" % x["n"] for x in sorted(p["cases"], key=lambda r: r["n"]))
             out.append('<li class="card"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
-                       '<p class="meta"><a class="btn" href="../%s" download>Download PDF (%d KB)</a></p></li>' % (
-                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(p["file"]), p["kb"]))
+                       '<p class="meta">Available in the store once it opens.</p></li>' % (
+                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps)))
         out.append("</ul></section>\n")
     if cases:
         out.append('<section class="sec"><h2>Individual case files</h2>'
@@ -1022,8 +1027,9 @@ def render_casefiles(cf):
         for c in cases:
             x = c["x"]
             out.append('<li data-s="%s"><span class="ls"><a href="../episodes/%s/">EP%03d</a></span><span class="lt">%s</span>'
-                       '<span class="lc"><a href="../%s" download>PDF (%d KB)</a></span></li>' % (
-                           esc(norm(x["title"] + " " + " ".join(x.get("topics", [])))), esc(x["slug"]), x["n"], esc(label_with_case(x)), esc(c["file"]), c["kb"]))
+                       '<span class="lc">%s</span></li>' % (
+                           esc(norm(x["title"] + " " + " ".join(x.get("topics", [])) + " " + (x.get("theme") or ""))), esc(x["slug"]), x["n"], esc(label_with_case(x)),
+                           esc(THEME_LABELS.get(x.get("theme"), ""))))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s Sources in each file are links to public judgments and official texts; check details against the original judgment before relying on them.</p></main>\n' % esc(site.get("disclaimer", "")))
     out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
@@ -1097,8 +1103,14 @@ def render_index():
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
                '<input id="q" type="search" placeholder="Search cases, laws, topics (e.g. dying declaration, section 302, DNA)" autocomplete="off">'
                '<label class="sr" for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>'
-               '%s<p class="chips" id="topics">%s</p><p class="small" id="count" aria-live="polite">%d episodes</p>'
+               '<details class="filters"><summary>Filter by theme, topic or season</summary>'
+               '<p class="small">Theme</p><p class="chips" id="themes">%s</p>'
+               '<p class="small">Season</p>%s'
+               '<p class="small">Topic</p><p class="chips" id="topics">%s</p></details>'
+               '<p class="small" id="count" aria-live="polite">%d episodes</p>'
                '<ul class="cards" id="list">\n' % (
+                   '<button type="button" class="chip on" data-th="">All themes</button>' + "".join(
+                       '<button type="button" class="chip" data-th="%s">%s</button>' % (k, esc(v)) for k, v in THEME_LABELS.items()),
                    season_chips(),
                    '<button type="button" class="chip on" data-t="">All</button>' + "".join(
                        '<button type="button" class="chip" data-t="%s">%s</button>' % (esc(t.lower()), esc(t)) for t in topics_all), n))
@@ -1110,10 +1122,10 @@ def render_index():
                                                 (m.get("new") or {}).get("section", "")) for m in x.get("lawMapping", [])),
                          " ".join(x.get("summary", [])[:1])])
         meta = " · ".join(v for v in (x.get("caseName"), fact(x, "Court"), fact(x, "Year")) if v)
-        out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-season="%d"><a href="episodes/%s/">%s'
-                   '<span class="num">EP%03d</span> <span class="sbadge">S%d · E%d</span><h3>%s</h3></a><p>%s</p><p class="meta">%s</p>%s</li>\n' % (
-                       x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
-                       x["season"], x["sep"], esc(x["title"]), esc(short(outcome(x), 150)), esc(meta), fb_block(x)))
+        out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-th="%s" data-season="%d"><a href="episodes/%s/">%s'
+                   '<span class="num">EP%03d</span> <span class="sbadge">S%d · E%d</span><h3>%s</h3></a><p>%s</p><p class="meta">%s%s</p>%s</li>\n' % (
+                       x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
+                       x["season"], x["sep"], esc(x["title"]), esc(short(outcome(x), 150)), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", fb_block(x)))
     out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p></section>\n')
     if TOPICS:
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
@@ -1124,7 +1136,7 @@ def render_index():
         out.append('<section class="wrap" id="laws"><h2>Browse by law</h2><p>Jump to a provision and see the old and new law with the cases behind it.</p>'
                    '<p class="chips">%s<a class="chip" href="laws/">All provisions →</a></p></section>\n' % "".join(
                        '<a class="chip" href="laws/%s/">%s</a>' % (esc(p["slug"]), esc("%s %s" % (p["section"], ACT_SHORT.get(p["code"], "")))) for p in top))
-    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p><p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p></section>\n</main>\n' % esc(site["about"]))
+    out.append('<section class="wrap" id="casefiles"><h2>Case files and study packs</h2><p>Each case has a revision-ready file with the facts, timeline, ruling, principles and sources. Study packs group ten cases by subject.</p><p class="chips"><a class="chip" href="case-files/">Browse case files and packs →</a></p></section>\n<section class="wrap" id="about"><h2>About</h2><p>%s</p><p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p></section>\n</main>\n' % esc(site["about"]))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
@@ -1212,7 +1224,7 @@ def main():
     write("laws/index.html", render_laws_index())
     write("glossary/index.html", render_glossary())
     write("key-rulings/index.html", render_rulings())
-    CF = casefiles.build(episodes, site)
+    CF = casefiles.build(episodes, site, pdf=bool((site.get("caseFiles") or {}).get("pdfEnabled")))
     write("case-files/index.html", render_casefiles(CF))
     for s, p in PAGES.items():
         write("laws/%s/index.html" % s, render_prov(p))

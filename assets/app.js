@@ -44,17 +44,19 @@
     var q = document.getElementById("q"), sort = document.getElementById("sort"), cnt = document.getElementById("count"),
         none = document.getElementById("none"), chips = document.querySelectorAll("#topics .chip"),
         cards = Array.prototype.slice.call(list.children), topic = "", season = "",
-        seasonChips = document.querySelectorAll("#seasons .chip");
+        seasonChips = document.querySelectorAll("#seasons .chip"), themeChips = document.querySelectorAll("#themes .chip"), theme = "";
     var params = new URLSearchParams(location.search);
     if (params.get("q")) q.value = params.get("q");
     if (params.get("topic")) { topic = params.get("topic").toLowerCase(); }
     if (params.get("season")) { season = params.get("season"); }
+    if (params.get("theme")) { theme = params.get("theme"); }
     function apply() {
       var terms = norm(q.value).split(" ").filter(Boolean), shown = 0;
       cards.forEach(function (c) {
         var s = c.getAttribute("data-s"), ok = terms.every(function (t) { return s.indexOf(t) > -1; });
         if (ok && topic) ok = c.getAttribute("data-t").indexOf("|" + topic + "|") > -1;
         if (ok && season) ok = c.getAttribute("data-season") === season;
+        if (ok && theme) ok = c.getAttribute("data-th") === theme;
         c.hidden = !ok; if (ok) shown++;
       });
       cards.sort(function (a, b) { var d = a.getAttribute("data-n") - b.getAttribute("data-n"); return sort.value === "old" ? d : -d; })
@@ -63,10 +65,12 @@
       none.hidden = shown !== 0;
       chips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === topic); });
       seasonChips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-season") === season); });
+      themeChips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-th") === theme); });
     }
     q.addEventListener("input", apply); sort.addEventListener("change", apply);
     seasonChips.forEach(function (b) { b.addEventListener("click", function () { season = b.getAttribute("data-season"); apply(); track("season_filter", { season: season || "all" }); }); });
     chips.forEach(function (b) { b.addEventListener("click", function () { topic = b.getAttribute("data-t"); apply(); }); });
+    themeChips.forEach(function (b) { b.addEventListener("click", function () { theme = b.getAttribute("data-th"); apply(); track("theme_filter", { theme: theme || "all" }); }); });
     apply();
   }
 

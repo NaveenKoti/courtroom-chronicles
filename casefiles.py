@@ -206,8 +206,9 @@ def select(pack, eps, themes):
     return chosen
 
 
-def build(episodes, site):
-    """Returns {"cases": [...], "packs": [...]} with file paths and sizes; writes PDFs. Empty if reportlab is missing."""
+def build(episodes, site, pdf=False):
+    """Returns {"cases": [...], "packs": [...]} with file paths and sizes. PDFs are written only when pdf=True
+    (switched on from site.json "caseFiles.pdfEnabled" once the store is ready). Empty if reportlab is missing."""
     if not OK:
         print("casefiles: reportlab not installed, skipped")
         return {"cases": [], "packs": []}
@@ -223,6 +224,8 @@ def build(episodes, site):
 
     def emit(fname, sig, make):
         path = os.path.join(PDF_DIR, fname)
+        if not pdf:
+            return None
         keep.add(fname)
         new_stamps[fname] = sig
         if stamps.get(fname) != sig or not os.path.isfile(path):
@@ -239,7 +242,7 @@ def build(episodes, site):
             story = case_story(x, S, site) + _disclaimer([x], site, S)
             doc.build(story, onFirstPage=_footer(x["title"]), onLaterPages=_footer(x["title"]))
         path = emit(fname, _sig(x, "v1"), make)
-        out["cases"].append({"x": x, "file": "case-files/pdf/" + fname, "kb": max(1, os.path.getsize(path) // 1024)})
+        out["cases"].append({"x": x, "file": ("case-files/pdf/" + fname) if pdf else "", "kb": max(1, os.path.getsize(path) // 1024) if path else 0})
 
     for pk in load_packs():
         chosen = select(pk, episodes, themes)
@@ -262,10 +265,11 @@ def build(episodes, site):
             story += _disclaimer(chosen, site, S)
             doc.build(story, onFirstPage=_footer(pk["title"]), onLaterPages=_footer(pk["title"]))
         path = emit(fname, _sig(pk, [x for x in chosen], "v1"), make)
-        out["packs"].append({"pack": pk, "cases": chosen, "file": "case-files/pdf/" + fname, "kb": max(1, os.path.getsize(path) // 1024)})
+        out["packs"].append({"pack": pk, "cases": chosen, "file": ("case-files/pdf/" + fname) if pdf else "", "kb": max(1, os.path.getsize(path) // 1024) if path else 0})
 
     for f in os.listdir(PDF_DIR):  # drop PDFs for packs/cases that no longer exist
         if f.endswith(".pdf") and f not in keep:
             os.remove(os.path.join(PDF_DIR, f))
-    json.dump(new_stamps, open(stamp_path, "w"), indent=1, sort_keys=True)
+    if pdf:
+        json.dump(new_stamps, open(stamp_path, "w"), indent=1, sort_keys=True)
     return out
