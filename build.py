@@ -948,13 +948,13 @@ def render_glossary():
 # ---------- key rulings ----------
 def render_rulings():
     url = BASE + "/key-rulings/"
-    eps = [x for x in sorted(episodes, key=lambda r: -r["n"]) if (x.get("judgment") or {}).get("points") or x.get("principles")]
+    eps = [x for x in sorted(episodes, key=lambda r: -r["n"]) if (x.get("judgment") or {}).get("points") or x.get("principles") or x.get("notableStatements")]
     desc = short("What the courts actually held: outcomes, key rulings and the principles applied in %d Indian cases, explained in plain English." % len(eps), 158)
     out = [head("Key rulings and legal principles from Indian cases | " + site["title"], desc, url, 1)]
     out.append("<body>\n" + header(1) + '<main id="main" class="wrap">\n')
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Key rulings</span></nav>\n' % esc(site["title"]))
     out.append('<h1>Key rulings and principles</h1><p class="lead">What the court decided in each case, and the principles it applied, '
-               'in plain words. These are our summaries, not quotations from the judgments.</p>\n'
+               'in plain words. Short quoted statements are verified against the judgment text; everything else is our summary.</p>\n'
                '<div class="tools"><label class="sr" for="lq">Filter rulings</label>'
                '<input id="lq" type="search" placeholder="Filter (e.g. bail, negligence, Article 21)" autocomplete="off"></div>\n')
     for x in eps:
@@ -962,6 +962,14 @@ def render_rulings():
         out.append('<section class="sec lawgroup"><h2><a href="../episodes/%s/">EP%03d: %s</a></h2>' % (esc(x["slug"]), x["n"], esc(label_with_case(x))))
         if j.get("outcome"):
             out.append('<p><strong>Outcome:</strong> %s</p>' % esc(j["outcome"]))
+        for q in (x.get("notableStatements") or []):
+            t = (q.get("text") or "").strip()
+            if not t or len(t.split()) > 40:
+                continue
+            by = (q.get("by") or "The Court").strip()
+            ctx = (q.get("context") or "").strip()
+            out.append('<blockquote class="judgeq" data-s="%s"><p>\u201c%s\u201d</p><footer>%s%s</footer></blockquote>' % (
+                esc(norm(t)), esc(t), esc(by), (" \u2014 " + esc(ctx)) if ctx else ""))
         out.append('<ul class="lawlist glosslist">')
         for p in (j.get("points") or []):
             out.append('<li data-s="%s"><span class="lt">%s</span></li>' % (esc(norm(p)), esc(p)))
