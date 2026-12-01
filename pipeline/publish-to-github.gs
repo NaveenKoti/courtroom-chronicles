@@ -75,19 +75,38 @@ function publishNewEpisodesLocked_() {
     MailApp.sendEmail(Session.getActiveUser().getEmail(), 'Courtroom Chronicles: site publish failed', access);
     throw new Error(access);
   }
-  var report = [];
+  var props = PropertiesService.getScriptProperties();
+  // Watermark: the start time of the last run that finished with no failures. Only files changed after
+  // it are looked at, so routine runs touch a handful of files instead of all 67.
+  var since = Number(props.getProperty('lastCleanRun') || 0);
   var root = DriveApp.getFolderById(c.folder);
-  scanFolder_(root, c, report);
-  var subs = root.getFolders();
-  while (subs.hasNext()) scanFolder_(subs.next(), c, report);
+  var latest = {}; // file name -> latest status line (a retry pass replaces an earlier FAILED line)
+  for (var pass = 1; pass <= 2; pass++) {
+    var report = [];
+    scanFolder_(root, c, report, since);
+    var subs = root.getFolders();
+    while (subs.hasNext()) scanFolder_(subs.next(), c, report, since);
+    report.forEach(function (line) {
+      var m = line.match(/ep\d{3}\.json/);
+      if (m) latest[m[0]] = line;
+    });
+    var problems = report.filter(function (r) { return /^(FAILED|deferred)/.test(r); });
+    if (!problems.length || outOfTime_()) break;
+    Utilities.sleep(30000); // give a transient GitHub or network problem time to clear, then retry once
+  }
 
-  Logger.log(report.join('\n') || 'No epNNN.json files found');
-  var changed = report.filter(function (r) { return /^(added|updated)/.test(r); });
-  var failed = report.filter(function (r) { return r.indexOf('FAILED') === 0; });
+  var lines = Object.keys(latest).sort().map(function (k) { return latest[k]; });
+  Logger.log(lines.join('\n') || 'Nothing changed since the last clean run');
+  var changed = lines.filter(function (r) { return /^(added|updated)/.test(r); });
+  var failed = lines.filter(function (r) { return r.indexOf('FAILED') === 0; });
+  var deferred = lines.filter(function (r) { return r.indexOf('deferred') === 0; });
+  if (!failed.length && !deferred.length) {
+    props.setProperty('lastCleanRun', String(RUN_START_));
+  }
   if (failed.length) {
     MailApp.sendEmail(Session.getActiveUser().getEmail(), 'Courtroom Chronicles: site publish failed', failed.join('\n'));
   }
-  return changed.length + ' published, ' + failed.length + ' failed';
+  return changed.length + ' published, ' + failed.length + ' failed, ' + deferred.length + ' deferred';
 }
 
 // GitHub calls can fail with a network error ("Address unavailable") or a 5xx. Retry those a few times.
@@ -110,15 +129,17 @@ function ghFetch_(url, params) {
 var RUN_START_ = 0;
 function outOfTime_() { return new Date().getTime() - RUN_START_ > 270000; }
 
-function scanFolder_(folder, c, report) {
+function scanFolder_(folder, c, report, since) {
   var files = folder.getFiles();
   var props = PropertiesService.getScriptProperties();
   while (files.hasNext()) {
     var f = files.next();
     if (/^ep\d{3}\.json$/i.test(f.getName())) {
+      // Not edited since the last clean run: nothing to do, and no file read needed.
+      if (since && f.getLastUpdated().getTime() < since) continue;
       if (outOfTime_()) { report.push('deferred ' + f.getName() + ' (time limit; next run)'); continue; }
       try {
-        // Skip files whose Drive copy has not changed since they were last published successfully.
+        // Skip files whose content is identical to what was last published successfully.
         var text = f.getBlob().getDataAsString('UTF-8');
         var digest = Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8));
         var key = 'pub_' + f.getId();
@@ -131,6 +152,12 @@ function scanFolder_(folder, c, report) {
       }
     }
   }
+}
+
+/** Clears the watermark so the next run re-checks every file once (use after a manual GitHub change). */
+function resetPublishState() {
+  PropertiesService.getScriptProperties().deleteProperty('lastCleanRun');
+  Logger.log('Watermark cleared. The next run re-checks all episodes.');
 }
 
 function publishEpisodeFile(file, c) {
