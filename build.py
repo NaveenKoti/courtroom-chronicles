@@ -536,6 +536,14 @@ def apple_embed(ln):
 
 
 # ---------- episode page ----------
+def fb_block(x, label=False):
+    """Like / dislike buttons. Hidden until app.js runs; the choice is kept in localStorage and sent to Google Analytics."""
+    return ('<div class="fb" data-ep="%s" data-n="%d" hidden>%s'
+            '<button type="button" class="fbb" data-v="like" aria-pressed="false" aria-label="I liked this episode" title="I liked this episode">&#128077;</button>'
+            '<button type="button" class="fbb" data-v="dislike" aria-pressed="false" aria-label="I did not like this episode" title="I did not like this episode">&#128078;</button>'
+            '<span class="fbt small" aria-live="polite"></span></div>' % (esc(x["id"]), x["n"], '<span class="fbl small">Did you like this episode?</span>' if label else ""))
+
+
 def player_block(x):
     a = x.get("audio") or {}
     url = safe_url(a.get("url"))
@@ -676,6 +684,7 @@ def render_episode(x, prev, nxt):
         out.append('<aside class="verdict"><strong>The decision in one line</strong><p>%s</p></aside>\n' % esc(x["judgment"]["outcome"]))
 
     out.append(player_block(x) + "\n")
+    out.append(fb_block(x, True) + "\n")
     share_text = "%s: %s" % (x["title"], url)
     out.append('<p class="share"><a class="btn ghost" rel="noopener" target="_blank" href="https://wa.me/?text=%s">Share on WhatsApp</a>'
                '<button type="button" class="btn ghost" data-copy="%s">Copy link</button>'
@@ -1064,9 +1073,9 @@ def render_index():
                          " ".join(x.get("summary", [])[:1])])
         meta = " · ".join(v for v in (x.get("caseName"), fact(x, "Court"), fact(x, "Year")) if v)
         out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-season="%d"><a href="episodes/%s/">%s'
-                   '<span class="num">EP%03d</span> <span class="sbadge">S%d · E%d</span><h3>%s</h3></a><p>%s</p><p class="meta">%s</p></li>\n' % (
+                   '<span class="num">EP%03d</span> <span class="sbadge">S%d · E%d</span><h3>%s</h3></a><p>%s</p><p class="meta">%s</p>%s</li>\n' % (
                        x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
-                       x["season"], x["sep"], esc(x["title"]), esc(short(outcome(x), 150)), esc(meta)))
+                       x["season"], x["sep"], esc(x["title"]), esc(short(outcome(x), 150)), esc(meta), fb_block(x)))
     out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p></section>\n')
     if TOPICS:
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(

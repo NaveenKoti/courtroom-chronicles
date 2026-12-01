@@ -13,6 +13,27 @@
     var h = a.getAttribute("href") || "", map = [["spotify.com", "spotify"], ["apple.com", "apple"], ["youtube.com", "youtube"], ["anchor.fm", "rss"]];
     for (var i = 0; i < map.length; i++) if (h.indexOf(map[i][0]) > -1) { track("listen_click", { platform: map[i][1], page: location.pathname }); break; }
   });
+
+  /* ---------- like / dislike per episode: kept in this browser only, sent to Google Analytics ---------- */
+  (function () {
+    var boxes = document.querySelectorAll(".fb");
+    function paint(box, v) {
+      Array.prototype.forEach.call(box.querySelectorAll(".fbb"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
+      var t = box.querySelector(".fbt"); if (t) t.textContent = v ? "Thanks for the feedback" : "";
+    }
+    Array.prototype.forEach.call(boxes, function (box) { paint(box, store("cc_fb_" + box.getAttribute("data-ep")) || ""); box.hidden = false; });
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest(".fbb"); if (!b) return;
+      var box = b.closest(".fb"), id = box.getAttribute("data-ep"), v = b.getAttribute("data-v"), cur = store("cc_fb_" + id) || "";
+      var next = cur === v ? "" : v;
+      store("cc_fb_" + id, next || null);
+      paint(box, next);
+      /* the same episode can show on the card and on its page; keep every copy in step */
+      Array.prototype.forEach.call(document.querySelectorAll('.fb[data-ep="' + id + '"]'), function (o) { paint(o, next); });
+      track("episode_feedback", { episode_id: id, episode_number: +box.getAttribute("data-n"), vote: next || "cleared_" + v, page: location.pathname });
+    });
+  })();
+
   var searchTimer;
   var qEl = document.getElementById("q");
   if (qEl) qEl.addEventListener("input", function () { clearTimeout(searchTimer); searchTimer = setTimeout(function () { if (qEl.value.trim().length > 2) track("site_search", { term: qEl.value.trim().slice(0, 60) }); }, 1200); });
