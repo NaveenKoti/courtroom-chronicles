@@ -166,5 +166,43 @@
       "url": "https://uppolice.gov.in/site/writereaddata/siteContent/Three%20New%20Major%20Acts/202406281711283884BNSS_CrPC_Comparative.pdf"
     }
   ],
-  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it.",
+  "theme": "criminal",
+  "social": {
+    "hook": "He had already served a life term for murder, then killed three sleeping relatives. Should he hang?",
+    "script": "He had already served a life term for murder, then killed three sleeping relatives. Should he hang? A trial court said yes. But the case reached five judges of the Supreme Court, and they asked a bigger question. Is the death penalty even constitutional, and who decides when it is used? In 1980 the court upheld it for murder, but it drew a firm line. Life imprisonment is the rule. Death is the exception, reserved for the rarest of rare cases, where life in prison is truly out of the question. That one idea still shapes every death sentence debated in India today. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "A repeat offender, a triple tragedy, and five Supreme Court judges deciding when the law may take a life. The ruling that gave India its rarest of rare test.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#SupremeCourt",
+      "#DeathPenalty",
+      "#RarestOfRare",
+      "#CriminalLaw",
+      "#LegalPodcast"
+    ],
+    "shortTitle": "When can the law take a life? India's rarest of rare test",
+    "carousel": [
+      {
+        "heading": "Should he hang?",
+        "text": "A man who served a life term for murder killed again. The question reached five judges."
+      },
+      {
+        "heading": "What happened",
+        "text": "Three sleeping relatives were killed. A trial court awarded the death sentence."
+      },
+      {
+        "heading": "The legal question",
+        "text": "Is the death penalty constitutional, and how should a judge choose between life and death?"
+      },
+      {
+        "heading": "The ruling",
+        "text": "Death penalty upheld, but life imprisonment is the rule and death only the rarest exception."
+      },
+      {
+        "heading": "Why it matters",
+        "text": "The rarest of rare test still guides every death sentence in India."
+      }
+    ]
+  }
 }
