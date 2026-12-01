@@ -55,6 +55,18 @@ function checkAccess_(c) {
 }
 
 function publishNewEpisodes() {
+  // Only one publish may run at a time. A second trigger that starts while one is running is skipped,
+  // so two runs can never race each other on the same episode files.
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(10 * 60 * 1000)) return 'skipped: another publish run is still in progress';
+  try {
+    return publishNewEpisodesLocked_();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function publishNewEpisodesLocked_() {
   var c = cfg();
   var access = checkAccess_(c);
   if (access.indexOf('OK') !== 0) {
@@ -75,6 +87,22 @@ function publishNewEpisodes() {
     MailApp.sendEmail(Session.getActiveUser().getEmail(), 'Courtroom Chronicles: site publish failed', failed.join('\n'));
   }
   return changed.length + ' published, ' + failed.length + ' failed';
+}
+
+// GitHub calls can fail with a network error ("Address unavailable") or a 5xx. Retry those a few times.
+function ghFetch_(url, params) {
+  var last = null;
+  for (var i = 1; i <= 4; i++) {
+    try {
+      var r = UrlFetchApp.fetch(url, params);
+      if (r.getResponseCode() < 500) return r;
+      last = new Error('GitHub ' + r.getResponseCode() + ': ' + r.getContentText());
+    } catch (e) {
+      last = e;
+    }
+    Utilities.sleep(1500 * i);
+  }
+  throw last;
 }
 
 function scanFolder_(folder, c, report) {
@@ -105,29 +133,34 @@ function publishEpisodeFile(file, c) {
 
   var api = 'https://api.github.com/repos/' + c.repo + '/contents/data/episodes/' + name;
   var headers = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
-  var cur = UrlFetchApp.fetch(api + '?ref=' + c.branch, { headers: headers, muteHttpExceptions: true });
-  var sha = null;
   var body = JSON.stringify(ep, null, 2) + '\n';
 
-  if (cur.getResponseCode() === 200) {
-    var j = JSON.parse(cur.getContentText());
-    sha = j.sha;
-    var old = Utilities.newBlob(Utilities.base64Decode(j.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
-    if (JSON.stringify(JSON.parse(old)) === JSON.stringify(ep)) return 'unchanged ' + name;
-  } else if (cur.getResponseCode() !== 404) {
-    throw new Error('GitHub read failed: ' + cur.getContentText());
-  }
+  // Up to 3 attempts. Each attempt re-reads the file so it always writes against the current version.
+  for (var attempt = 1; attempt <= 3; attempt++) {
+    var cur = ghFetch_(api + '?ref=' + c.branch, { headers: headers, muteHttpExceptions: true });
+    var sha = null;
+    if (cur.getResponseCode() === 200) {
+      var j = JSON.parse(cur.getContentText());
+      sha = j.sha;
+      var old = Utilities.newBlob(Utilities.base64Decode(j.content.replace(/\n/g, ''))).getDataAsString('UTF-8');
+      if (JSON.stringify(JSON.parse(old)) === JSON.stringify(ep)) return 'unchanged ' + name;
+    } else if (cur.getResponseCode() !== 404) {
+      throw new Error('GitHub read failed: ' + cur.getContentText());
+    }
 
-  var payload = {
-    message: (sha ? 'Update ' : 'Add ') + ep.id,
-    content: Utilities.base64Encode(body, Utilities.Charset.UTF_8),
-    branch: c.branch
-  };
-  if (sha) payload.sha = sha;
-  var res = UrlFetchApp.fetch(api, {
-    method: 'put', headers: headers, contentType: 'application/json',
-    payload: JSON.stringify(payload), muteHttpExceptions: true
-  });
-  if (res.getResponseCode() >= 300) throw new Error('GitHub write failed: ' + res.getContentText());
-  return (sha ? 'updated ' : 'added ') + name;
+    var payload = {
+      message: (sha ? 'Update ' : 'Add ') + ep.id,
+      content: Utilities.base64Encode(body, Utilities.Charset.UTF_8),
+      branch: c.branch
+    };
+    if (sha) payload.sha = sha;
+    var res = ghFetch_(api, {
+      method: 'put', headers: headers, contentType: 'application/json',
+      payload: JSON.stringify(payload), muteHttpExceptions: true
+    });
+    if (res.getResponseCode() < 300) return (sha ? 'updated ' : 'added ') + name;
+    if (res.getResponseCode() !== 409) throw new Error('GitHub write failed: ' + res.getContentText());
+    Utilities.sleep(1000 * attempt); // someone else changed the file in between: re-read and retry
+  }
+  throw new Error('file kept changing during publish; it will be retried on the next run');
 }
