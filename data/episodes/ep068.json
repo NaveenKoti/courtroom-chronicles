@@ -1,0 +1,240 @@
+{
+  "id": "ep068",
+  "title": "The Two-Lakh Cancer Pill and India's First Compulsory Licence",
+  "hook": "When a patented cancer drug cost over Rs. 2.8 lakh a month and reached barely two percent of patients, could the State compel the patent holder to license a 97 percent cheaper generic?",
+  "topics": [
+    "Commercial law",
+    "Constitutional law",
+    "Public health"
+  ],
+  "laws": [
+    "The Patents Act, 1970, Sections 83, 84, 86, 87, 89, 90, and 117A",
+    "Constitution of India, Article 226",
+    "World Trade Organization Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), Articles 27, 30, and 31",
+    "Doha Declaration on the TRIPS Agreement and Public Health, 2001"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "High Court of Judicature at Bombay (Division Bench); Special Leave Petition dismissed by the Supreme Court of India"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "15 July 2014 (Bombay High Court); 12 December 2014 (Supreme Court of India)"
+    },
+    {
+      "label": "Patented Medicine",
+      "value": "Sorafenib tosylate (used to treat advanced kidney cancer and primary liver cancer)"
+    },
+    {
+      "label": "Monthly Price Comparison",
+      "value": "Rs. 2,80,428 per month by the patent holder versus Rs. 8,800 per month proposed by the generic applicant"
+    },
+    {
+      "label": "Royalty Fixed",
+      "value": "7 percent of net sales (raised from 6 percent by the Intellectual Property Appellate Board)"
+    },
+    {
+      "label": "Outcome",
+      "value": "Writ petition dismissed; India's first pharmaceutical compulsory licence upheld"
+    }
+  ],
+  "summary": [
+    "In 2008, a multinational pharmaceutical company received an Indian patent for sorafenib tosylate, a palliative medicine that slows tumour growth and relieves pain in patients with advanced kidney cancer and primary liver cancer. Although the company held a 20-year monopoly and owned manufacturing plants in India, it chose to import small batches and priced a monthly course of 120 tablets at Rs. 2,80,428. According to the company's own medical data, over 8,800 Indian patients needed the drug each year, yet its imports reached only about 200 patients.",
+    "In December 2010, a domestic generic manufacturer wrote to the patent holder seeking a voluntary licence to produce the medicine locally at under Rs. 10,000 a month in exchange for a reasonable royalty. After the patent holder flatly refused, the generic maker waited for the statutory three-year period after patent grant to expire and applied in July 2011 for a compulsory licence under Section 84 of the Patents Act, 1970, offering the drug at Rs. 8,800 a month. In March 2012, the Controller of Patents granted India's first compulsory licence, capping the price at Rs. 8,880 a month, setting a 6 percent royalty, and requiring free supply to 600 needy patients each year.",
+    "The Intellectual Property Appellate Board upheld the compulsory licence in March 2013 while raising the royalty to 7 percent and fining the generic applicant Rs. 50,000 for a misstatement in its filing. The patent holder then challenged the decision before the Bombay High Court under Article 226 of the Constitution of India. It argued that the generic maker had not negotiated in good faith, that unauthorized sales by another generic competitor satisfied public demand, that global research costs justified its price alongside a conditional patient assistance programme, and that importing the drug satisfied the statutory requirement to work the patent in India.",
+    "On 15 July 2014, the Bombay High Court dismissed the writ petition and affirmed the compulsory licence on all three statutory grounds. The bench ruled that a patent holder cannot count the sales of an alleged infringer it is actively suing to prove public demand is met, and held that for life-saving medicines, meeting demand to an adequate extent means reaching every patient who needs treatment. While recognizing that importation can count as working a patent in narrow cases where local manufacture is impossible, the court held that the patent holder offered no explanation for leaving its own Indian factories idle. The Supreme Court of India dismissed the company's special leave petition on 12 December 2014."
+  ],
+  "timeline": [
+    {
+      "date": "2008-03-03",
+      "title": "Indian Patent Granted",
+      "text": "The Indian Patent Office grants a 20-year patent for sorafenib tosylate following a national phase application filed in July 2001.",
+      "key": true
+    },
+    {
+      "date": "2010-12-06",
+      "title": "Voluntary Licence Requested",
+      "text": "A domestic generic manufacturer writes to the patent holder seeking a voluntary licence to sell the drug below Rs. 10,000 a month.",
+      "key": false
+    },
+    {
+      "date": "2010-12-27",
+      "title": "Voluntary Licence Refused",
+      "text": "The patent holder formally rejects the request for a voluntary licence.",
+      "key": false
+    },
+    {
+      "date": "2011-07-29",
+      "title": "Compulsory Licence Application Filed",
+      "text": "After three years from the patent grant, the generic maker applies under Section 84 of the Patents Act, 1970, proposing a monthly price of Rs. 8,800.",
+      "key": true
+    },
+    {
+      "date": "2012-03-09",
+      "title": "Controller Grants Compulsory Licence",
+      "text": "The Controller of Patents grants India's first compulsory licence at a capped price of Rs. 8,880 a month with a 6 percent royalty and free supply to 600 needy patients annually.",
+      "key": true
+    },
+    {
+      "date": "2013-03-04",
+      "title": "Appellate Board Upholds Licence",
+      "text": "The Intellectual Property Appellate Board affirms the compulsory licence, raises the royalty to 7 percent, and imposes Rs. 50,000 in costs on the applicant for a misstatement.",
+      "key": false
+    },
+    {
+      "date": "2014-07-15",
+      "title": "Bombay High Court Dismisses Challenge",
+      "text": "A Division Bench of the Bombay High Court upholds the compulsory licence on all three grounds under Section 84(1) of the Patents Act, 1970.",
+      "key": true
+    },
+    {
+      "date": "2014-12-12",
+      "title": "Supreme Court Dismisses Appeal",
+      "text": "The Supreme Court of India declines to interfere and dismisses the patent holder's special leave petition, leaving the compulsory licence intact.",
+      "key": true
+    }
+  ],
+  "theme": "commercial",
+  "judgment": {
+    "outcome": "Writ petition dismissed with no order as to costs; compulsory licence upheld at a 7 percent royalty.",
+    "points": [
+      "The applicant satisfied the statutory prerequisite under Section 84(6)(iv) of the Patents Act, 1970, because the patent holder's outright refusal left no realistic scope for further voluntary licence negotiations.",
+      "Under Section 84(1)(a), the patent holder's imports reached only about 200 of more than 8,800 eligible patients, and it could not rely on an alleged infringer's sales to show public demand was met while suing to stop those sales.",
+      "For essential medicines, meeting public demand to an adequate extent requires near-complete patient coverage rather than token imports.",
+      "Under Section 84(1)(b), a monthly price of over Rs. 2,80,000 was not reasonably affordable to the general public, and a discretionary, doctor-approved patient assistance charity could not substitute for an affordable open-market price.",
+      "Under Section 84(1)(c), although local manufacturing is not mandatory in every case, a patent holder relying solely on imports must prove why local manufacture is impossible or prohibitive—something the patent holder failed to do despite owning Indian factories.",
+      "The Controller rightly refused an adjournment under Section 86 because the patent holder showed no prompt steps to work the patent locally after 2008, and the 7 percent royalty under Section 90 was reasonable given the absence of audited drug-specific cost data."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Social Bargain of Patent Law",
+      "meaning": "A patent grants a temporary commercial monopoly in exchange for public disclosure and availability of the invention on fair terms, rather than an absolute right to withhold access.",
+      "inThisCase": "The court held that patent rights under the Patents Act, 1970 are conditioned on meeting public needs at a reasonably affordable price, especially for life-saving medicines."
+    },
+    {
+      "name": "No Reliance on Allegedly Unlawful Conduct",
+      "meaning": "A party cannot claim credit in one proceeding for conduct that it simultaneously asks another court to declare unlawful and restrain.",
+      "inThisCase": "The patent holder could not count an unlicensed competitor's generic sales to prove public demand was satisfied while actively suing that competitor for an injunction."
+    },
+    {
+      "name": "Adverse Inference for Withholding Best Evidence",
+      "meaning": "When a party possessing decisive financial or operational records refuses to produce them, a court may infer that those records would not support its claim.",
+      "inThisCase": "Because the patent holder withheld audited drug-specific research costs and overseas tax credit figures, the court rejected its challenge to the affordability finding and the 7 percent royalty."
+    },
+    {
+      "name": "Limited Scope of Judicial Review in Writ Jurisdiction",
+      "meaning": "Under Article 226 of the Constitution of India, a High Court reviewing a specialized tribunal's order checks for legal errors, jurisdictional defects, or perversity rather than re-weighing evidence like an appellate court.",
+      "inThisCase": "The Bombay High Court declined to re-assess the tribunal's factual findings on patient demand and pricing because they were grounded in the record."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "In respect of medicines the adequate extent test has to be 100% i.e. to the fullest extent.",
+      "by": "Bombay High Court",
+      "context": "Explains why supplying only a small fraction of cancer patients fails the statutory requirement to meet public demand."
+    },
+    {
+      "text": "The requirement under Section 84(1)(b) of the Act is that the patented drug should be available to the public at a reasonably affordable price i.e. to any member of the public tendering the price.",
+      "by": "Bombay High Court",
+      "context": "Rejects the claim that a conditional, discretionary patient assistance programme satisfies the public affordability standard."
+    },
+    {
+      "text": "Public interest is and should always be fundamental in deciding a lis between the parties while granting a compulsory licence for medicines/drugs.",
+      "by": "Bombay High Court",
+      "context": "Affirms that access to life-saving medicines guides the interpretation of compulsory licensing rules."
+    }
+  ],
+  "takeaways": [
+    "Under Section 84 of the Patents Act, 1970, a compulsory licence may be granted three years after a patent is issued if public demand is unmet, the price is not reasonably affordable, or the patent is not worked in India.",
+    "For essential medicines, courts treat public access as the central benchmark and will not let conditional charity programmes or an infringer's disputed sales excuse an unaffordable retail price.",
+    "While importing a patented product can count as working the patent in exceptional cases, a patent holder with domestic factories must justify why it did not manufacture locally."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "The Patents Act, 1970",
+        "section": "Section 84",
+        "title": "Compulsory licences",
+        "url": "https://indiankanoon.org/doc/28519340/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "The Patents Act, 1970",
+        "section": "Section 86",
+        "title": "Power of Controller to adjourn applications for compulsory licences, etc., in certain cases",
+        "url": "https://indiankanoon.org/doc/28519340/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "The Patents Act, 1970",
+        "section": "Section 89",
+        "title": "General purposes for granting compulsory licences",
+        "url": "https://indiankanoon.org/doc/28519340/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "The Patents Act, 1970",
+        "section": "Section 90",
+        "title": "Terms and conditions of compulsory licences",
+        "url": "https://indiankanoon.org/doc/28519340/"
+      },
+      "change": "Unchanged."
+    }
+  ],
+  "lawNote": "The Patents Act, 1970 (and Section 84 in particular) continues to govern compulsory licensing in India. Following the Tribunals Reforms Act, 2021, the Intellectual Property Appellate Board was abolished and statutory appeals under Section 117A now lie directly to the High Court, while the Patents (Amendment) Rules, 2024 updated Form 27 working statements to a three-year cycle.",
+  "sources": [
+    {
+      "label": "Judgment of the Bombay High Court, 2014 (Compulsory Licence for Cancer Drug)",
+      "url": "https://indiankanoon.org/doc/28519340/"
+    },
+    {
+      "label": "The Patents Act, 1970 (Sections 83, 84, 86, 89, and 90)"
+    }
+  ],
+  "social": {
+    "hook": "A cancer pill cost Rs. 2.8 lakh a month until a generic maker cut the price by 97 percent.",
+    "script": "A cancer pill cost Rs. 2.8 lakh a month until a generic maker cut the price by 97 percent. A global drug company held an Indian patent on a life-extending kidney and liver cancer medicine, but its imports reached barely 200 of more than 8,800 needy patients. After the company refused a voluntary licence, an Indian generic manufacturer applied for India's first compulsory licence at Rs. 8,800 a month. The Bombay High Court upheld the licence at a 7 percent royalty, ruling that life-saving medicines must reach patients at a reasonably affordable price. The Supreme Court dismissed the appeal, affirming public health over import monopolies. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "When a patented cancer drug cost over Rs. 2.8 lakh a month and reached barely 2 percent of Indian patients, the Bombay High Court upheld India's first compulsory licence at Rs. 8,800 a month with a 7 percent royalty.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#PatentLaw",
+      "#CompulsoryLicence",
+      "#AccessToMedicines",
+      "#BombayHighCourt",
+      "#PublicHealth"
+    ],
+    "shortTitle": "97% Cheaper Cancer Drug: India's First Compulsory Licence",
+    "carousel": [
+      {
+        "heading": "97 Percent Cheaper Cancer Pill",
+        "text": "A cancer pill cost Rs. 2.8 lakh a month until a generic maker cut the price by 97 percent."
+      },
+      {
+        "heading": "What Happened in Mumbai",
+        "text": "A patent holder priced a cancer drug out of reach, served 2 percent of patients, and refused a voluntary licence."
+      },
+      {
+        "heading": "The Legal Question",
+        "text": "Can India compel a patent holder to license a life-saving drug when supply is tiny and prices are unaffordable?"
+      },
+      {
+        "heading": "The High Court Ruling",
+        "text": "The Bombay High Court upheld India's first compulsory licence at Rs. 8,880 a month with a 7 percent royalty."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It proved patent monopolies must balance innovation with affordable public access to essential medicines."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
