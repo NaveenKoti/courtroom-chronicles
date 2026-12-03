@@ -88,6 +88,13 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP062: The Rain on the Footpath and the Right to Livelihood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep062-the-rain-on-the-footpath-and-the-right-to-livelihood/): When monsoon bulldozers tore down roadside shelters in Bombay, the Supreme Court held that stripping away a person's livelihood deprives them of life itself.
 - [EP063: The Eleven Commandments of the Lock-Up and Custodial Accountability](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep063-the-eleven-commandments-of-the-lock-up-and-custodial/): Prompted by a lawyer's letter about unexplained deaths in police lock-ups, the Supreme Court issued eleven mandatory arrest rules backed by contempt.
 
+## Season 2 (1 episodes so far)
+
+Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
+
+- [Season 2 page](https://naveenkoti.github.io/courtroom-chronicles/seasons/2/)
+- [EP064: The Polluter Who Buried Toxic Sludge and the Birth of Polluter Pays](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep064-the-polluter-who-buried-toxic-sludge-and-the-birth-of/): After chemical plants buried thousands of tonnes of toxic acid sludge and poisoned a Rajasthan village's wells, the Supreme Court ordered them to pay the full…
+
 ## Topics
 
 - [Administrative law](https://naveenkoti.github.io/courtroom-chronicles/topics/administrative-law/): 1 episode
@@ -95,19 +102,19 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 4 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 38 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 39 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 39 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 25 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 26 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
-- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 4 episodes
+- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 5 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 36 episodes
 - [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 4 episodes
 - [Federalism](https://naveenkoti.github.io/courtroom-chronicles/topics/federalism/): 1 episode
 - [Forensic science](https://naveenkoti.github.io/courtroom-chronicles/topics/forensic-science/): 3 episodes
 - [Freedom of speech](https://naveenkoti.github.io/courtroom-chronicles/topics/freedom-of-speech/): 1 episode
-- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 19 episodes
+- [Fundamental rights](https://naveenkoti.github.io/courtroom-chronicles/topics/fundamental-rights/): 20 episodes
 - [Gender justice](https://naveenkoti.github.io/courtroom-chronicles/topics/gender-justice/): 1 episode
 - [Human dignity](https://naveenkoti.github.io/courtroom-chronicles/topics/human-dignity/): 2 episodes
 - [Human rights](https://naveenkoti.github.io/courtroom-chronicles/topics/human-rights/): 2 episodes
