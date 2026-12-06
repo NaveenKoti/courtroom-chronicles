@@ -1,0 +1,216 @@
+{
+  "id": "ep069",
+  "title": "Only After the Father: How a Rejected Bond Form Secured Mothers' Guardianship Rights",
+  "hook": "When the central bank rejected a mother's savings bond form for her baby because the child's father was still alive, could a five-word statutory phrase keep living mothers legally sidelined?",
+  "topics": [
+    "Family law",
+    "Constitutional law",
+    "Fundamental rights"
+  ],
+  "laws": [
+    "The Hindu Minority and Guardianship Act, 1956, Sections 2, 4(b), 4(c), 6(a), 6(b), and 13",
+    "The Guardians and Wards Act, 1890, Section 19(b)",
+    "Constitution of India, Articles 14, 15, 32, and 51(c)",
+    "United Nations Convention on the Elimination of All Forms of Discrimination Against Women, 1979"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India (3-Judge Bench)"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "17 February 1999"
+    },
+    {
+      "label": "Triggering Event",
+      "value": "Reserve Bank of India returned a mother's 9% Relief Bonds application in December 1984, demanding the father's signature or a guardianship certificate"
+    },
+    {
+      "label": "Companion Matter",
+      "value": "A 1991 petition by a mother in Delhi whose estranged husband claimed sole natural guardianship while showing apathy toward their child"
+    },
+    {
+      "label": "Key Provisions",
+      "value": "Section 6(a) of the Hindu Minority and Guardianship Act, 1956; Section 19(b) of the Guardians and Wards Act, 1890"
+    },
+    {
+      "label": "Outcome",
+      "value": "Petitions disposed of; \"after\" read down to mean \"in the absence of\", recognizing living mothers as natural guardians"
+    }
+  ],
+  "summary": [
+    "In December 1984, an author and mother applied to the Reserve Bank of India to buy nine percent Relief Bonds in the name of her five-month-old son. Although both parents had agreed she would act as natural guardian for the investment, the bank returned the form and demanded either the father's signature or a court-issued guardianship certificate. It relied on Section 6(a) of the Hindu Minority and Guardianship Act, 1956, which names a Hindu minor's natural guardian as \"the father, and after him, the mother.\"",
+    "She challenged that rule before the Supreme Court of India under Article 32 of the Constitution of India, and her case was heard alongside a 1991 petition from Delhi. In that companion case, a mother embroiled in divorce and maintenance proceedings faced repeated letters from her estranged husband asserting sole guardianship and veto power over their son's upbringing, despite showing complete apathy toward the child's care. Both mothers argued that Section 6(a) and Section 19(b) of the Guardians and Wards Act, 1890 violated constitutional equality under Articles 14 and 15.",
+    "On 17 February 1999, a three-judge bench of the Supreme Court delivered a unanimous verdict through two concurring opinions. Rather than striking down Section 6(a)—which would have created a statutory vacuum—the court applied the presumption of constitutionality and harmonious construction, guided by Section 13's mandate that the child's welfare is paramount. The bench held that \"after\" does not mean only after the father's death, but \"in the absence of\" the father.",
+    "The court clarified that \"absence\" covers not just death, but also physical distance, total apathy toward the child, illness or incapacity, or an agreement between both parents that the mother will act. It applied the same reading to Section 19(b) of the Guardians and Wards Act, 1890, directed the Reserve Bank of India to update its procedures prospectively, and remanded the Delhi custody dispute to the trial court."
+  ],
+  "timeline": [
+    {
+      "date": "1984-12",
+      "title": "Relief Bonds Application Rejected",
+      "text": "The Reserve Bank of India returns a mother's savings bond application for her infant son, insisting on the father's signature or a court guardianship certificate.",
+      "key": true
+    },
+    {
+      "date": "1991",
+      "title": "Delhi Mother Files Petition",
+      "text": "A mother in pending divorce proceedings moves the Supreme Court after her estranged husband claims exclusive natural guardianship while neglecting their child.",
+      "key": false
+    },
+    {
+      "date": "1993-06",
+      "title": "India Ratifies Women's Equality Treaty",
+      "text": "India ratifies the United Nations Convention on the Elimination of All Forms of Discrimination Against Women, committing to equal parental rights.",
+      "key": false
+    },
+    {
+      "date": "1995",
+      "title": "Constitutional Challenge Filed",
+      "text": "The mother whose bond application was rejected files a writ petition under Article 32 challenging Section 6(a) and Section 19(b) under Articles 14 and 15.",
+      "key": true
+    },
+    {
+      "date": "1999-02-17",
+      "title": "Supreme Court Reads Down \"After\"",
+      "text": "A three-judge bench interprets \"after\" to mean \"in the absence of\", enabling living mothers to act as natural guardians and ordering the central bank to revise its forms.",
+      "key": true
+    }
+  ],
+  "theme": "family",
+  "judgment": {
+    "outcome": "Writ petitions disposed of with no order as to costs; statutory provisions preserved through a gender-equal interpretation.",
+    "points": [
+      "Reading \"after\" in Section 6(a) of the Hindu Minority and Guardianship Act, 1956 to mean only after the father's death would discriminate solely on the ground of sex and violate Articles 14 and 15 of the Constitution of India.",
+      "Courts presume statutes are constitutional and must prefer an interpretation that saves a law in line with legislative intent and child welfare over striking it down.",
+      "The word \"after\" in Section 6(a) means \"in the absence of\" the father—whether due to death, physical separation, total apathy toward the child, incapacity, or mutual parental agreement.",
+      "The same construction applies to Section 19(b) of the Guardians and Wards Act, 1890, so courts are not barred from recognizing a mother when the father is functionally absent.",
+      "The interpretation operates prospectively so past transactions are not unsettled; the Reserve Bank of India was directed to formulate procedures accepting mothers as natural guardians, and the Delhi custody dispute was sent back to the District Court."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Doctrine of Reading Down",
+      "meaning": "When a statutory phrase can be read in two ways—one unconstitutional and one valid—courts narrow or reinterpret the wording to keep the law consistent with the Constitution rather than invalidating it.",
+      "inThisCase": "The bench read \"after\" in Section 6(a) to mean \"in the absence of\" instead of \"after the death of\", avoiding a statutory vacuum while upholding gender equality."
+    },
+    {
+      "name": "Paramount Welfare of the Minor",
+      "meaning": "In any dispute over a child's custody, upbringing, or property, the child's moral, physical, and emotional welfare outweighs strict parental claims.",
+      "inThisCase": "Relying on Section 13 of the 1956 Act, the court held that an indifferent or absent father cannot block a caring mother from acting for the child."
+    },
+    {
+      "name": "Harmonious Construction",
+      "meaning": "Different sections of a statute must be read together as a coherent whole so that one provision does not defeat the core purpose of another.",
+      "inThisCase": "The court harmonized Section 6(a) with Section 4(b), which defines a guardian as a person having care of the minor, and Section 13 on child welfare."
+    },
+    {
+      "name": "Prohibition of Sex Discrimination",
+      "meaning": "Under Articles 14 and 15 of the Constitution of India, the State cannot treat citizens unequally or subordinate one parent's legal authority solely because of sex.",
+      "inThisCase": "The court rejected a literal reading that suspended a married mother's natural guardianship for life solely because her husband was alive."
+    },
+    {
+      "name": "Conformity with International Treaties",
+      "meaning": "Under Article 51(c) of the Constitution of India, domestic courts interpret ambiguous laws in harmony with international human rights treaties ratified by India, unless domestic text clearly forbids it.",
+      "inThisCase": "The bench cited India's ratification of the Convention on the Elimination of All Forms of Discrimination Against Women to reinforce equal parental responsibility."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "Normal rules of interpretation shall have to bow down to the requirement of the Constitution since the Constitution is supreme and the statute shall have to be in accordance therewith and not de hors the same.",
+      "by": "Supreme Court of India",
+      "context": "Establishes that statutory guardianship rules must be interpreted to conform with constitutional guarantees of gender equality."
+    }
+  ],
+  "takeaways": [
+    "A living mother does not need the father's death or a court guardianship certificate to act as her child's natural guardian when the father is physically absent, indifferent, incapacitated, or agrees she should act.",
+    "Banks, schools, and government agencies cannot treat a married mother's signature as legally incomplete by reading Section 6(a) as an absolute paternal veto.",
+    "Parliament later amended Section 19(b) of the Guardians and Wards Act, 1890 in 2010 to include both father and mother, though Section 6(a) of the 1956 Act still retains its original text."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "The Hindu Minority and Guardianship Act, 1956",
+        "section": "Section 6",
+        "title": "Natural guardians of a Hindu minor",
+        "url": "https://indiankanoon.org/doc/39958047/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "The Guardians and Wards Act, 1890",
+        "section": "Section 19",
+        "title": "Guardian not to be appointed by the Court in certain cases",
+        "url": "https://indiankanoon.org/doc/1894842/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "Constitution of India",
+        "section": "Article 15",
+        "title": "Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth",
+        "url": "https://indiankanoon.org/doc/609295/"
+      },
+      "change": "Unchanged."
+    }
+  ],
+  "lawNote": "The Hindu Minority and Guardianship Act, 1956 remains in force, and Section 6(a) still carries the phrase \"the father, and after him, the mother,\" which is legally read as \"in the absence of\" following this 1999 ruling. Parliament subsequently amended Section 19(b) of the Guardians and Wards Act, 1890 through the Personal Laws (Amendment) Act, 2010 so that courts are barred from appointing a guardian when either a living father or a living mother is not unfit.",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 1999 (Mother as Natural Guardian)",
+      "url": "https://indiankanoon.org/doc/1241462/"
+    },
+    {
+      "label": "The Hindu Minority and Guardianship Act, 1956 — Section 6",
+      "url": "https://indiankanoon.org/doc/39958047/"
+    },
+    {
+      "label": "The Guardians and Wards Act, 1890 — Section 19",
+      "url": "https://indiankanoon.org/doc/1894842/"
+    },
+    {
+      "label": "Constitution of India — Article 15",
+      "url": "https://indiankanoon.org/doc/609295/"
+    }
+  ],
+  "social": {
+    "hook": "A bank rejected a mother's savings bond form for her baby because the father was alive.",
+    "script": "A bank rejected a mother's savings bond form for her baby because the father was alive. In 1984, a mother tried to buy Relief Bonds for her infant son, but the central bank demanded the father's signature. It cited a 1956 law naming the natural guardian as the father, and after him, the mother. Joined by a Delhi mother in a custody dispute, she took the fight to the Supreme Court. In 1999, the Court read after to mean in the absence of, letting living mothers act whenever a father is absent, indifferent, or agrees. That ruling transformed bank and school forms nationwide. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "In 1984, a bank rejected a mother's savings bond form for her baby because a 1956 law placed the mother \"after\" the father. In 1999, the Supreme Court read \"after\" to mean \"in the absence of,\" affirming living mothers' guardianship rights.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#FamilyLaw",
+      "#GenderEquality",
+      "#SupremeCourtOfIndia",
+      "#NaturalGuardian",
+      "#ConstitutionalLaw"
+    ],
+    "shortTitle": "Why Living Mothers Were Blocked From Signing Bank Forms",
+    "carousel": [
+      {
+        "heading": "Rejected at the Bank Counter",
+        "text": "A bank rejected a mother's savings bond form for her baby because the father was alive."
+      },
+      {
+        "heading": "What Happened in 1984",
+        "text": "The central bank returned a mother's bond form under a 1956 law naming the father, and after him, the mother."
+      },
+      {
+        "heading": "The Constitutional Question",
+        "text": "Does a law treating a living mother as a secondary guardian violate constitutional equality under Articles 14 and 15?"
+      },
+      {
+        "heading": "The Supreme Court Ruling",
+        "text": "The Court read \"after\" to mean \"in the absence of,\" empowering living mothers to act as natural guardians."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It ended routine paternal signature barriers across banks, schools, and passport offices while keeping child welfare paramount."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
