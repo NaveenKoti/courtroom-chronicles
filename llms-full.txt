@@ -211,7 +211,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
   - Outcome: Writ petitions disposed of with eleven binding preventive requirements governing all arrests and detentions across India, backed by contempt of court and public-law monetary compensation.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
 
-## Season 2 (1 episodes so far)
+## Season 2 (2 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -219,6 +219,9 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [EP064: The Polluter Who Buried Toxic Sludge and the Birth of Polluter Pays](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep064-the-polluter-who-buried-toxic-sludge-and-the-birth-of/): After chemical plants buried thousands of tonnes of toxic acid sludge and poisoned a Rajasthan village's wells, the Supreme Court ordered them to pay the full cleanup bill.
   - Outcome: Writ petition allowed (1996) with sealing of all chemical plants, attachment of assets, and direction to recover remediation costs; subsequent interlocutory applications dismissed (2011) with 37.385 crore rupees payable at 12 percent compound interest from November 4, 1997 and ten lakh rupees in…
   - Topics: Environmental law, Constitutional law, Fundamental rights, Criminal procedure
+- [EP065: One Broken Tail Lamp Glass and the Evidence That Reversed an Acquittal](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep065-one-broken-tail-lamp-glass-and-the-evidence-that/): When a High Court acquitted four men in three ritual child murders, a tiny shard of red tail-lamp glass by a canal helped the Supreme Court rebuild the chain of proof.
+  - Outcome: The Supreme Court of India allowed the State's appeal, set aside the High Court's acquittal, convicted the three surviving accused under Sections 302, 34, 120B, 364, and 201 of the Indian Penal Code, 1860, and commuted the Sessions Court's death sentence to life imprisonment.
+  - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
 
 ## Topics
 
@@ -229,11 +232,11 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
 - [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 39 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
-- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 39 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 26 episodes
+- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 40 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 27 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 5 episodes
-- [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 36 episodes
+- [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 37 episodes
 - [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 4 episodes
 - [Federalism](https://naveenkoti.github.io/courtroom-chronicles/topics/federalism/): 1 episode
@@ -254,7 +257,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
-- [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 26 episodes
+- [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 27 episodes
 - [Separation of powers](https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/): 1 episode
 - [Tort law](https://naveenkoti.github.io/courtroom-chronicles/topics/tort-law/): 1 episode
 
@@ -271,6 +274,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Section 125 CrPC (now Section 144 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-125/)
 - [Section 133 CrPC (now Section 152 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-133/)
 - [Section 164 CrPC (now Section 183 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-164/)
+- [Section 313 CrPC (now Section 351 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-313/)
 - [Section 406 CrPC (now Section 447 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-406/)
 - [Section 10 Evidence Act (now Section 8 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-10/)
 - [Section 105 Evidence Act (now Section 108 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-105/)
@@ -280,6 +284,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Section 154 Evidence Act (now Section 157 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-154/)
 - [Section 27 Evidence Act (now Section 23 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-27/)
 - [Section 3 Evidence Act (now Section 2 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-3/)
+- [Section 30 Evidence Act (now Section 24 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-30/)
 - [Section 32 Evidence Act (now Section 26 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-32/)
 - [Section 45 Evidence Act (now Section 39 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-45/)
 - [Section 6 Evidence Act (now Section 4 BSA)](https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-6/)
