@@ -1,0 +1,202 @@
+{
+  "id": "ep070",
+  "title": "Pay From Officer Salaries: When a State Housing Board Delayed a Paid-Up Flat",
+  "hook": "After a homebuyer paid every rupee upfront for a state-built flat and received an uninhabitable shell, could public officials hide behind government immunity?",
+  "topics": [
+    "Commercial law",
+    "Constitutional law",
+    "Public accountability"
+  ],
+  "laws": [
+    "Consumer Protection Act, 1986, Sections 2(1)(d), 2(1)(g), 2(1)(i), 2(1)(o), 11, 16, and 21",
+    "Consumer Protection Act, 2019, Sections 2(7), 2(11), and 2(42)",
+    "Sale of Goods Act, 1930",
+    "Real Estate (Regulation and Development) Act, 2016"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India (2-Judge Bench)"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "5 November 1993"
+    },
+    {
+      "label": "Total Paid Upfront",
+      "value": "Rs. 1,16,107 (deposited in July 1988 under a cash-down Middle Income Group housing scheme)"
+    },
+    {
+      "label": "Completion Estimate",
+      "value": "Rs. 44,615 (assessed in October 1989 by the housing authority's own architect)"
+    },
+    {
+      "label": "Harassment Compensation",
+      "value": "Rs. 10,000 (ordered recovered proportionally from the responsible officers' salaries)"
+    },
+    {
+      "label": "Outcome",
+      "value": "Appeals dismissed; statutory housing authorities held amenable to consumer courts and officers held personally accountable"
+    }
+  ],
+  "summary": [
+    "In April 1988, a homebuyer won an allotment for a Middle Income Group flat in Gomti Nagar, Lucknow, under a cash-down scheme run by the Lucknow Development Authority. He deposited Rs. 6,132 and Rs. 1,09,975 in July 1988, completing the full Rs. 1,16,107 payment, and registered the flat on 18 August 1988. Although the authority issued a possession notice in November 1988, the flat stood unfinished and uninhabitable, and repeated requests yielded no handover.",
+    "The homebuyer approached the consumer forums under the Consumer Protection Act, 1986. In February 1990, the State Commission ordered 12 percent annual simple interest and completion by June 1990, or handover with a refund of the shortfall. Instead of complying, the authority appealed to the National Commission, which dismissed the appeal, relied on the authority's own architect's October 1989 estimate of Rs. 44,615 to award completion costs, and added Rs. 10,000 for harassment and mental agony.",
+    "Joined by the Delhi Development Authority, the Bangalore Development Authority, and private builders, the housing authority appealed to the Supreme Court of India. They argued that flats are immovable property excluded from the Act's definition of goods, that statutory housing boards perform public duties rather than commercial services, that a 1993 Ordinance adding housing construction proved it was not covered earlier, and that consumer forums could not award damages for mental agony.",
+    "On 5 November 1993, the Supreme Court dismissed every appeal and ruled that housing construction for a fee was always a \"service\" under Section 2(1)(o) of the 1986 Act, whether performed by private builders or statutory authorities. Rejecting claims of sovereign immunity, the court invoked the tort of misfeasance in public office to distinguish honest errors from oppressive delay. It ordered the Lucknow Development Authority to pay the Rs. 10,000 harassment award immediately from public funds, identify the responsible officers within six months, and recover that amount directly from their salaries."
+  ],
+  "timeline": [
+    {
+      "date": "1988-04-26",
+      "title": "Flat Allotted by Draw of Lots",
+      "text": "The Lucknow Development Authority allots a Middle Income Group flat in Vinay Khand-II, Gomti Nagar under a cash-down scheme.",
+      "key": true
+    },
+    {
+      "date": "1988-07-29",
+      "title": "Full Cash Payment Completed",
+      "text": "After an initial deposit of Rs. 6,132 on 2 July 1988, the allottee pays Rs. 1,09,975, completing the full Rs. 1,16,107 price.",
+      "key": false
+    },
+    {
+      "date": "1988-08-18",
+      "title": "Deed Registered, Flat Unfinished",
+      "text": "The flat is registered in August 1988 and a possession notice follows in November, but construction remains incomplete and possession is never handed over.",
+      "key": true
+    },
+    {
+      "date": "1990-02-15",
+      "title": "State Commission Orders Interest and Handover",
+      "text": "The State Consumer Disputes Redressal Commission awards 12 percent annual interest and sets deadlines for completion or refund.",
+      "key": false
+    },
+    {
+      "date": "1993-11-05",
+      "title": "Supreme Court Orders Salary Recovery",
+      "text": "The Supreme Court holds statutory housing boards accountable as service providers and directs recovery of Rs. 10,000 harassment damages from negligent officers' salaries.",
+      "key": true
+    }
+  ],
+  "theme": "civil",
+  "judgment": {
+    "outcome": "Appeals dismissed with Rs. 5,000 costs in each contested appeal; housing authorities held subject to consumer jurisdiction and salary recovery ordered.",
+    "points": [
+      "Building a house or developing a residential plot for consideration is a \"service\" under Section 2(1)(o) of the Consumer Protection Act, 1986, even though land and flats are immovable property.",
+      "Statutory bodies such as the Lucknow, Delhi, and Bangalore development authorities are just as answerable under the Act as private builders when they allot and construct housing for a fee.",
+      "The 1993 Ordinance inserting \"housing construction\" and \"avails of\" merely clarified existing law and did not bar earlier consumer claims.",
+      "Delay in delivering possession or using substandard materials constitutes deficiency in service and unfair trade practice, entitling consumers to compensation that includes mental agony and harassment.",
+      "While honest administrative mistakes (such as a Rs. 2,446 registration error in the connected Bangalore appeal) are borne by the authority's funds, oppressive or mala fide harassment triggers personal liability: the authority must pay the consumer first and recover the Rs. 10,000 award proportionally from the responsible officers' salaries within six months."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Misfeasance in Public Office",
+      "meaning": "A civil wrong committed when a public official abuses statutory power maliciously, oppressively, or through deliberate maladministration, causing injury to a citizen.",
+      "inThisCase": "Because officials caused years of oppressive delay after full payment, the court ordered the Rs. 10,000 harassment compensation recovered directly from their salaries rather than absorbed by taxpayers."
+    },
+    {
+      "name": "Where There Is a Right, There Is a Remedy",
+      "latin": "Ubi jus ibi remedium",
+      "meaning": "Whenever the law recognizes a legal right and someone unlawfully interferes with it, the courts must provide an effective remedy.",
+      "inThisCase": "The court cited this maxim to affirm that citizens harmed by arbitrary administrative inaction can recover meaningful damages from public authorities and erring officers."
+    },
+    {
+      "name": "Beneficial Construction of Welfare Legislation",
+      "meaning": "Laws enacted to protect vulnerable groups or consumers must be interpreted broadly in favour of the beneficiary, so long as the wording is not distorted.",
+      "inThisCase": "Reading the Consumer Protection Act, 1986 in light of its preamble, the bench gave \"service\" and \"compensation\" their widest natural meaning to cover housing delays and mental agony."
+    },
+    {
+      "name": "Accountability Over Sovereign Immunity",
+      "meaning": "In a constitutional democracy, sovereignty vests in the people, so public authorities performing commercial or service functions cannot claim feudal immunity for negligence.",
+      "inThisCase": "Distinguishing its 1965 sovereign immunity precedent, the court held that constructing and selling residential flats is a public service subject to consumer law, not a sovereign function."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "A government or semi-government body or a local authority is as much amenable to the Act as any other private body rendering similar service.",
+      "by": "Supreme Court of India",
+      "context": "Rejects the claim that statutory housing boards are exempt from consumer protection jurisdiction."
+    },
+    {
+      "text": "Harassment of a common man by public authorities is socially abhorring and legally impermissible.",
+      "by": "Supreme Court of India",
+      "context": "Justifies awarding exemplary damages for mental agony caused by bureaucratic delay."
+    },
+    {
+      "text": "It is the tax payers' money which is paid for inaction of those who are entrusted under the Act to discharge their duties in accordance with law.",
+      "by": "Supreme Court of India",
+      "context": "Explains why harassment compensation must be recovered from the salaries of responsible officers rather than left on public funds."
+    }
+  ],
+  "takeaways": [
+    "Government housing boards, municipal authorities, and private developers are equally bound by consumer protection law when they build or allot homes for a price.",
+    "Consumer compensation covers not only financial loss and repair costs, but also mental harassment caused by prolonged, arbitrary delays.",
+    "Public officials cannot hide behind taxpayer funds for oppressive misconduct: courts can direct departments to recover harassment damages directly from erring officers' salaries."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "Consumer Protection Act, 1986",
+        "section": "Section 2(1)(o)",
+        "title": "Definition of \"service\"",
+        "url": "https://indiankanoon.org/doc/1375046/"
+      },
+      "new": {
+        "act": "Consumer Protection Act, 2019",
+        "section": "Section 2(42)",
+        "title": "Definition of \"service\"",
+        "url": "https://indiankanoon.org/doc/150193013/"
+      },
+      "change": "Replaced and broadened under the 2019 Act, retaining \"housing construction\" and adding \"telecom\" while removing the closed list limitation with \"includes, but not limited to\"."
+    }
+  ],
+  "lawNote": "This dispute was decided under the Consumer Protection Act, 1986, which governed the 1988 allotment and subsequent appeals. Parliament later replaced that statute with the Consumer Protection Act, 2019—where Section 2(42) expressly includes \"housing construction\" within \"service\"—operating alongside the Real Estate (Regulation and Development) Act, 2016.",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 1993 (Housing Authority Consumer Liability)",
+      "url": "https://indiankanoon.org/doc/1375046/"
+    },
+    {
+      "label": "Consumer Protection Act, 2019 — Section 2(42) (Definition of Service)",
+      "url": "https://indiankanoon.org/doc/150193013/"
+    }
+  ],
+  "social": {
+    "hook": "A homebuyer paid in full for a state-built flat and got an unfinished shell instead.",
+    "script": "A homebuyer paid in full for a state-built flat and got an unfinished shell instead. In 1988, he paid over one lakh sixteen thousand rupees to a state housing board and registered the deed. Yet years passed without keys or a finished roof. When consumer courts ordered compensation, housing boards claimed government immunity. In 1993, the Supreme Court rejected that shield, ruling that building and selling flats is a service under consumer law. Better yet, it ordered the board to pay the buyer ten thousand rupees for mental harassment immediately, then recover every rupee directly from the negligent officers' salaries. Taxpayers shouldn't fund bureaucratic apathy. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "When a state housing board took full payment for a flat and delivered an unfinished shell, the Supreme Court held statutory authorities accountable under consumer law—and ordered mental-harassment damages recovered directly from the responsible officers' salaries.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#ConsumerProtection",
+      "#PublicAccountability",
+      "#SupremeCourtOfIndia",
+      "#RealEstateLaw",
+      "#HomebuyerRights"
+    ],
+    "shortTitle": "Why the Supreme Court Docked Officers' Salaries for a Delayed Flat",
+    "carousel": [
+      {
+        "heading": "Paid Full Cash, Got Nothing",
+        "text": "A homebuyer paid in full for a state-built flat and got an unfinished shell instead."
+      },
+      {
+        "heading": "What Happened in Lucknow",
+        "text": "Despite full payment and registration in 1988, a housing board failed to finish or hand over the flat."
+      },
+      {
+        "heading": "The Legal Question",
+        "text": "Can statutory housing boards claim government immunity from consumer courts, or must erring officers pay personally?"
+      },
+      {
+        "heading": "The Supreme Court Ruling",
+        "text": "The Court held housing boards liable as service providers and ordered harassment damages recovered from officers' salaries."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It ended statutory immunity for housing delays and established personal financial accountability for oppressive public inaction."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
