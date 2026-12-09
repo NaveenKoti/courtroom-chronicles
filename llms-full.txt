@@ -211,7 +211,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
   - Outcome: Writ petitions disposed of with eleven binding preventive requirements governing all arrests and detentions across India, backed by contempt of court and public-law monetary compensation.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
 
-## Season 2 (2 episodes so far)
+## Season 2 (3 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -222,6 +222,9 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [EP065: One Broken Tail Lamp Glass and the Evidence That Reversed an Acquittal](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep065-one-broken-tail-lamp-glass-and-the-evidence-that/): When a High Court acquitted four men in three ritual child murders, a tiny shard of red tail-lamp glass by a canal helped the Supreme Court rebuild the chain of proof.
   - Outcome: The Supreme Court of India allowed the State's appeal, set aside the High Court's acquittal, convicted the three surviving accused under Sections 302, 34, 120B, 364, and 201 of the Indian Penal Code, 1860, and commuted the Sessions Court's death sentence to life imprisonment.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+- [EP066: The Missing Brass Jug and the Broken Chain of Forensic Custody](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep066-the-missing-brass-jug-and-the-broken-chain-of-forensic/): After two courts convicted four men in a robbery-murder, the key brass jug carrying the main fingerprint never reached the trial courtroom.
+  - Outcome: The Supreme Court of India allowed both appeals, set aside the convictions and sentences recorded against the three appellants under Sections 302, 380, and 460 of the Indian Penal Code, 1860, and ordered their immediate release.
+  - Topics: Criminal law, Criminal procedure, Evidence
 
 ## Topics
 
@@ -232,11 +235,11 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
 - [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 39 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
-- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 40 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 27 episodes
+- [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 41 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 28 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 5 episodes
-- [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 37 episodes
+- [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 38 episodes
 - [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 4 episodes
 - [Federalism](https://naveenkoti.github.io/courtroom-chronicles/topics/federalism/): 1 episode
