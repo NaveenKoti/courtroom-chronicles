@@ -50,24 +50,31 @@
     if (params.get("topic")) { topic = params.get("topic").toLowerCase(); }
     if (params.get("season")) { season = params.get("season"); }
     if (params.get("theme")) { theme = params.get("theme"); }
-    function apply() {
-      var terms = norm(q.value).split(" ").filter(Boolean), shown = 0;
+    var PAGE = 12, limit = PAGE, more = document.getElementById("more");
+    /* All cards stay in the HTML (search engines see them); the list only shows the first PAGE matches until "Load more". */
+    function apply(keep) {
+      if (keep !== true) limit = PAGE;
+      var terms = norm(q.value).split(" ").filter(Boolean), matches = 0;
+      cards.sort(function (a, b) { var d = a.getAttribute("data-n") - b.getAttribute("data-n"); return sort.value === "old" ? d : -d; })
+           .forEach(function (c) { list.appendChild(c); });
       cards.forEach(function (c) {
         var s = c.getAttribute("data-s"), ok = terms.every(function (t) { return s.indexOf(t) > -1; });
         if (ok && topic) ok = c.getAttribute("data-t").indexOf("|" + topic + "|") > -1;
         if (ok && season) ok = c.getAttribute("data-season") === season;
         if (ok && theme) ok = c.getAttribute("data-th") === theme;
-        c.hidden = !ok; if (ok) shown++;
+        if (ok) matches++;
+        c.hidden = !ok || matches > limit;
       });
-      cards.sort(function (a, b) { var d = a.getAttribute("data-n") - b.getAttribute("data-n"); return sort.value === "old" ? d : -d; })
-           .forEach(function (c) { list.appendChild(c); });
-      cnt.textContent = shown + (shown === 1 ? " episode" : " episodes");
-      none.hidden = shown !== 0;
+      var shown = Math.min(matches, limit);
+      cnt.textContent = matches > shown ? "Showing " + shown + " of " + matches + " episodes" : matches + (matches === 1 ? " episode" : " episodes");
+      none.hidden = matches !== 0;
+      if (more) { more.hidden = matches <= limit; more.textContent = "Load more episodes (" + (matches - shown) + " left)"; }
       chips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === topic); });
       seasonChips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-season") === season); });
       themeChips.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-th") === theme); });
     }
-    q.addEventListener("input", apply); sort.addEventListener("change", apply);
+    if (more) more.addEventListener("click", function () { limit += PAGE; apply(true); track("load_more", { shown: limit }); });
+    q.addEventListener("input", function () { apply(); }); sort.addEventListener("change", function () { apply(); });
     seasonChips.forEach(function (b) { b.addEventListener("click", function () { season = b.getAttribute("data-season"); apply(); track("season_filter", { season: season || "all" }); }); });
     chips.forEach(function (b) { b.addEventListener("click", function () { topic = b.getAttribute("data-t"); apply(); }); });
     themeChips.forEach(function (b) { b.addEventListener("click", function () { theme = b.getAttribute("data-th"); apply(); track("theme_filter", { theme: theme || "all" }); }); });

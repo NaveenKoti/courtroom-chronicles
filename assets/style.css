@@ -263,3 +263,9 @@ ol.tl p{margin:2px 0 0;font-size:.95rem}
 body.has-mp{padding-bottom:84px}
 body.has-mp .fab{bottom:92px}
 @media (max-width:640px){.mp{flex-wrap:wrap;gap:8px}.mp .mpt{flex-basis:100%}.mp input[type=range]{flex:1 1 120px}body.has-mp{padding-bottom:124px}body.has-mp .fab{bottom:132px}}
+
+/* home list: theme chips under search, load more */
+#themes{margin:0 0 10px}
+.loadmore{text-align:center;margin:22px 0 8px}
+.loadmore .btn{min-height:44px;padding:0 22px}
+.loadmore[hidden],#more[hidden]{display:none}

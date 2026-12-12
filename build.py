@@ -1123,6 +1123,11 @@ def render_index():
     n = len(episodes)
     latest = episodes[-1]
     topics_all = sorted({t for x in episodes for t in x.get("topics", [])})
+    _tc = {}
+    for _x in episodes:
+        for _t in set(_x.get("topics", [])):
+            _tc[_t] = _tc.get(_t, 0) + 1
+    topics_multi = [t for t in topics_all if _tc[t] >= 2]   # one-episode topics stay out of the home page chips; their pages remain
     desc = short("%s. %d episodes with plain-English case notes, timelines, legal principles and sources." % (site["tagline"], n), 158)
     ld = jsonld({"@context": "https://schema.org", "@graph": [
         {"@type": "PodcastSeries", "name": site["title"], "url": BASE + "/", "description": site["about"],
@@ -1152,8 +1157,8 @@ def render_index():
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
                '<input id="q" type="search" placeholder="Search cases, laws, topics (e.g. dying declaration, section 302, DNA)" autocomplete="off">'
                '<label class="sr" for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>'
-               '<details class="filters"><summary>Filter by theme, topic or season</summary>'
-               '<p class="small">Theme</p><p class="chips" id="themes">%s</p>'
+               '<p class="chips" id="themes" aria-label="Filter by theme">%s</p>'
+               '<details class="filters"><summary>More filters: season and topic</summary>'
                '<p class="small">Season</p>%s'
                '<p class="small">Topic</p><p class="chips" id="topics">%s</p></details>'
                '<p class="small" id="count" aria-live="polite">%d episodes</p>'
@@ -1162,7 +1167,7 @@ def render_index():
                        '<button type="button" class="chip" data-th="%s">%s</button>' % (k, esc(v)) for k, v in THEME_LABELS.items()),
                    season_chips(),
                    '<button type="button" class="chip on" data-t="">All</button>' + "".join(
-                       '<button type="button" class="chip" data-t="%s">%s</button>' % (esc(t.lower()), esc(t)) for t in topics_all), n))
+                       '<button type="button" class="chip" data-t="%s">%s</button>' % (esc(t.lower()), esc(t)) for t in topics_multi), n))
     for x in sorted(episodes, key=lambda z: -z["n"]):
         blob = " ".join([x["title"], x.get("caseName", ""), x["hook"], " ".join(x.get("topics", [])), " ".join(x.get("laws", [])),
                          " ".join(f.get("value", "") for f in x.get("facts", [])), " ".join(x.get("takeaways", [])),
@@ -1175,17 +1180,19 @@ def render_index():
                    '<span class="num">EP%03d</span><h3>%s</h3></a><p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
                        x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
                        esc(x["title"]), esc(x["hook"]), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x)))
-    out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p></section>\n')
-    if TOPICS:
-        out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
-            '<a class="chip" href="topics/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"]))
-            for t in sorted(TOPICS.values(), key=lambda t: (-len(t["eps"]), t["name"]))))
+    out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p>'
+               '<p class="loadmore"><button type="button" id="more" class="btn ghost" hidden>Load more episodes</button></p></section>\n')
     top = sorted(PAGES.values(), key=lambda p: -len(p["eps"]))[:8]
     if top:
         out.append('<section class="wrap" id="laws"><h2>Law finder</h2><p>Jump to a provision and see the old and new law with the cases behind it.</p>'
                    '<p class="chips">%s<a class="chip" href="laws/">All provisions →</a></p></section>\n' % "".join(
                        '<a class="chip" href="laws/%s/">%s</a>' % (esc(p["slug"]), esc("%s %s" % (p["section"], ACT_SHORT.get(p["code"], "")))) for p in top))
-    out.append('<section class="wrap" id="casefiles"><h2>Case files and study packs</h2><p>Each case has a revision-ready file with the facts, timeline, ruling, principles and sources. Study packs group ten cases by subject.</p><p class="chips"><a class="chip" href="case-files/">Browse case files and packs →</a></p></section>\n<section class="wrap" id="about"><h2>About</h2><p>%s</p></section>\n</main>\n' % esc(site["about"]))
+    out.append('<section class="wrap" id="casefiles"><h2>Case files and study packs</h2><p>Each case has a revision-ready file with the facts, timeline, ruling, principles and sources. Study packs group ten cases by subject.</p><p class="chips"><a class="chip" href="case-files/">Browse case files and packs →</a></p></section>\n')
+    if TOPICS:
+        out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
+            '<a class="chip" href="topics/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"]))
+            for t in sorted((t for t in TOPICS.values() if len(t["eps"]) >= 2), key=lambda t: (-len(t["eps"]), t["name"]))))
+    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p></section>\n</main>\n' % esc(site["about"]))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
