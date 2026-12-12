@@ -47,7 +47,7 @@ p{margin:0 0 1em}
 
 #episodes,#about{padding-top:var(--s5);padding-bottom:var(--s3)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-#q{flex:1 1 260px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+#q,#lq{flex:1 1 260px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
 #sort{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .chip{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}
@@ -292,3 +292,10 @@ body.has-mp .fab{bottom:92px}
   .card p.meta{grid-column:1/-1;grid-row:5}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* other sections: filters, empty state, key rulings full width */
+#lq{background:var(--surface);color:var(--text);font:inherit;min-height:44px}
+.empty{flex-basis:100%;margin:4px 0 0;color:var(--muted)}
+.rl li{display:block}
+.rl .ls{display:block;margin-bottom:2px}
+.rl .lt{display:block;max-width:none}

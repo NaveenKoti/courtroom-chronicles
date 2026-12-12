@@ -89,7 +89,13 @@
       var terms = norm(lq.value).split(" ").filter(Boolean);
       rows.forEach(function (r) { var s = r.getAttribute("data-s"); r.hidden = !terms.every(function (t) { return s.indexOf(t) > -1; }); });
       document.querySelectorAll(".lawgroup").forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+      var any = document.querySelector(".lawlist li:not([hidden])");
+      var em = document.getElementById("lempty"), cl = document.getElementById("lclear");
+      if (em) em.hidden = !!any || !terms.length;
+      if (cl) cl.hidden = !terms.length;
     });
+    var clr = document.getElementById("lclear");
+    if (clr) clr.addEventListener("click", function () { lq.value = ""; lq.dispatchEvent(new Event("input")); lq.focus(); });
   }
 
   /* ---------- share / copy ---------- */

@@ -285,7 +285,9 @@ def prov_label(p):
     s = "%s %s" % (p["section"], ACT_SHORT.get(p["code"], p["act"]))
     if p["news"]:
         a, sec = p["news"][0][0], p["news"][0][1]
-        s += " (now %s %s)" % (sec, ACT_SHORT.get(act_code(a), a))
+        now = "%s %s" % (sec, ACT_SHORT.get(act_code(a), a))
+        if re.sub(r"\W", "", now).lower() != re.sub(r"\W", "", s).lower():
+            s += " (now %s)" % now
     return s
 
 
@@ -875,6 +877,10 @@ def render_prov(p):
     return "".join(out)
 
 
+EMPTY = ('<button type="button" class="btn ghost" id="lclear" hidden>Clear</button>'
+         '<p class="empty" id="lempty" hidden>No matches. Try a shorter word, or clear the filter.</p>')
+
+
 def render_laws_index():
     url = BASE + "/laws/"
     nprov = len(prov)
@@ -885,7 +891,7 @@ def render_laws_index():
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Law finder</span></nav>\n' % esc(site["title"]))
     out.append('<h1>Law finder</h1><p class="lead">%d provisions that came up in the cases, shown as the law then and the law today.</p>\n'
                '<div class="tools"><label class="sr" for="lq">Filter provisions</label>'
-               '<input id="lq" type="search" placeholder="Filter (e.g. 302, evidence, remission)" autocomplete="off"></div>\n' % nprov)
+               '<input id="lq" type="search" placeholder="Filter (e.g. 302, evidence, remission)" autocomplete="off">%s</div>\n' % (nprov, EMPTY))
     groups = {}
     for p in prov.values():
         groups.setdefault(p["code"], []).append(p)
@@ -957,7 +963,7 @@ def render_glossary():
     out.append('<h1>Legal terms in plain English</h1><p class="lead">%d terms and principles from the cases, each explained in everyday words '
                'with the episodes where it mattered.</p>\n'
                '<div class="tools"><label class="sr" for="lq">Filter terms</label>'
-               '<input id="lq" type="search" placeholder="Filter (e.g. bail, evidence, immunity)" autocomplete="off"></div>\n' % len(ents))
+               '<input id="lq" type="search" placeholder="Filter (e.g. murder, evidence, immunity)" autocomplete="off">%s</div>\n' % (len(ents), EMPTY))
     groups = {}
     for e in ents:
         L = e["name"][:1].upper()
@@ -987,7 +993,7 @@ def render_rulings():
     out.append('<h1>Key rulings and principles</h1><p class="lead">What the court decided in each case, and the principles it applied, '
                'in plain words. Short quoted statements are verified against the judgment text; everything else is our summary.</p>\n'
                '<div class="tools"><label class="sr" for="lq">Filter rulings</label>'
-               '<input id="lq" type="search" placeholder="Filter (e.g. bail, negligence, Article 21)" autocomplete="off"></div>\n')
+               '<input id="lq" type="search" placeholder="Filter (e.g. murder, evidence, Article 21)" autocomplete="off">' + EMPTY + '</div>\n')
     for x in eps:
         j = x.get("judgment") or {}
         out.append('<section class="sec lawgroup"><h2><a href="../episodes/%s/">EP%03d: %s</a></h2>' % (esc(x["slug"]), x["n"], esc(label_with_case(x))))
@@ -1001,7 +1007,7 @@ def render_rulings():
             ctx = (q.get("context") or "").strip()
             out.append('<blockquote class="judgeq" data-s="%s"><p>\u201c%s\u201d</p><footer>%s%s</footer></blockquote>' % (
                 esc(norm(t)), esc(t), esc(by), (" \u2014 " + esc(ctx)) if ctx else ""))
-        out.append('<ul class="lawlist glosslist">')
+        out.append('<ul class="lawlist glosslist rl">')
         for p in (j.get("points") or []):
             out.append('<li data-s="%s"><span class="lt">%s</span></li>' % (esc(norm(p)), esc(p)))
         for p in (x.get("principles") or []):
