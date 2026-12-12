@@ -307,3 +307,6 @@ body.has-mp .fab{bottom:92px}
   .top nav a{flex:0 0 auto}
   .fab{display:none}
 }
+.acttabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.acttabs .chip{min-height:36px;display:inline-flex;align-items:center}
+.glosslist details summary{cursor:pointer;list-style:revert}
+.glosslist details{margin:0}

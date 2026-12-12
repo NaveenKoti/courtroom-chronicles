@@ -608,13 +608,13 @@ def cover_override(x):
     return p if os.path.exists(p) else ""
 
 
-def card_thumb(x, big=False):
+def card_thumb(x, big=False, root=""):
     """Episode YouTube thumbnail for lists (public, free). The art is square inside a 16:9 frame, so lists crop to a
     square from the large image. YouTube serves a 120px grey stand-in when the large image is missing; the onload
     check swaps to mqdefault (which always exists) in that case, and onerror does the same if the request fails."""
     cov = cover_override(x)
     if cov:
-        return '<img class="thumb" src="%s" width="720" height="720" loading="%s" alt="">' % (esc(cov), "eager" if big else "lazy")
+        return '<img class="thumb" src="%s%s" width="720" height="720" loading="%s" alt="">' % (root, esc(cov), "eager" if big else "lazy")
     v = yt_id(x)
     if not v:
         return placeholder(x)
@@ -673,16 +673,16 @@ def render_episode(x, prev, nxt):
     # v26: optional social block (hashtags + share links). Absent in older episodes, so their pages are unchanged.
     soc = x.get("social") if isinstance(x.get("social"), dict) else {}
     tags = [t for t in (soc.get("hashtags") or []) if isinstance(t, str) and re.fullmatch(r"#\w{2,40}", t)]
-    if tags:
-        out.append('<p class="chips" aria-label="Hashtags">%s</p>' % "".join('<span class="chip">%s</span>' % esc(t) for t in tags))
+    # Hashtags are not shown on the page any more (clutter); the one share row below replaces the caption line.
     cap = soc.get("caption") if isinstance(soc.get("caption"), str) else ""
-    if cap:
+    if False and cap:  # retired: one share row only
         msg = quote(cap + " " + url)
         out.append('<p class="meta">Share this case: <a href="https://wa.me/?text=%s" rel="noopener" target="_blank">WhatsApp</a> &middot; '
                    '<a href="https://twitter.com/intent/tweet?text=%s" rel="noopener" target="_blank">X</a> &middot; '
                    '<a href="https://www.linkedin.com/sharing/share-offsite/?url=%s" rel="noopener" target="_blank">LinkedIn</a></p>'
                    % (msg, msg, quote(url, safe="")))
     out.append('</header>\n')
+    img_at = len(out)
     vid = re.search(r"[?&]v=([\w-]{6,})$", x.get("ytUrl", ""))
     cov = cover_override(x)
     if cov:
@@ -705,15 +705,15 @@ def render_episode(x, prev, nxt):
     else:
         out.append('<div class="epimg-ph">%s</div>\n' % placeholder(x))
 
-    if (x.get("judgment") or {}).get("outcome"):
-        out.append('<aside class="verdict"><strong>The decision in one line</strong><p>%s</p></aside>\n' % esc(x["judgment"]["outcome"]))
-
+    img_html = "".join(out[img_at:])
+    del out[img_at:]
     out.append(player_block(x) + "\n")
     share_text = "%s: %s" % (x["title"], url)
     out.append('<p class="share"><a class="btn ghost" rel="noopener" target="_blank" href="https://wa.me/?text=%s">Share on WhatsApp</a>'
                '<button type="button" class="btn ghost" data-copy="%s">Copy link</button>'
                '<button type="button" class="btn ghost" data-share="%s" data-url="%s" hidden>Share…</button></p>\n'
                % (quote(share_text), esc(url), esc(x["title"]), esc(url)))
+    out.append(img_html)  # cover art sits under the player, after the one share row
 
     if x.get("facts"):
         out.append('<dl class="facts">%s</dl>\n' % "".join(
@@ -777,6 +777,8 @@ def render_episode(x, prev, nxt):
         out.append('<nav class="toc" aria-label="On this page"><strong>On this page</strong> %s</nav>\n' %
                    " ".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in toc))
     out.extend(body)
+    if (x.get("judgment") or {}).get("outcome"):
+        out.append('<aside class="verdict"><strong>The decision in one line</strong><p>%s</p></aside>\n' % esc(x["judgment"]["outcome"]))
 
     related = sorted((r for r in episodes if r is not x),
                      key=lambda r: (-len(set(r.get("topics", [])) & set(topics)), abs(r["n"] - x["n"])))[:3]
@@ -821,7 +823,8 @@ def render_topic(t):
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">%s</a> › <span>%s</span></nav>\n' % (esc(site["title"]), esc(t["name"])))
     out.append('<article><header class="eph"><p class="kicker">Topic</p><h1>%s cases</h1><p class="hook">%d episode%s on this topic.</p></header>\n'
                % (esc(t["name"]), n, "" if n == 1 else "s"))
-    out.append(section("episodes", "Episodes", ep_list(t["eps"], 2)))
+    out.append('<section class="sec" id="episodes"><h2>Episodes</h2><ul class="cards">%s</ul></section>\n' % "".join(
+        card_html(x, "../../") for x in sorted(t["eps"], key=lambda r: -r["n"])))
     others = [o for o in TOPICS.values() if o is not t]
     if others:
         out.append('<section class="sec"><h2>Other topics</h2><p class="chips">%s</p></section>\n' % "".join(
@@ -900,9 +903,11 @@ def render_laws_index():
     def secnum(p):
         m = re.search(r"(\d+)", p["section"])
         return (int(m.group(1)) if m else 9999, p["section"])
+    out.append('<nav class="acttabs" aria-label="Jump to act">%s</nav>\n' % " ".join(
+        '<a class="chip" href="#act-%s">%s</a>' % (esc(c), esc(ACT_SHORT.get(c, groups[c][0]["act"]))) for c in order))
     for code in order:
         ps = sorted(groups[code], key=secnum)
-        out.append('<section class="sec lawgroup"><h2>%s</h2><ul class="lawlist">' % esc(ps[0]["act"]))
+        out.append('<section class="sec lawgroup" id="act-%s"><h2>%s</h2><ul class="lawlist">' % (esc(code), esc(ps[0]["act"])))
         for p in ps:
             if p["slug"] in PAGES:
                 link = '<a href="%s/">%s</a>' % (esc(p["slug"]), esc(prov_label(p)))
@@ -975,8 +980,15 @@ def render_glossary():
         for e in groups[L]:
             eps = ", ".join('<a href="../episodes/%s/">EP%03d</a>' % (esc(r["slug"]), r["n"]) for r in sorted(e["eps"], key=lambda r: r["n"])[:6])
             lat = (' <em class="lat">(%s)</em>' % esc(e["latin"])) if e["latin"] else ""
+            m = e["meaning"]
+            cut = re.search(r"(?<=[.!?;])\s", m[:160]) or re.search(r"\s", m[100:]) and None
+            if len(m) > 180:
+                at = cut.start() + 1 if cut else m.rfind(" ", 0, 120)
+                meaning = '<details><summary>%s &hellip;</summary>%s</details>' % (esc(m[:at].rstrip(" ,;:")), esc(m[at:].lstrip()))
+            else:
+                meaning = esc(m)
             out.append('<li data-s="%s"><span class="ls">%s%s</span><span class="lt">%s</span><span class="lc">%s</span></li>' % (
-                esc(norm(e["name"] + " " + e["latin"] + " " + e["meaning"])), esc(e["name"]), lat, esc(e["meaning"]),
+                esc(norm(e["name"] + " " + e["latin"] + " " + e["meaning"])), esc(e["name"]), lat, meaning,
                 ("Seen in " + eps) if eps else ""))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
@@ -1044,6 +1056,10 @@ def render_casefiles(cf):
                        '<p class="meta">Not on sale yet. <a href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
                            esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(FEEDBACK_URL)))
         out.append("</ul></section>\n")
+    sample = max(episodes, key=lambda r: (bool(r.get("judgment", {}).get("points")), len(r.get("timeline") or []) + len(r.get("principles") or []), -r["n"]), default=None)
+    if sample:
+        out.append('<p class="learn">Free sample: <a href="../episodes/%s/">EP%03d, %s</a> has the full case notes (facts, timeline, ruling, principles, law then and now, sources) on one page.</p>\n' % (
+            esc(sample["slug"]), sample["n"], esc(sample["title"])))
     if cases:
         out.append('<section class="sec"><h2>Individual case files</h2>'
                    '<div class="tools"><label class="sr" for="lq">Filter case files</label>'
@@ -1086,9 +1102,7 @@ def render_season(num):
     out.append('<article><header class="eph"><p class="kicker">Season %d</p><h1>%s: Season %d</h1><p class="hook">%s</p></header>\n'
                % (num, esc(site["title"]), num, esc(blurb)))
     others = [n for n in sorted(SEASON_EPS) if n != num]
-    out.append('<ul class="rel">%s</ul>' % "".join(
-        '<li><a href="../../episodes/%s/"><span class="num">S%d · E%d</span> %s</a></li>' % (esc(r["slug"]), r["season"], r["sep"], esc(label_with_case(r)))
-        for r in sorted(eps, key=lambda r: -r["n"])))
+    out.append('<ul class="cards">%s</ul>' % "".join(card_html(r, "../../") for r in sorted(eps, key=lambda r: -r["n"])))
     if others:
         out.append('<p class="chips">%s</p>' % "".join('<a class="chip" href="../%d/">Season %d →</a>' % (n, n) for n in others))
     out.append("</article>\n</main>\n" + footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
@@ -1138,17 +1152,26 @@ def hero_play(x):
             % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), esc(x["slug"])))
 
 
-def card_actions(x):
+def card_actions(x, root=""):
     """Play button (hidden until app.js runs) plus the case notes link. Without audio only the link shows."""
     a = x.get("audio") or {}
     url = safe_url(a.get("url"))
     d = dur_label(a.get("duration"))
     play = ""
     if url:
-        play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="episodes/%s/" '
+        play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="%sepisodes/%s/" '
                 'aria-label="Play episode %d: %s"><span aria-hidden="true">&#9654;</span> Play%s</button>'
-                % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
-    return '<div class="cact">%s<a class="cnotes" href="episodes/%s/">Case notes</a></div>' % (play, esc(x["slug"]))
+                % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), root, esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
+    return '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
+
+
+def card_html(x, root=""):
+    """One episode card: art, number, title, hook, court/year/theme, play and case notes. Same markup on every list."""
+    meta = " · ".join(v for v in (short_court(x), fact_year(x)) if v)
+    return ('<li class="card"><a href="%sepisodes/%s/">%s<span class="num">EP%03d</span><h3>%s</h3></a>'
+            '<p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
+                root, esc(x["slug"]), card_thumb(x, root=root), x["n"], esc(x["title"]), esc(x["hook"]), esc(meta),
+                (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x, root)))
 
 
 def render_index():
