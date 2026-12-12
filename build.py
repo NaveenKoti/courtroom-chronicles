@@ -526,7 +526,7 @@ def platform_links(ln, primary=False, plain=False):
             out.append('<a href="%s" rel="noopener" target="_blank">%s</a>' % (esc(u), label))
         else:
             out.append('<a class="btn %s p-%s" href="%s" rel="noopener" target="_blank">%s</a>' % (
-                "" if primary else "ghost", key, esc(u), ("Listen on " + label) if (primary and key != "rss") else label))
+                "" if (primary and key == "spotify") else "ghost", key, esc(u), ("Listen on " + label) if (primary and key != "rss") else label))
     return "".join(out)
 
 
@@ -1106,6 +1106,17 @@ def dur_label(d):
     return "%d min" % mins if mins < 60 else ("%d h %d min" % (mins // 60, mins % 60) if mins % 60 else "%d h" % (mins // 60))
 
 
+def hero_play(x):
+    """'Play latest episode' button for the home hero (hidden until app.js runs; omitted when there is no audio)."""
+    a = x.get("audio") or {}
+    url = safe_url(a.get("url"))
+    if not url:
+        return ""
+    return ('<p class="heroplay"><button type="button" class="cplay hero-play" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" '
+            'data-href="episodes/%s/"><span aria-hidden="true">&#9654;</span> Play latest episode</button></p>'
+            % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), esc(x["slug"])))
+
+
 def card_actions(x):
     """Play button (hidden until app.js runs) plus the case notes link. Without audio only the link shows."""
     a = x.get("audio") or {}
@@ -1142,12 +1153,12 @@ def render_index():
     out.append("<body>\n" + header(0) + "<main id=\"main\">\n")
     out.append('<section class="hero"><div class="wrap herogrid"><div>'
                '<p class="kicker">Podcast · case notes · law finder</p><h1>%s</h1><p class="lead">%s</p>'
-               '<div class="btns">%s</div>'
+               '%s<div class="btns">%s</div>'
                '<ul class="stats"><li><strong>%d</strong> episodes</li><li><strong>%d</strong> topics</li><li><strong>%d</strong> provisions explained</li></ul>'
                '</div>'
                '<a class="latest" href="episodes/%s/">%s<span class="kicker">Latest · Season %d · Episode %d</span><strong>%s</strong>'
                '<span class="lo">%s</span><span class="go">Read the case notes →</span></a></div></section>\n'
-               % (esc(site["title"]), esc(site["tagline"]), platform_links(LINKS, primary=True), n, len(topics_all), len(prov),
+               % (esc(site["title"]), esc(site["tagline"]), hero_play(latest), platform_links(LINKS, primary=True), n, len(topics_all), len(prov),
                   esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
     out.append('<section class="wrap how" aria-label="How it works"><ol>'
                '<li><span>1</span><div><strong>Listen to the story</strong>Each case is told as an episode you can play anywhere.</div></li>'
