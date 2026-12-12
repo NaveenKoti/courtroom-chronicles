@@ -270,11 +270,11 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 ## Laws covered
 
 - [Article 136 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-136/)
-- [Article 14 Constitution (now Article 14 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-14/)
-- [Article 142 Constitution (now Article 142 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-142/)
+- [Article 14 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-14/)
+- [Article 142 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-142/)
 - [Article 19 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19/)
 - [Article 19(1)(a) Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19-1-a/)
-- [Article 21 Constitution (now Article 21 Constitution)](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-21/)
+- [Article 21 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-21/)
 - [Article 22 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-22/)
 - [Article 32 Constitution](https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-32/)
 - [Section 125 CrPC (now Section 144 BNSS)](https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-125/)
