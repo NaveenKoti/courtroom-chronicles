@@ -260,7 +260,7 @@ prov = {}
 for x in episodes:
     for m in x.get("lawMapping", []):
         o = m.get("old") or {}
-        sec = o.get("section", "")
+        sec = re.sub(r"(\d)\s*-\s*([A-Za-z])\b", r"\1\2", o.get("section", ""))  # 120-B -> 120B
         if not sec:
             continue
         code = act_code(o.get("act", ""))
@@ -968,8 +968,10 @@ def render_glossary():
     for e in ents:
         L = e["name"][:1].upper()
         groups.setdefault(L if L.isalpha() else "#", []).append(e)
+    out.append('<nav class="azbar" aria-label="Jump to letter">%s</nav>\n' % " ".join(
+        '<a href="#g-%s">%s</a>' % (esc(L if L != "#" else "num"), esc(L)) for L in sorted(groups)))
     for L in sorted(groups):
-        out.append('<section class="sec lawgroup"><h2>%s</h2><ul class="lawlist glosslist">' % esc(L))
+        out.append('<section class="sec lawgroup" id="g-%s"><h2>%s</h2><ul class="lawlist glosslist">' % (esc(L if L != "#" else "num"), esc(L)))
         for e in groups[L]:
             eps = ", ".join('<a href="../episodes/%s/">EP%03d</a>' % (esc(r["slug"]), r["n"]) for r in sorted(e["eps"], key=lambda r: r["n"])[:6])
             lat = (' <em class="lat">(%s)</em>' % esc(e["latin"])) if e["latin"] else ""
@@ -1030,7 +1032,7 @@ def render_casefiles(cf):
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Case files</span></nav>\n' % esc(site["title"]))
     out.append('<h1>Case files and study packs</h1><p class="lead">Each case file sets out the facts, timeline, what the court decided, the principles in plain English, '
                'old and new law, and sources. Study packs group cases for revision. Both update on their own when a new episode is published. '
-               'Downloads will be available in the store.</p>\n')
+               'Downloads are not on sale yet. <a href="%s" target="_blank" rel="noopener">Tell us you want them</a> and we will let you know.</p>\n' % esc(FEEDBACK_URL))
     if not cases:
         out.append("<p>Case files are being prepared.</p>")
     if packs:
@@ -1039,8 +1041,8 @@ def render_casefiles(cf):
             pk = p["pack"]
             eps = ", ".join("EP%03d" % x["n"] for x in sorted(p["cases"], key=lambda r: r["n"]))
             out.append('<li class="card"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
-                       '<p class="meta">Available in the store once it opens.</p></li>' % (
-                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps)))
+                       '<p class="meta">Not on sale yet. <a href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
+                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(FEEDBACK_URL)))
         out.append("</ul></section>\n")
     if cases:
         out.append('<section class="sec"><h2>Individual case files</h2>'

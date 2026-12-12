@@ -299,3 +299,4 @@ body.has-mp .fab{bottom:92px}
 .rl li{display:block}
 .rl .ls{display:block;margin-bottom:2px}
 .rl .lt{display:block;max-width:none}
+.azbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;position:sticky;top:0;background:var(--bg,#fff);padding:8px 0;z-index:5}.azbar a{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none}.lawgroup{scroll-margin-top:64px}
