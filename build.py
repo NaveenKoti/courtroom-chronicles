@@ -559,7 +559,8 @@ def player_block(x):
              % (esc(norm(x["title"])), x["n"], esc(LINKS.get("rss") or ""), esc(ln.get("spotifyShowId") or ""),
                 esc(apple_embed(ln)), esc(x["id"]))]
     parts.append('<h2>Listen</h2>')
-    parts.append('<p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p>')
+    if x["n"] <= 67:   # EP068 onwards is narrated at the faster pace, so no tip is needed
+        parts.append('<p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p>')
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
     parts.append('<div class="pbar"><span class="pstat" aria-live="polite"></span>'
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1×</button></div>')
@@ -600,14 +601,16 @@ def placeholder(x):
 
 
 def card_thumb(x, big=False):
-    """Episode YouTube thumbnail for lists (public, free). mqdefault always exists; maxres only for the big 'latest' tile."""
+    """Episode YouTube thumbnail for lists (public, free). The art is square inside a 16:9 frame, so lists crop to a
+    square from the large image. YouTube serves a 120px grey stand-in when the large image is missing; the onload
+    check swaps to mqdefault (which always exists) in that case, and onerror does the same if the request fails."""
     v = yt_id(x)
     if not v:
         return placeholder(x)
-    src = "maxresdefault" if big else "mqdefault"
-    fb = "" if not big else ' onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/%s/mqdefault.jpg\'"' % v
-    return ('<img class="thumb" src="https://i.ytimg.com/vi/%s/%s.jpg" width="%d" height="%d" loading="%s" alt="" '
-            'referrerpolicy="no-referrer"%s>' % (v, src, 1280 if big else 320, 720 if big else 180, "eager" if big else "lazy", fb))
+    fb = "https://i.ytimg.com/vi/%s/mqdefault.jpg" % v
+    return ('<img class="thumb" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="%d" height="%d" loading="%s" alt="" '
+            'referrerpolicy="no-referrer" onload="if(this.naturalWidth&lt;=120){this.onload=null;this.src=\'%s\'}" '
+            'onerror="this.onerror=null;this.src=\'%s\'">' % (v, 720, 720, "eager" if big else "lazy", fb, fb)).replace("&lt;", "<")
 
 
 def render_episode(x, prev, nxt):
@@ -1071,6 +1074,51 @@ def render_season(num):
     return "".join(out)
 
 
+def short_court(x):
+    """Short court name for cards: drops bench or jurisdiction detail in brackets and 'of India' / 'of Judicature at'."""
+    c = re.split(r"\s*[;/]\s*", re.sub(r"\s*\([^)]*\)", "", fact(x, "Court")))[0].strip()
+    c = re.sub(r"^Supreme Court of India$", "Supreme Court", c)
+    m = re.match(r"^High Court of Judicature at (.+)$", c, re.I) or re.match(r"^High Court of (.+)$", c, re.I)
+    if m:
+        c = m.group(1).strip() + " High Court"
+    return c
+
+
+def fact_year(x):
+    y = fact(x, "Year")
+    cands = [y] if y else []
+    cands += [f.get("value", "") for f in x.get("facts", []) if re.search(r"date|decid|judg", f.get("label", ""), re.I)]
+    for v in cands:
+        m = re.search(r"\b(1[89]\d\d|20\d\d)\b", v or "")
+        if m:
+            return m.group(1)
+    return ""
+
+
+def dur_label(d):
+    """'00:14:08' -> '14 min' (rounded); '01:05:00' -> '1 h 5 min'. Empty if unknown."""
+    m = re.match(r"^(?:(\d+):)?(\d+):(\d+)$", str(d or "").strip())
+    if not m:
+        return ""
+    mins = int(m.group(1) or 0) * 60 + int(m.group(2)) + (1 if int(m.group(3)) >= 30 else 0)
+    if mins < 1:
+        return ""
+    return "%d min" % mins if mins < 60 else ("%d h %d min" % (mins // 60, mins % 60) if mins % 60 else "%d h" % (mins // 60))
+
+
+def card_actions(x):
+    """Play button (hidden until app.js runs) plus the case notes link. Without audio only the link shows."""
+    a = x.get("audio") or {}
+    url = safe_url(a.get("url"))
+    d = dur_label(a.get("duration"))
+    play = ""
+    if url:
+        play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="episodes/%s/" '
+                'aria-label="Play episode %d: %s"><span aria-hidden="true">&#9654;</span> Play%s</button>'
+                % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
+    return '<div class="cact">%s<a class="cnotes" href="episodes/%s/">Case notes</a></div>' % (play, esc(x["slug"]))
+
+
 def render_index():
     n = len(episodes)
     latest = episodes[-1]
@@ -1095,7 +1143,7 @@ def render_index():
                '<a class="latest" href="episodes/%s/">%s<span class="kicker">Latest · Season %d · Episode %d</span><strong>%s</strong>'
                '<span class="lo">%s</span><span class="go">Read the case notes →</span></a></div></section>\n'
                % (esc(site["title"]), esc(site["tagline"]), platform_links(LINKS, primary=True), n, len(topics_all), len(prov),
-                  esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(outcome(latest), 170))))
+                  esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
     out.append('<section class="wrap how" aria-label="How it works"><ol>'
                '<li><span>1</span><div><strong>Listen to the story</strong>Each case is told as an episode you can play anywhere.</div></li>'
                '<li><span>2</span><div><strong>Read the case notes</strong>Timeline, key holdings and plain-English principles.</div></li>'
@@ -1122,11 +1170,11 @@ def render_index():
                          " ".join("%s %s %s" % ((m.get("old") or {}).get("section", ""), (m.get("old") or {}).get("title", ""),
                                                 (m.get("new") or {}).get("section", "")) for m in x.get("lawMapping", [])),
                          " ".join(x.get("summary", [])[:1])])
-        meta = " · ".join(v for v in (x.get("caseName"), fact(x, "Court"), fact(x, "Year")) if v)
+        meta = " · ".join(v for v in (short_court(x), fact_year(x)) if v)
         out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-th="%s" data-season="%d"><a href="episodes/%s/">%s'
-                   '<span class="num">EP%03d</span> <span class="sbadge">S%d · E%d</span><h3>%s</h3></a><p>%s</p><p class="meta">%s%s</p>%s</li>\n' % (
+                   '<span class="num">EP%03d</span><h3>%s</h3></a><p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
                        x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
-                       x["season"], x["sep"], esc(x["title"]), esc(short(outcome(x), 150)), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", fb_block(x)))
+                       esc(x["title"]), esc(x["hook"]), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x)))
     out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p></section>\n')
     if TOPICS:
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
@@ -1134,10 +1182,10 @@ def render_index():
             for t in sorted(TOPICS.values(), key=lambda t: (-len(t["eps"]), t["name"]))))
     top = sorted(PAGES.values(), key=lambda p: -len(p["eps"]))[:8]
     if top:
-        out.append('<section class="wrap" id="laws"><h2>Browse by law</h2><p>Jump to a provision and see the old and new law with the cases behind it.</p>'
+        out.append('<section class="wrap" id="laws"><h2>Law finder</h2><p>Jump to a provision and see the old and new law with the cases behind it.</p>'
                    '<p class="chips">%s<a class="chip" href="laws/">All provisions →</a></p></section>\n' % "".join(
                        '<a class="chip" href="laws/%s/">%s</a>' % (esc(p["slug"]), esc("%s %s" % (p["section"], ACT_SHORT.get(p["code"], "")))) for p in top))
-    out.append('<section class="wrap" id="casefiles"><h2>Case files and study packs</h2><p>Each case has a revision-ready file with the facts, timeline, ruling, principles and sources. Study packs group ten cases by subject.</p><p class="chips"><a class="chip" href="case-files/">Browse case files and packs →</a></p></section>\n<section class="wrap" id="about"><h2>About</h2><p>%s</p><p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p></section>\n</main>\n' % esc(site["about"]))
+    out.append('<section class="wrap" id="casefiles"><h2>Case files and study packs</h2><p>Each case has a revision-ready file with the facts, timeline, ruling, principles and sources. Study packs group ten cases by subject.</p><p class="chips"><a class="chip" href="case-files/">Browse case files and packs →</a></p></section>\n<section class="wrap" id="about"><h2>About</h2><p>%s</p></section>\n</main>\n' % esc(site["about"]))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
