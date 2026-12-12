@@ -300,3 +300,10 @@ body.has-mp .fab{bottom:92px}
 .rl .ls{display:block;margin-bottom:2px}
 .rl .lt{display:block;max-width:none}
 .azbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;position:sticky;top:0;background:var(--bg,#fff);padding:8px 0;z-index:5}.azbar a{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none}.lawgroup{scroll-margin-top:64px}
+/* small screens: header menu in one scrollable row, feedback lives in the footer */
+@media (max-width:640px){
+  .top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{flex:0 0 auto}
+  .fab{display:none}
+}
