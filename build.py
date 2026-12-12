@@ -600,10 +600,19 @@ def placeholder(x):
             '<b>EP%03d</b></span>' % (x["n"], LOGO_SHAPES % {"fg": "currentColor"}, x["n"]))
 
 
+def cover_override(x):
+    """Optional hand-made cover: data/covers/<id>.webp (square) beats the YouTube image when the YouTube frame is wrong."""
+    p = "data/covers/%s.webp" % x["id"]
+    return p if os.path.exists(p) else ""
+
+
 def card_thumb(x, big=False):
     """Episode YouTube thumbnail for lists (public, free). The art is square inside a 16:9 frame, so lists crop to a
     square from the large image. YouTube serves a 120px grey stand-in when the large image is missing; the onload
     check swaps to mqdefault (which always exists) in that case, and onerror does the same if the request fails."""
+    cov = cover_override(x)
+    if cov:
+        return '<img class="thumb" src="%s" width="720" height="720" loading="%s" alt="">' % (esc(cov), "eager" if big else "lazy")
     v = yt_id(x)
     if not v:
         return placeholder(x)
@@ -673,7 +682,11 @@ def render_episode(x, prev, nxt):
                    % (msg, msg, quote(url, safe="")))
     out.append('</header>\n')
     vid = re.search(r"[?&]v=([\w-]{6,})$", x.get("ytUrl", ""))
-    if vid and og:
+    cov = cover_override(x)
+    if cov:
+        out.append('<img class="epimg" src="../../%s" width="720" height="720" style="aspect-ratio:1/1;object-fit:cover;max-width:480px" '
+                   'alt="Episode %d: %s" fetchpriority="high">\n' % (esc(cov), x["n"], esc(x["title"])))
+    elif vid and og:
         # The episode's own YouTube thumbnail (public, free). Falls back: HD -> standard size -> generated card.
         v = vid.group(1)
         out.append(
