@@ -114,7 +114,7 @@
   (function () {
     var btns = document.querySelectorAll(".cplay");
     if (!btns.length) return;
-    var bar = null, au = null, cur = null, last = 0, rates = [1, 1.25, 1.5, 1.75, 2, 0.85], ri = 0;
+    var bar = null, au = null, cur = null, last = 0, rates = [1, 1.25, 1.5, 1.75, 2, 0.85], ri = 2;   /* start at 1.5x */
     function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
     function build() {
       bar = document.createElement("div"); bar.className = "mp"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Audio player"); bar.hidden = true;
@@ -123,7 +123,7 @@
         '<button type="button" class="mpp" aria-label="Play">&#9654;</button>' +
         '<button type="button" class="mpf" aria-label="Forward 30 seconds">+30</button>' +
         '<input type="range" class="mpr" min="0" max="100" value="0" step="1" aria-label="Seek">' +
-        '<button type="button" class="mpv" aria-label="Playback speed">1\u00d7</button>' +
+        '<button type="button" class="mpv" aria-label="Playback speed">1.5\u00d7</button>' +
         '<button type="button" class="mpx" aria-label="Close player">&#10005;</button>';
       au = document.createElement("audio"); au.preload = "none"; bar.appendChild(au);
       document.body.appendChild(bar);
@@ -132,7 +132,7 @@
       pp.addEventListener("click", function () { if (au.paused) au.play(); else au.pause(); });
       bar.querySelector(".mpb").addEventListener("click", function () { au.currentTime = Math.max(0, au.currentTime - 15); });
       bar.querySelector(".mpf").addEventListener("click", function () { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30); });
-      bar.querySelector(".mpv").addEventListener("click", function () { ri = (ri + 1) % rates.length; au.playbackRate = rates[ri]; this.textContent = rates[ri] + "\u00d7"; });
+      bar.querySelector(".mpv").addEventListener("click", function () { ri = (ri + 1) % rates.length; au.defaultPlaybackRate = au.playbackRate = rates[ri]; this.textContent = rates[ri] + "\u00d7"; });
       rg.addEventListener("input", function () { if (au.duration) au.currentTime = au.duration * rg.value / 100; });
       bar.querySelector(".mpx").addEventListener("click", function () {
         if (cur) store("cc-pos-" + cur.id, String(au.currentTime));
@@ -155,7 +155,7 @@
         if (cur) store("cc-pos-" + cur.id, String(au.currentTime));
         cur = { id: id, href: b.getAttribute("data-href") };
         au.src = b.getAttribute("data-src");
-        au.playbackRate = rates[ri];
+        au.defaultPlaybackRate = au.playbackRate = rates[ri];
         var saved = parseFloat(store("cc-pos-" + id));
         if (saved > 5) au.addEventListener("loadedmetadata", function once() { au.removeEventListener("loadedmetadata", once); if (saved < au.duration - 10) au.currentTime = saved; });
         bar.querySelector(".mpt strong").textContent = "EP" + ("00" + b.getAttribute("data-n")).slice(-3) + ": " + b.getAttribute("data-title");
@@ -216,9 +216,10 @@
 
   function ready() {
     audio.hidden = false;
-    var rates = [1, 1.25, 1.5, 1.75, 2, 0.85], i = 0;
+    var rates = [1, 1.25, 1.5, 1.75, 2, 0.85], i = 2;   /* start at 1.5x */
+    audio.defaultPlaybackRate = audio.playbackRate = rates[i];
     speed.hidden = false;
-    speed.addEventListener("click", function () { i = (i + 1) % rates.length; audio.playbackRate = rates[i]; speed.textContent = rates[i] + "×"; });
+    speed.addEventListener("click", function () { i = (i + 1) % rates.length; audio.defaultPlaybackRate = audio.playbackRate = rates[i]; speed.textContent = rates[i] + "×"; });
     var saved = parseFloat(store(key));
     audio.addEventListener("loadedmetadata", function () { if (saved > 5 && saved < audio.duration - 10) { audio.currentTime = saved; stat.textContent = "Resumed where you left off."; } });
     var last = 0;

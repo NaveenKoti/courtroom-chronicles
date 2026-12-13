@@ -552,6 +552,9 @@ def fb_block(x, label=False):
             '<span class="fbt small" aria-live="polite"></span></div>' % (esc(x["id"]), x["n"], '<span class="fbl small">Did you like this episode?</span>' if label else ""))
 
 
+SPEED_TIP = '<p class="small speedtip">Listening tip: we recommend 1.5x speed. The player on this site starts at 1.5x, and you can change it any time.</p>'
+
+
 def player_block(x):
     a = x.get("audio") or {}
     url = safe_url(a.get("url"))
@@ -561,11 +564,10 @@ def player_block(x):
              % (esc(norm(x["title"])), x["n"], esc(LINKS.get("rss") or ""), esc(ln.get("spotifyShowId") or ""),
                 esc(apple_embed(ln)), esc(x["id"]))]
     parts.append('<h2>Listen</h2>')
-    if x["n"] <= 67:   # EP068 onwards is narrated at the faster pace, so no tip is needed
-        parts.append('<p class="small speedtip">Listening tip: the narration sounds most natural at about 1.25x to 1.3x speed. If it feels slow, speed it up in your player.</p>')
+    parts.append(SPEED_TIP)
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
     parts.append('<div class="pbar"><span class="pstat" aria-live="polite"></span>'
-                 '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1×</button></div>')
+                 '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1.5×</button></div>')
     parts.append('<div class="embed" hidden></div>')
     parts.append('<div class="btns">%s</div>' % platform_links(ln))
     parts.append(fb_block(x, True))
@@ -1247,7 +1249,7 @@ def render_index():
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
             '<a class="chip" href="topics/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"]))
             for t in sorted((t for t in TOPICS.values() if len(t["eps"]) >= 2), key=lambda t: (-len(t["eps"]), t["name"]))))
-    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p></section>\n</main>\n' % esc(site["about"]))
+    out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p>%s</section>\n</main>\n' % (esc(site["about"]), SPEED_TIP))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
