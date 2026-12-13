@@ -1,0 +1,236 @@
+{
+  "id": "ep071",
+  "title": "Shadowed Truth: When Prison Officials Tried to Stop a Magazine From Printing a Convict's Life Story",
+  "hook": "When a Tamil weekly magazine announced it would publish a death-row prisoner's manuscript naming senior officials, could the State stop the presses before a single word was printed?",
+  "topics": [
+    "Privacy",
+    "Constitutional law",
+    "Fundamental rights"
+  ],
+  "laws": [
+    "Constitution of India, Articles 19(1)(a), 19(2), 21, 32, 105, and 194",
+    "Indian Penal Code, 1860, Sections 499 and 500",
+    "Bharatiya Nyaya Sanhita, 2023, Section 356",
+    "Official Secrets Act, 1923"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India (2-Judge Bench)"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "7 October 1994"
+    },
+    {
+      "label": "Originating Publication",
+      "value": "A Tamil weekly magazine in Madras announced on 21 May 1994 that it would serialise a 300-page prison manuscript, and printed three issues in June 1994"
+    },
+    {
+      "label": "State Action Challenged",
+      "value": "A 15 June 1994 letter from the Inspector General of Prisons demanding immediate stoppage of the series and warning of legal action for blackmailing"
+    },
+    {
+      "label": "Key Assumption",
+      "value": "Because the prisoner, his wife, and his lawyer were not parties, the Supreme Court assumed the prisoner had neither written nor authorised the autobiography"
+    },
+    {
+      "label": "Outcome",
+      "value": "Petition allowed; prior restraint barred, privacy defined as the \"right to be let alone\", and State barred from suing for defamation"
+    }
+  ],
+  "summary": [
+    "In May 1994, a Tamil weekly magazine in Madras announced it would serialise the 300-page prison autobiography of a condemned inmate convicted of six murders and awaiting a decision on his mercy petition. The magazine's editors claimed the prisoner had written the manuscript while confined in Chengalpattu sub-jail in 1991 and passed it through his wife to his lawyer for publication, alleging close ties between the prisoner and several Indian Administrative Service and Indian Police Service officers.",
+    "After three instalments appeared in June 1994, the Inspector General of Prisons sent an official letter on 15 June 1994 calling the autobiography claim false, noting no power of attorney had been executed before prison officials under prison rules, and warning of legal action for blackmailing if publication did not stop. Recalling an earlier 1991 phone-tapping report that had been followed by arrests and press raids, the editors paused publication and moved the courts, eventually filing a writ petition under Article 32 of the Constitution of India before the Supreme Court of India.",
+    "Because neither the prisoner, his wife, nor his lawyer was a party to the writ petition, a two-judge bench refused to decide the disputed question of authorship and instead tested the case at its hardest point—assuming the prisoner had neither written nor authorised the biography. On 7 October 1994, the court treated the petition as a special leave petition against the Madras High Court's dismissal and allowed it.",
+    "The bench laid down six foundational principles balancing Article 21 privacy and Article 19(1)(a) press freedom. It defined privacy as the \"right to be let alone\" over personal and family life, carved out an exception for matters already in public records (while shielding female victims of sexual offences under Article 19(2) decency), protected press commentary on public officials' official conduct unless published with reckless disregard for the truth, barred the State from suing for defamation, and held that neither the State nor prison officials may impose prior restraint on publication."
+  ],
+  "timeline": [
+    {
+      "date": "1991-05-31",
+      "title": "Death Sentence Passed in Murder Trial",
+      "text": "The Sessions Judge at Chengalpattu convicts the prisoner of six murders and sentences him to death; the Madras High Court confirms the sentence in July 1992 and the Supreme Court dismisses his appeal in April 1994.",
+      "key": false
+    },
+    {
+      "date": "1994-05-21",
+      "title": "Magazine Announces Prison Autobiography",
+      "text": "A Tamil weekly magazine in Madras announces it will publish the condemned prisoner's alleged 300-page prison life story, followed by three instalments in June 1994.",
+      "key": true
+    },
+    {
+      "date": "1994-06-15",
+      "title": "Prison Official Sends Stop-Publication Letter",
+      "text": "The Inspector General of Prisons writes to the editor denying the manuscript's authenticity, citing prison rules on powers of attorney, and demanding immediate stoppage.",
+      "key": true
+    },
+    {
+      "date": "1994-06-28",
+      "title": "Madras High Court Dismisses Writ",
+      "text": "A Single Judge of the Madras High Court dismisses the editors' writ petition on the ground that authorship and consent raise disputed questions of fact.",
+      "key": false
+    },
+    {
+      "date": "1994-10-07",
+      "title": "Supreme Court Bars Prior Restraint",
+      "text": "The Supreme Court allows the editors' petition, defines the Article 21 right to privacy, protects reporting from public records and scrutiny of official conduct, and prohibits advance censorship.",
+      "key": true
+    }
+  ],
+  "theme": "privacy",
+  "judgment": {
+    "outcome": "Writ petition treated as a special leave petition and allowed with no order as to costs; prior restraint prohibited while preserving post-publication remedies.",
+    "points": [
+      "The right to privacy is implicit in Article 21 of the Constitution of India as the \"right to be let alone\", protecting personal, family, marital, reproductive, and educational matters from unauthorised publication—whether true or false, laudatory or critical.",
+      "Once information enters public records, including court records, privacy no longer subsists and the media may publish it, except that under Article 19(2) decency the identity of a female victim of sexual assault, kidnapping, abduction, or similar offences must not be publicised.",
+      "For acts and conduct relevant to their official duties, public officials cannot claim privacy or sue for damages—even over untrue statements—unless they prove the publication was made with reckless disregard for the truth; reasonable verification protects the press, while false statements driven by malice create liability.",
+      "The Government, local authorities, and organs exercising governmental power cannot maintain a suit for damages for defamation, though the Official Secrets Act, 1923 and similar laws continue to bind the press.",
+      "No law empowers the State or prison officials to impose prior restraint on publication or act as a prisoner's unrequested privacy guardian; any remedy for defamation or invasion of privacy arises only after publication."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Right to Be Let Alone",
+      "meaning": "Personal privacy under Article 21 of the Constitution of India shields an individual's home, family, marriage, motherhood, and private life from unauthorised publication or State intrusion.",
+      "inThisCase": "Even a condemned prisoner retains this private sphere unless the person voluntarily enters public controversy or the facts already appear in public records."
+    },
+    {
+      "name": "Prohibition of Prior Restraint",
+      "meaning": "The State cannot censor or ban a publication before it is printed; any system of advance restraint carries a heavy presumption against constitutional validity.",
+      "inThisCase": "The Inspector General of Prisons had no legal authority to stop the magazine in advance, leaving any defamation or privacy claims to be pursued only after publication."
+    },
+    {
+      "name": "Public Records Exception",
+      "meaning": "Facts that have entered open public or judicial records are no longer private and may be reported by the press, subject to decency safeguards for victims of sexual offences.",
+      "inThisCase": "The magazine was free to publish parts of the prisoner's story drawn from court and public records, even without his consent."
+    },
+    {
+      "name": "Reckless-Disregard Standard for Official Conduct",
+      "meaning": "Public officials cannot recover defamation damages for reporting on their official duties—even if inaccurate—unless they prove the publisher acted with knowledge of falsity or reckless disregard for the truth.",
+      "inThisCase": "Drawing on comparative constitutional law, the bench protected journalists who reasonably verify allegations about officials' public duties while preserving privacy for officials' private lives."
+    },
+    {
+      "name": "Bar on Government Defamation Suits",
+      "meaning": "The State, local bodies, and governmental institutions cannot sue citizens or the press for defamation damages, because fear of state libel suits would chill democratic criticism.",
+      "inThisCase": "The State of Tamil Nadu and its prison department could not use defamation law as a collective shield against investigative reporting."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "The right to privacy is implicit in the right to life and liberty guaranteed to the citizens of this country by Article 21.",
+      "by": "Supreme Court of India",
+      "context": "Recognises personal privacy as a constitutionally protected fundamental right flowing from Article 21."
+    },
+    {
+      "text": "So far as the Government, local authority and other organs and institutions exercising governmental power are concerned, they cannot maintain a suit for damages for defaming them.",
+      "by": "Supreme Court of India",
+      "context": "Bars State institutions and local authorities from suing the press or citizens for defamation damages."
+    },
+    {
+      "text": "There is no law empowering the State or its officials to prohibit, or to impose a prior restraint upon the press/media.",
+      "by": "Supreme Court of India",
+      "context": "Establishes that Indian law does not permit government or prison officials to censor publications in advance."
+    }
+  ],
+  "takeaways": [
+    "The government cannot ban or censor a newspaper, magazine, or broadcast before publication; legal remedies for defamation or privacy violations apply only after publication.",
+    "Journalists may report freely on facts already in public or court records (except identifying female victims of sexual offences) and on public officials' official duties when backed by reasonable verification.",
+    "Ordinary citizens—and even prisoners—retain a constitutional right to privacy over private life outside public records, while the State itself cannot sue for defamation."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "Constitution of India",
+        "section": "Article 21",
+        "title": "Protection of life and personal liberty",
+        "url": "https://indiankanoon.org/doc/1199182/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "Constitution of India",
+        "section": "Article 19",
+        "title": "Protection of certain rights regarding freedom of speech, etc.",
+        "url": "https://indiankanoon.org/doc/1218090/"
+      },
+      "change": "Unchanged."
+    },
+    {
+      "old": {
+        "act": "Indian Penal Code, 1860",
+        "section": "Section 499",
+        "title": "Defamation",
+        "url": "https://indiankanoon.org/doc/1041742/"
+      },
+      "new": {
+        "act": "Bharatiya Nyaya Sanhita, 2023",
+        "section": "Section 356",
+        "title": "Defamation",
+        "url": "https://devgan.in/bns/section/356/"
+      },
+      "change": "Replaced under the Bharatiya Nyaya Sanhita, 2023; the substantive definition and ten exceptions remain largely aligned, while punishment adds community service."
+    }
+  ],
+  "lawNote": "Because these events took place in 1994—before 1 July 2024—the Indian Penal Code, 1860 governed any criminal defamation question at the time, though the Supreme Court expressly left open how Article 19(1)(a) and Article 19(2) interact with Sections 499 and 500. Today, criminal defamation is governed by Section 356 of the Bharatiya Nyaya Sanhita, 2023, operating alongside the constitutional right to privacy under Article 21 and press freedom under Article 19(1)(a).",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 1994 (Press Freedom and Privacy)",
+      "url": "https://indiankanoon.org/doc/501107/"
+    },
+    {
+      "label": "Constitution of India — Article 21 (Life and Personal Liberty)",
+      "url": "https://indiankanoon.org/doc/1199182/"
+    },
+    {
+      "label": "Constitution of India — Article 19 (Freedom of Speech and Restrictions)",
+      "url": "https://indiankanoon.org/doc/1218090/"
+    },
+    {
+      "label": "Indian Penal Code, 1860 — Section 499 (Defamation)",
+      "url": "https://indiankanoon.org/doc/1041742/"
+    },
+    {
+      "label": "Bharatiya Nyaya Sanhita, 2023 — Section 356 (Defamation)",
+      "url": "https://devgan.in/bns/section/356/"
+    }
+  ],
+  "social": {
+    "hook": "A Tamil magazine planned to print a death-row prisoner's manuscript naming senior officers, and the State tried to stop it.",
+    "script": "A Tamil magazine planned to print a death-row prisoner's manuscript naming senior officers, and the State tried to stop it. In 1994, a prison chief sent a warning letter ordering the editors to halt the series immediately. Fearing another police raid on their printing press, the editors moved the Supreme Court. Even assuming the prisoner never authorised the book, the Court barred advance censorship. It ruled that privacy is the right to be let alone under Article 21, but public records are fair game and the State cannot sue for defamation or silence the press beforehand. Any legal challenge can come only after publication. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "When prison officials tried to stop a magazine from serialising a death-row inmate's life story naming senior officers, the Supreme Court barred prior restraint, defined Article 21 privacy as the \"right to be let alone,\" and held that the State cannot sue for defamation.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#RightToPrivacy",
+      "#PressFreedom",
+      "#Article21",
+      "#PriorRestraint",
+      "#SupremeCourtOfIndia"
+    ],
+    "shortTitle": "Can the Government Stop a Magazine Before It Prints?",
+    "carousel": [
+      {
+        "heading": "A Letter to Stop the Presses",
+        "text": "A Tamil magazine planned to print a death-row prisoner's manuscript naming senior officers, and the State tried to stop it."
+      },
+      {
+        "heading": "What Happened in 1994",
+        "text": "After three issues appeared, the Inspector General of Prisons warned the editors to halt the series immediately or face legal action."
+      },
+      {
+        "heading": "The Constitutional Question",
+        "text": "Can the State censor a publication in advance to protect a prisoner's privacy or officials' reputations?"
+      },
+      {
+        "heading": "The Supreme Court Ruling",
+        "text": "The Court barred prior restraint, defined Article 21 privacy, allowed public-record reporting, and barred government defamation suits."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It remains Indian journalism's strongest shield against advance censorship while protecting citizens' private lives after publication."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
