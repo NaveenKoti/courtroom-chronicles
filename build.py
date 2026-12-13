@@ -573,9 +573,6 @@ def player_block(x):
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
     parts.append('<div class="pbar"><span class="pstat" aria-live="polite"></span>'
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1.5×</button></div>')
-    if FEEDBACK_URL:
-        parts.append('<p class="small feedbackline">Spotted a mistake, or want a case covered? <a href="%s" target="_blank" rel="noopener">Send feedback</a></p>' % esc(FEEDBACK_URL))
-    parts.append(fb_block(x, True))
     parts.append('<div class="embed" hidden></div>')
     parts.append('<div class="btns">%s</div>' % platform_links(ln))
     parts.append('<noscript><p class="small">Turn on JavaScript to play here, or use the links above.</p></noscript></section>')
@@ -584,6 +581,12 @@ def player_block(x):
 
 def section(id_, title, body):
     return '<section class="sec" id="%s"><h2>%s</h2>%s</section>\n' % (id_, esc(title), body)
+
+
+def coll_section(id_, title, body):
+    """Open on desktop; app.js closes it on phones so the reader can skip past it."""
+    return ('<section class="sec" id="%s"><details class="coll" open><summary><h2>%s</h2><span class="chev" aria-hidden="true"></span></summary>'
+            '<div class="collbody">%s</div></details></section>\n' % (id_, esc(title), body))
 
 
 def ul(items):
@@ -705,14 +708,9 @@ def render_episode(x, prev, nxt):
             '<img class="epimg" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="720" height="720" '
             'style="aspect-ratio:1/1;object-fit:cover;max-width:480px" alt="Episode %d thumbnail: %s" fetchpriority="high" '
             'referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;'
-            'this.src=\'https://i.ytimg.com/vi/%s/hqdefault.jpg\'}else{this.onerror=null;this.src=\'../../%s\';'
-            'this.style.aspectRatio=\'1200/630\'}"></a>\n'
-            % (esc(x["ytUrl"]), x["n"], v, x["n"], esc(x["title"]), v, esc(og)))
-    elif og:
-        out.append('<img class="epimg" src="../../%s" width="1200" height="630" alt="Episode %d: %s%s" fetchpriority="high">\n'
-                   % (esc(og), x["n"], esc(x["title"]), esc(" (%s)" % x["caseName"]) if x.get("caseName") else ""))
-    else:
-        out.append('<div class="epimg-ph">%s</div>\n' % placeholder(x))
+            'this.src=\'https://i.ytimg.com/vi/%s/hqdefault.jpg\'}else{this.parentNode.remove()}"></a>\n'
+            % (esc(x["ytUrl"]), x["n"], v, x["n"], esc(x["title"]), v))
+    # No generated title card: the page already shows the title, so with no cover art the image is left out.
 
     img_html = "".join(out[img_at:])
     del out[img_at:]
@@ -724,14 +722,12 @@ def render_episode(x, prev, nxt):
                % (quote(share_text), esc(url), esc(x["title"]), esc(url)))
     out.append(img_html)  # cover art sits under the player, after the one share row
 
-    if x.get("facts"):
+    keep = [f for f in x.get("facts", []) if re.search(r"offen[cs]e date|incident date|legal question|evidence", f.get("label", ""), re.I)]
+    if keep:
         out.append('<dl class="facts">%s</dl>\n' % "".join(
-            "<div><dt>%s</dt><dd>%s</dd></div>" % (esc(f.get("label")), esc(f.get("value"))) for f in x["facts"]))
+            "<div><dt>%s</dt><dd>%s</dd></div>" % (esc(f.get("label")), esc(f.get("value"))) for f in keep))
 
     toc, body = [], []
-    if x.get("takeaways"):
-        toc.append(("takeaways", "Key takeaways"))
-        body.append('<section class="sec learn" id="takeaways"><h2>Key takeaways</h2>%s</section>\n' % ul(x["takeaways"]))
     if x.get("summary"):
         toc.append(("summary", "The case in brief"))
         body.append(section("summary", "The case in brief", "".join("<p>%s</p>" % esc(p) for p in x["summary"])))
@@ -748,6 +744,9 @@ def render_episode(x, prev, nxt):
         if j.get("points"):
             b += "<h3>Key holdings</h3>" + ul(j["points"])
         body.append(section("judgment", "What the court decided", b))
+    if x.get("takeaways"):
+        toc.append(("takeaways", "Key takeaways"))
+        body.append('<section class="sec learn" id="takeaways"><h2>Key takeaways</h2>%s</section>\n' % ul(x["takeaways"]))
     if x.get("principles"):
         toc.append(("principles", "Legal principles"))
         items = ""
@@ -755,7 +754,7 @@ def render_episode(x, prev, nxt):
             lat = ' <em class="latin">%s</em>' % esc(p["latin"]) if p.get("latin") else ""
             items += ('<div class="pr"><h3>%s%s</h3><p>%s</p><p class="case"><strong>In this case:</strong> %s</p></div>'
                       % (esc(p.get("name")), lat, esc(p.get("meaning")), esc(p.get("inThisCase"))))
-        body.append(section("principles", "Legal principles", items))
+        body.append(coll_section("principles", "Legal principles", items))
     if x.get("lawMapping") or x.get("lawNote"):
         toc.append(("law", "The law then and now"))
         b = ""
@@ -773,7 +772,7 @@ def render_episode(x, prev, nxt):
             b += ('<p class="small">Left: the law applied to this case. Right: the matching provision today '
                   '(the new criminal codes apply only to offences on or after 1 July 2024).</p>'
                   '<ul class="maps">%s</ul>' % rows)
-        body.append(section("law", "The law then and now", b))
+        body.append(coll_section("law", "The law then and now", b))
     if x.get("sources"):
         toc.append(("sources", "Sources"))
         items = ""
@@ -786,8 +785,6 @@ def render_episode(x, prev, nxt):
         out.append('<nav class="toc" aria-label="On this page"><strong>On this page</strong> %s</nav>\n' %
                    " ".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in toc))
     out.extend(body)
-    if (x.get("judgment") or {}).get("outcome"):
-        out.append('<aside class="verdict"><strong>The decision in one line</strong><p>%s</p></aside>\n' % esc(x["judgment"]["outcome"]))
 
     related = sorted((r for r in episodes if r is not x),
                      key=lambda r: (-len(set(r.get("topics", [])) & set(topics)), abs(r["n"] - x["n"])))[:3]
@@ -797,6 +794,11 @@ def render_episode(x, prev, nxt):
             '<li><a href="../%s/"><span class="num">EP%03d</span> %s</a></li>' % (esc(r["slug"]), r["n"], esc(r["title"]))
             for r in related))
 
+    out.append('<div class="endfb">')
+    out.append(fb_block(x, True))
+    if FEEDBACK_URL:
+        out.append('<p class="small feedbackline">Spotted a mistake, or want a case covered? <a href="%s" target="_blank" rel="noopener">Send feedback</a></p>' % esc(FEEDBACK_URL))
+    out.append('</div>\n')
     out.append('<nav class="pn" aria-label="Episode navigation">')
     out.append(('<a class="prev" href="../%s/"><small>← Previous</small><span>EP%03d · %s</span></a>' % (esc(prev["slug"]), prev["n"], esc(prev["title"]))) if prev else "<span></span>")
     out.append(('<a class="next" href="../%s/"><small>Next →</small><span>EP%03d · %s</span></a>' % (esc(nxt["slug"]), nxt["n"], esc(nxt["title"]))) if nxt else "<span></span>")

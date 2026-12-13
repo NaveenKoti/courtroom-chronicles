@@ -177,6 +177,10 @@
   })();
 
   /* ---------- episode page: player ---------- */
+  /* Phones: start with Legal principles and The law then and now closed, so the page is shorter. */
+  if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
+    document.querySelectorAll("details.coll").forEach(function (d) { d.removeAttribute("open"); });
+  }
   var p = document.querySelector(".player");
   if (!p) return;
   var audio = p.querySelector("audio"), stat = p.querySelector(".pstat"), speed = p.querySelector(".speed"),

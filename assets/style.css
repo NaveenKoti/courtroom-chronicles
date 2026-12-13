@@ -321,3 +321,13 @@ body.has-mp .fab{bottom:92px}
 .votebox .fbb{opacity:1;font-size:.95rem;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--text)}
 .votebox .fbb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
 .votebox .fbt{flex-basis:100%;margin:0}
+
+/* Episode page: collapsible long sections, end-of-page feedback */
+.coll>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coll>summary::-webkit-details-marker{display:none}
+.coll>summary h2{margin:0}
+.coll .chev::after{content:"\25BE";font-size:1.1rem;color:var(--muted)}
+.coll:not([open])>summary .chev::after{content:"\25B8"}
+.coll>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+.endfb{margin:34px 0 8px;padding-top:6px}
+@media (max-width:640px){.coll:not([open])>summary{padding:6px 0}}
