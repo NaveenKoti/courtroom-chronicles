@@ -30,7 +30,7 @@
       paint(box, next);
       /* the same episode can show on the card and on its page; keep every copy in step */
       Array.prototype.forEach.call(document.querySelectorAll('.fb[data-ep="' + id + '"]'), function (o) { paint(o, next); });
-      track("episode_feedback", { episode_id: id, episode_number: +box.getAttribute("data-n"), vote: next || "cleared_" + v, page: location.pathname });
+      track("episode_feedback", { episode_id: id, episode_number: +box.getAttribute("data-n"), vote: next || "none", previous_vote: cur || "none", page: location.pathname });
     });
   })();
 

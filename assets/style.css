@@ -315,3 +315,9 @@ body.has-mp .fab{bottom:92px}
 .rcase>summary a{color:inherit}
 #rthemes{margin:0 0 12px}
 .feedbackline{margin:8px 0 14px}
+/* per-episode vote, under the player */
+.votebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.votebox .fbl{font-family:var(--serif);font-weight:700;font-size:1rem;margin-right:2px}
+.votebox .fbb{opacity:1;font-size:.95rem;padding:8px 14px;min-height:44px;background:var(--surface);color:var(--text)}
+.votebox .fbb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+.votebox .fbt{flex-basis:100%;margin:0}

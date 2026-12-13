@@ -549,11 +549,12 @@ THEME_LABELS = {"criminal": "Criminal & forensic", "constitutional": "Constituti
 
 
 def fb_block(x, label=False):
-    """Like / dislike buttons. Hidden until app.js runs; the choice is kept in localStorage and sent to Google Analytics."""
-    return ('<div class="fb" data-ep="%s" data-n="%d" hidden>%s'
-            '<button type="button" class="fbb" data-v="like" aria-pressed="false" aria-label="I liked this episode" title="I liked this episode">&#128077;</button>'
-            '<button type="button" class="fbb" data-v="dislike" aria-pressed="false" aria-label="I did not like this episode" title="I did not like this episode">&#128078;</button>'
-            '<span class="fbt small" aria-live="polite"></span></div>' % (esc(x["id"]), x["n"], '<span class="fbl small">Did you like this episode?</span>' if label else ""))
+    """Per-episode vote: Liked it / Not for me. Hidden until app.js runs; the choice is kept in this browser and sent to Google Analytics as episode_feedback."""
+    return ('<div class="fb votebox" data-ep="%s" data-n="%d" hidden>'
+            '<span class="fbl">Did you like this episode?</span>'
+            '<button type="button" class="fbb" data-v="like" aria-pressed="false" aria-label="Yes, I liked this episode">&#128077; Yes, liked it</button>'
+            '<button type="button" class="fbb" data-v="dislike" aria-pressed="false" aria-label="No, not for me">&#128078; Not for me</button>'
+            '<span class="fbt small" aria-live="polite"></span></div>' % (esc(x["id"]), x["n"]))
 
 
 SPEED_TIP = '<p class="small speedtip">Listening tip: we recommend 1.5x speed. The player on this site starts at 1.5x, and you can change it any time.</p>'
@@ -574,9 +575,9 @@ def player_block(x):
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1.5×</button></div>')
     if FEEDBACK_URL:
         parts.append('<p class="small feedbackline">Spotted a mistake, or want a case covered? <a href="%s" target="_blank" rel="noopener">Send feedback</a></p>' % esc(FEEDBACK_URL))
+    parts.append(fb_block(x, True))
     parts.append('<div class="embed" hidden></div>')
     parts.append('<div class="btns">%s</div>' % platform_links(ln))
-    parts.append(fb_block(x, True))
     parts.append('<noscript><p class="small">Turn on JavaScript to play here, or use the links above.</p></noscript></section>')
     return "".join(parts)
 
