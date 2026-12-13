@@ -267,6 +267,8 @@ for x in episodes:
         slug = "%s-%s" % (code, slug_words(sec))
         p = prov.setdefault(slug, {"slug": slug, "code": code, "act": o.get("act", ""), "section": sec,
                                    "title": o.get("title", ""), "url": o.get("url"), "news": [], "changes": [], "eps": []})
+        if m.get("status") and isinstance(m.get("status"), str):
+            p.setdefault("status", m["status"].strip())
         n = m.get("new")
         if n:
             tup = (n.get("act", ""), n.get("section", ""), n.get("title", ""), n.get("url"))
@@ -283,6 +285,8 @@ PAGES = {s: p for s, p in prov.items() if len(p["eps"]) >= 2}  # only these get 
 
 def prov_label(p):
     s = "%s %s" % (p["section"], ACT_SHORT.get(p["code"], p["act"]))
+    if p.get("status"):
+        return s + " (%s)" % p["status"]
     if p["news"]:
         a, sec = p["news"][0][0], p["news"][0][1]
         now = "%s %s" % (sec, ACT_SHORT.get(act_code(a), a))
@@ -695,8 +699,8 @@ def render_episode(x, prev, nxt):
         v = vid.group(1)
         out.append(
             '<a class="epimg-link" href="%s" rel="noopener" target="_blank" aria-label="Watch EP%03d on YouTube">'
-            '<img class="epimg" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="1280" height="720" '
-            'style="aspect-ratio:16/9;object-fit:cover" alt="Episode %d thumbnail: %s" fetchpriority="high" '
+            '<img class="epimg" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="720" height="720" '
+            'style="aspect-ratio:1/1;object-fit:cover;max-width:480px" alt="Episode %d thumbnail: %s" fetchpriority="high" '
             'referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;'
             'this.src=\'https://i.ytimg.com/vi/%s/hqdefault.jpg\'}else{this.onerror=null;this.src=\'../../%s\';'
             'this.style.aspectRatio=\'1200/630\'}"></a>\n'
@@ -1009,10 +1013,13 @@ def render_rulings():
     out.append('<h1>Key rulings and principles</h1><p class="lead">What the court decided in each case, and the principles it applied, '
                'in plain words. Short quoted statements are verified against the judgment text; everything else is our summary.</p>\n'
                '<div class="tools"><label class="sr" for="lq">Filter rulings</label>'
-               '<input id="lq" type="search" placeholder="Filter (e.g. murder, evidence, Article 21)" autocomplete="off">' + EMPTY + '</div>\n')
+               '<input id="lq" type="search" placeholder="Filter (e.g. murder, evidence, Article 21)" autocomplete="off">' + EMPTY + '</div>\n'
+               '<p class="chips" id="rthemes" aria-label="Filter by theme"><button type="button" class="chip on" data-th="">All themes</button>%s</p>\n' % "".join(
+                   '<button type="button" class="chip" data-th="%s">%s</button>' % (esc(k), esc(v)) for k, v in THEME_LABELS.items()))
     for x in eps:
         j = x.get("judgment") or {}
-        out.append('<section class="sec lawgroup"><h2><a href="../episodes/%s/">EP%03d: %s</a></h2>' % (esc(x["slug"]), x["n"], esc(label_with_case(x))))
+        out.append('<details class="lawgroup rcase" data-th="%s"><summary><a href="../episodes/%s/">EP%03d: %s</a></summary><div class="rbody">' % (
+            esc(x.get("theme") or ""), esc(x["slug"]), x["n"], esc(label_with_case(x))))
         if j.get("outcome"):
             out.append('<p><strong>Outcome:</strong> %s</p>' % esc(j["outcome"]))
         for q in (x.get("notableStatements") or []):
@@ -1030,7 +1037,7 @@ def render_rulings():
             if p.get("name") and p.get("inThisCase"):
                 out.append('<li data-s="%s"><span class="ls">%s</span><span class="lt">%s</span></li>' % (
                     esc(norm(p["name"] + " " + p["inThisCase"])), esc(p["name"]), esc(p["inThisCase"])))
-        out.append("</ul></section>\n")
+        out.append("</ul></div></details>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
     out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)

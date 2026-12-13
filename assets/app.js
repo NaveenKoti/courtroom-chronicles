@@ -81,20 +81,28 @@
     apply();
   }
 
-  /* ---------- law finder filter ---------- */
+  /* ---------- law finder / glossary / rulings filter ---------- */
   var lq = document.getElementById("lq");
   if (lq) {
     var rows = document.querySelectorAll(".lawlist li");
-    lq.addEventListener("input", function () {
+    var rthemes = document.querySelectorAll("#rthemes .chip"), rth = "";
+    var clr = document.getElementById("lclear"), em = document.getElementById("lempty");
+    function applyLaw() {
       var terms = norm(lq.value).split(" ").filter(Boolean);
       rows.forEach(function (r) { var s = r.getAttribute("data-s"); r.hidden = !terms.every(function (t) { return s.indexOf(t) > -1; }); });
-      document.querySelectorAll(".lawgroup").forEach(function (g) { g.hidden = !g.querySelector("li:not([hidden])"); });
+      document.querySelectorAll(".lawgroup").forEach(function (g) {
+        var themeOk = !rth || g.getAttribute("data-th") === rth;
+        var hit = !!g.querySelector("li:not([hidden])");
+        g.hidden = !(themeOk && (hit || (!terms.length && !g.querySelector("li"))));
+        if (g.classList.contains("rcase") && terms.length) g.open = hit;   /* open matching cases while filtering */
+      });
       var any = document.querySelector(".lawlist li:not([hidden])");
-      var em = document.getElementById("lempty"), cl = document.getElementById("lclear");
-      if (em) em.hidden = !!any || !terms.length;
-      if (cl) cl.hidden = !terms.length;
-    });
-    var clr = document.getElementById("lclear");
+      if (em) em.hidden = !!any || (!terms.length && !rth);
+      if (clr) clr.hidden = !terms.length;
+      rthemes.forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-th") === rth); });
+    }
+    lq.addEventListener("input", applyLaw);
+    rthemes.forEach(function (c) { c.addEventListener("click", function () { rth = c.getAttribute("data-th"); applyLaw(); }); });
     if (clr) clr.addEventListener("click", function () { lq.value = ""; lq.dispatchEvent(new Event("input")); lq.focus(); });
   }
 

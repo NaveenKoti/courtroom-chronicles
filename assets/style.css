@@ -310,3 +310,7 @@ body.has-mp .fab{bottom:92px}
 .acttabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.acttabs .chip{min-height:36px;display:inline-flex;align-items:center}
 .glosslist details summary{cursor:pointer;list-style:revert}
 .glosslist details{margin:0}
+.rcase{margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.rcase>summary{cursor:pointer;font-family:var(--serif);font-weight:700;font-size:1.1rem;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.rcase>summary a{color:inherit}
+#rthemes{margin:0 0 12px}
