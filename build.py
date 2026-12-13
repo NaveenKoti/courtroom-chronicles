@@ -511,7 +511,7 @@ def footer(extra_disclaimer=""):
 <p class="disc">%s</p>
 <p class="small">© %s %s. Case notes are drawn from public court records.%s</p>
 </div></footer>
-%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Support the show</a>' % esc(SUPPORT_URL) if SUPPORT_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
+%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Send feedback</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Support the show</a>' % esc(SUPPORT_URL) if SUPPORT_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
          " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "",
          ('<a class="fab" id="feedback" href="%s" target="_blank" rel="noopener" aria-label="Send feedback or ask a question">'
           '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" '
@@ -572,6 +572,8 @@ def player_block(x):
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
     parts.append('<div class="pbar"><span class="pstat" aria-live="polite"></span>'
                  '<button type="button" class="btn ghost speed" hidden aria-label="Playback speed">1.5×</button></div>')
+    if FEEDBACK_URL:
+        parts.append('<p class="small feedbackline">Spotted a mistake, or want a case covered? <a href="%s" target="_blank" rel="noopener">Send feedback</a></p>' % esc(FEEDBACK_URL))
     parts.append('<div class="embed" hidden></div>')
     parts.append('<div class="btns">%s</div>' % platform_links(ln))
     parts.append(fb_block(x, True))
@@ -1213,10 +1215,6 @@ def render_index():
                '<span class="lo">%s</span><span class="go">Read the case notes →</span></a></div></section>\n'
                % (esc(site["title"]), esc(site["tagline"]), hero_play(latest), platform_links(LINKS, primary=True), n, len(topics_all), len(prov),
                   esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
-    out.append('<section class="wrap how" aria-label="How it works"><ol>'
-               '<li><span>1</span><div><strong>Listen to the story</strong>Each case is told as an episode you can play anywhere.</div></li>'
-               '<li><span>2</span><div><strong>Read the case notes</strong>Timeline, key holdings and plain-English principles.</div></li>'
-               '<li><span>3</span><div><strong>Learn the law</strong>See the old provision next to what replaced it.</div></li></ol></section>\n')
     out.append('<section class="wrap" id="episodes"><h2>Episodes</h2>'
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
                '<input id="q" type="search" placeholder="Search cases, laws, topics (e.g. dying declaration, section 302, DNA)" autocomplete="off">'
@@ -1256,6 +1254,10 @@ def render_index():
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
             '<a class="chip" href="topics/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"]))
             for t in sorted((t for t in TOPICS.values() if len(t["eps"]) >= 2), key=lambda t: (-len(t["eps"]), t["name"]))))
+    out.append('<section class="wrap how" aria-label="How it works"><ol>'
+               '<li><span>1</span><div><strong>Listen to the story</strong>Each case is told as an episode you can play anywhere.</div></li>'
+               '<li><span>2</span><div><strong>Read the case notes</strong>Timeline, key holdings and plain-English principles.</div></li>'
+               '<li><span>3</span><div><strong>Learn the law</strong>See the old provision next to what replaced it.</div></li></ol></section>\n')
     out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p>%s</section>\n</main>\n' % (esc(site["about"]), SPEED_TIP))
     out.append(footer())
     out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
