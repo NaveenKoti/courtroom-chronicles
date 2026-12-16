@@ -211,7 +211,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
   - Outcome: Writ petitions disposed of with eleven binding preventive requirements governing all arrests and detentions across India, backed by contempt of court and public-law monetary compensation.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
 
-## Season 2 (4 episodes so far)
+## Season 2 (5 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -228,15 +228,18 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [EP067: The Vanished Police-Seized Gold and the Colonial Shield of Sovereign Immunity](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep067-the-vanished-police-seized-gold-and-the-colonial-shield/): When a head constable stole 103 tolas of seized gold from a police storeroom and fled across the border, could the State refuse to pay a single rupee?
   - Outcome: Appeal dismissed; each party directed to bear its own costs.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Property law
+- [EP068: The Two-Lakh Cancer Pill and India's First Compulsory Licence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep068-the-two-lakh-cancer-pill-and-indias-first-compulsory/): When a patented cancer drug cost over Rs. 2.8 lakh a month and reached barely two percent of patients, could the State compel the patent holder to license a 97 percent cheaper generic?
+  - Outcome: Writ petition dismissed with no order as to costs; compulsory licence upheld at a 7 percent royalty.
+  - Topics: Commercial law, Constitutional law, Public health
 
 ## Topics
 
 - [Administrative law](https://naveenkoti.github.io/courtroom-chronicles/topics/administrative-law/): 1 episode
 - [Article 14 equality](https://naveenkoti.github.io/courtroom-chronicles/topics/article-14-equality/): 1 episode
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
-- [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 4 episodes
+- [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 5 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 40 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 41 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 41 episodes
 - [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 29 episodes
@@ -260,6 +263,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Privacy](https://naveenkoti.github.io/courtroom-chronicles/topics/privacy/): 5 episodes
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
 - [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 6 episodes
+- [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 1 episode
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
