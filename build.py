@@ -500,7 +500,8 @@ def header(depth):
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
-<nav aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
+<button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden><span class="burger" aria-hidden="true"></span>Menu</button>
+<nav id="mainnav" aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
 </div></header>
 """ % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
 

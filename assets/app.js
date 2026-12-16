@@ -4,6 +4,17 @@
   function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
 
+  /* ---------- phone menu: show the Menu button and fold the links behind it ---------- */
+  (function () {
+    var top = document.querySelector(".top"), btn = top && top.querySelector(".menubtn"), nav = document.getElementById("mainnav");
+    if (!btn || !nav) return;
+    btn.hidden = false; top.classList.add("has-menu");
+    function set(open) { top.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+    nav.addEventListener("click", function (ev) { if (ev.target.closest("a")) set(false); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && top.classList.contains("open")) { set(false); btn.focus(); } });
+  })();
+
   /* ---------- analytics events (only if Google Analytics is switched on in site.json) ---------- */
   function track(name, params) { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (e) {} }
   document.addEventListener("click", function (ev) {

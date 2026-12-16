@@ -331,3 +331,20 @@ body.has-mp .fab{bottom:92px}
 .coll>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 .endfb{margin:34px 0 8px;padding-top:6px}
 @media (max-width:640px){.coll:not([open])>summary{padding:6px 0}}
+
+/* phones: the main menu folds behind a Menu button (app.js shows the button; without it the row of links stays) */
+.menubtn{display:none}
+@media (max-width:640px){
+  .top .menubtn:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer}
+  .menubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .burger,.burger::before,.burger::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .2s,opacity .2s}
+  .burger::before,.burger::after{content:"";position:absolute;left:0}
+  .burger::before{top:-6px}.burger::after{top:6px}
+  .top.open .burger{background:transparent}
+  .top.open .burger::before{transform:translateY(6px) rotate(45deg)}
+  .top.open .burger::after{transform:translateY(-6px) rotate(-45deg)}
+  .top.has-menu nav{display:none}
+  .top.has-menu.open nav{display:flex;flex-direction:column;flex-basis:100%;overflow:visible;white-space:normal;gap:0;margin-top:4px}
+  .top.has-menu.open nav a{color:var(--text);font-size:1.05rem;padding:0 4px;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.burger,.burger::before,.burger::after{transition:none}}
