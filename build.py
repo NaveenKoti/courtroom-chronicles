@@ -1001,7 +1001,7 @@ def render_glossary():
     for L in sorted(groups):
         out.append('<section class="sec lawgroup" id="g-%s"><h2>%s</h2><ul class="lawlist glosslist">' % (esc(L if L != "#" else "num"), esc(L)))
         for e in groups[L]:
-            eps = ", ".join('<a href="../episodes/%s/">EP%03d</a>' % (esc(r["slug"]), r["n"]) for r in sorted(e["eps"], key=lambda r: r["n"])[:6])
+            eps = ", ".join('<a href="../episodes/%s/">EP%03d</a>' % (esc(r["slug"]), r["n"]) for r in sorted(e["eps"], key=lambda r: r["n"]))
             lat = (' <em class="lat">(%s)</em>' % esc(e["latin"])) if e["latin"] else ""
             m = e["meaning"]
             cut = re.search(r"(?<=[.!?;])\s", m[:160]) or re.search(r"\s", m[100:]) and None
