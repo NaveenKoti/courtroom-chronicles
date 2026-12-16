@@ -939,12 +939,24 @@ def render_laws_index():
 def glossary_entries():
     """Plain-English terms collected from every episode's 'principles', plus optional data/glossary.json extras."""
     ents = {}
+    # Optional data/glossary-merge.json: {"Shared name": ["Episode wording 1", ...]} folds near-duplicate terms into one
+    # entry that lists every case. Episode pages keep their own wording.
+    alias = {}
+    mpath = os.path.join("data", "glossary-merge.json")
+    if os.path.isfile(mpath):
+        try:
+            for canon, variants in json.load(open(mpath, encoding="utf-8")).items():
+                for v in [canon] + list(variants):
+                    alias[norm(v)] = canon
+        except Exception as ex:
+            print("glossary-merge.json skipped:", ex)
     for x in episodes:
         for p in (x.get("principles") or []):
             name = (p.get("name") or "").strip()
             meaning = (p.get("meaning") or "").strip()
             if not name or not meaning:
                 continue
+            name = alias.get(norm(name), name)
             k = norm(name)
             e = ents.setdefault(k, {"name": name, "latin": "", "meaning": meaning, "eps": []})
             if p.get("latin") and not e["latin"]:
