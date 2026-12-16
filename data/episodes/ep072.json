@@ -1,0 +1,232 @@
+{
+  "id": "ep072",
+  "title": "No One Above the Ballot: When Parliament Tried to Put a Prime Minister's Election Beyond the Courts",
+  "hook": "When Parliament passed a constitutional amendment declaring a sitting Prime Minister's election valid, could it wipe out a High Court's unseating order and bar judicial review?",
+  "topics": [
+    "Constitutional law",
+    "Election law",
+    "Judicial review"
+  ],
+  "laws": [
+    "Constitution of India, Articles 74, 75, 78, 88, 105, 122, 245, 246, 329(b), 329A, 359, and 368",
+    "Constitution (Thirty-ninth Amendment) Act, 1975",
+    "Constitution (Forty-fourth Amendment) Act, 1978, Section 36",
+    "Representation of the People Act, 1951, Sections 8A, 77, 79(b), 80, 100, 116B(2), and 123",
+    "Election Laws (Amendment) Act, 1975 (Act 40 of 1975)",
+    "Representation of the People (Amendment) Act, 1974 (Act 58 of 1974)"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India (5-Judge Constitution Bench)"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "7 November 1975"
+    },
+    {
+      "label": "Originating Election",
+      "value": "1971 General Election from the Rae Bareli parliamentary constituency in Uttar Pradesh, won by the sitting Prime Minister by 1,11,810 votes"
+    },
+    {
+      "label": "High Court Order",
+      "value": "On 12 June 1975, the Allahabad High Court set aside the election under Section 123(7) of the 1951 Act and imposed a six-year disqualification, stayed for 20 days"
+    },
+    {
+      "label": "Intervening Amendment",
+      "value": "On 10 August 1975, the Constitution (Thirty-ninth Amendment) Act, 1975 inserted Article 329A(4) to validate the election and void prior court orders"
+    },
+    {
+      "label": "Outcome",
+      "value": "Article 329A(4) struck down unanimously for violating the Basic Structure; 1974 and 1975 statutory amendments upheld and appeal allowed"
+    }
+  ],
+  "summary": [
+    "In the 1971 General Election from Rae Bareli, Uttar Pradesh, the sitting Prime Minister filed her nomination on 1 February 1971 and won by 1,11,810 votes. Her rival candidate filed an election petition in the Allahabad High Court under Sections 80 and 100 of the Representation of the People Act, 1951, raising seven charges of corrupt practice: bribery through blankets, quilts, dhotis, and liquor; free voter transport; use of Air Force planes and helicopters; use of the Cow and Calf party symbol as a religious symbol; excess campaign spending beyond the Rs. 35,000 limit; and the assistance of government officers.",
+    "On 12 June 1975, the Allahabad High Court rejected five charges—finding total campaign expenditure of Rs. 31,976.47 below the statutory ceiling—but unseated the Prime Minister under Section 123(7) on two counts. It held that a gazetted officer in the Prime Minister's Secretariat had assisted her election in January 1971 before his resignation was gazetted, and that state officials had erected wooden rostrums and arranged loudspeaker electricity in February 1971, triggering a six-year disqualification stayed for 20 days. On 24 June 1975, a vacation judge of the Supreme Court of India granted a conditional stay under Section 116B(2), allowing her to continue as Prime Minister without participating in Lok Sabha debates, voting, or drawing parliamentary salary.",
+    "Following the proclamation of Emergency on 25–26 June 1975 and the preventive detention of opposition legislators, Parliament enacted the Election Laws (Amendment) Act, 1975 on 6 August 1975. That statute retrospectively defined a candidate from the date of nomination, made Gazette notification of a government servant's resignation conclusive proof of its effective date, and excluded official-duty arrangements and allotted party symbols from corrupt practices. Four days later, on 10 August 1975, the Constitution (Thirty-ninth Amendment) Act, 1975 inserted Article 329A, whose fourth clause wiped out prior election law for Prime Ministerial elections, declared the election valid, and declared all prior court orders void.",
+    "On 7 November 1975, a five-judge Constitution Bench of the Supreme Court of India rejected a preliminary challenge to Parliament's July–August 1975 sittings, holding that detained members had to pursue individual remedies and each House controlled its own proceedings under Articles 105 and 122. Unanimously, the bench struck down Article 329A(4) as violating the Basic Structure of the Constitution—offending democracy, free and fair elections, equality, and the rule of law by deciding an individual election dispute without applying any legal norm. At the same time, it held that Basic Structure limits constitutional amendments under Article 368 rather than ordinary statutes under Articles 245 and 246, upheld the 1974 and 1975 statutory amendments, set aside the High Court judgment, and allowed the appeal."
+  ],
+  "timeline": [
+    {
+      "date": "1971-02-01",
+      "title": "Nomination Filed in Rae Bareli",
+      "text": "The sitting Prime Minister files her nomination for the Rae Bareli Lok Sabha seat and subsequently wins the March 1971 election by 1,11,810 votes.",
+      "key": false
+    },
+    {
+      "date": "1975-06-12",
+      "title": "Allahabad High Court Unseats Prime Minister",
+      "text": "The High Court sets aside the election under Section 123(7) on two counts of official assistance, imposing a six-year disqualification stayed for 20 days.",
+      "key": true
+    },
+    {
+      "date": "1975-06-24",
+      "title": "Supreme Court Grants Conditional Stay",
+      "text": "A vacation judge stays the unseating order under Section 116B(2), allowing full Prime Ministerial duties while barring Lok Sabha voting, debates, and MP salary.",
+      "key": true
+    },
+    {
+      "date": "1975-08-06",
+      "title": "Retrospective Election Law Amendments Enacted",
+      "text": "The Election Laws (Amendment) Act, 1975 redefines candidate status from nomination date, makes Gazette resignation dates conclusive, and excludes official-duty arrangements.",
+      "key": false
+    },
+    {
+      "date": "1975-08-10",
+      "title": "Thirty-ninth Amendment Inserts Article 329A",
+      "text": "Parliament inserts Article 329A(4) declaring the Prime Minister's election valid, voiding the High Court order, and placing the 1951 Act in the Ninth Schedule.",
+      "key": true
+    },
+    {
+      "date": "1975-11-07",
+      "title": "Supreme Court Strikes Down Article 329A(4)",
+      "text": "A five-judge Constitution Bench invalidates Article 329A(4) under the Basic Structure doctrine while upholding the 1974 and 1975 statutory amendments and allowing the appeal.",
+      "key": true
+    },
+    {
+      "date": "1979-06-20",
+      "title": "Forty-fourth Amendment Omits Article 329A",
+      "text": "Section 36 of the Constitution (Forty-fourth Amendment) Act, 1978 takes effect, deleting Article 329A completely from the Constitution.",
+      "key": false
+    }
+  ],
+  "theme": "constitutional",
+  "judgment": {
+    "outcome": "Article 329A(4) unanimously struck down as unconstitutional; 1974 and 1975 statutory election-law amendments upheld, High Court judgment set aside, appellant's appeal allowed, and cross-appeal dismissed with no order as to costs.",
+    "points": [
+      "A collateral challenge to Parliament's July–August 1975 sittings failed because detained legislators had to seek habeas corpus remedies individually, and each House is the exclusive judge of its internal proceedings under Articles 105 and 122.",
+      "Article 329A(4) violated the Basic Structure of the Constitution—including democracy, free and fair elections, equality, separation of powers, and the rule of law—by wiping out applicable law and declaring a single individual's election valid by constitutional decree.",
+      "Constituent power under Article 368 cannot be exercised as a judicial or legislative decree to decide a specific election dispute without applying any legal standard or affording a hearing.",
+      "The Basic Structure doctrine limits constitutional amendments under Article 368, not ordinary legislation enacted by Parliament within its competence under Articles 245 and 246.",
+      "The 1974 and 1975 amendments to the Representation of the People Act, 1951 were valid retrospective election laws, and applying them to the record cleared the two Section 123(7) findings."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Basic Structure and Free and Fair Elections",
+      "meaning": "Democracy and free and fair elections form part of the unamendable Basic Structure of the Constitution, requiring disputed elections to be adjudicated under general law rather than political decree.",
+      "inThisCase": "By declaring one leader's election valid and stripping away judicial remedies, Article 329A(4) undermined democratic accountability and had to be struck down."
+    },
+    {
+      "name": "Rule of Law Over Constitutional Decree",
+      "meaning": "The rule of law requires disputes to be resolved by applying pre-existing or general legal norms through an impartial forum rather than ad hoc legislative verdicts.",
+      "inThisCase": "Parliament could not use Article 368 to act as a court and validate an individual election without applying any legal standard."
+    },
+    {
+      "name": "Constitutional Amendments vs. Ordinary Statutes",
+      "meaning": "While constitutional amendments under Article 368 are subject to the Basic Structure test, ordinary statutes enacted under Articles 245 and 246 are tested by legislative competence and Part III fundamental rights.",
+      "inThisCase": "The Court invalidated Article 329A(4) under Basic Structure review but upheld the 1974 and 1975 statutory amendments as valid exercises of legislative power."
+    },
+    {
+      "name": "Retrospective Election Legislation",
+      "meaning": "Subject to constitutional limits, Parliament may amend statutory election rules retrospectively and alter the legal basis on which pending appeals are decided.",
+      "inThisCase": "Redefining candidate status from the nomination date and clarifying Gazette resignation dates removed the statutory foundation of the High Court's unseating order."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "The validation of the election in the present case is, therefore, not by applying any law and it, therefore, offends rule of law.",
+      "by": "Supreme Court of India",
+      "context": "Explains why Article 329A(4) violated the rule of law by validating an individual election without applying any legal norm."
+    },
+    {
+      "text": "The effect of impugned clause (4) is to take away both the right and the remedy to challenge the election of the appellant.",
+      "by": "Supreme Court of India",
+      "context": "Describes how Article 329A(4) extinguished judicial review and every legal remedy against the Prime Minister's election."
+    },
+    {
+      "text": "Let it be plainly understood that the Court decides forensic questions without getting embroiled in non-legal disputes working as it does in a sound-proof system of sorts.",
+      "by": "Supreme Court of India",
+      "context": "From the 24 June 1975 conditional stay order, affirming judicial independence from political turmoil."
+    }
+  ],
+  "takeaways": [
+    "Even a constitutional amendment passed by Parliament cannot place an election beyond judicial review or declare a single leader's victory valid by decree.",
+    "Free and fair elections and the rule of law are part of the Constitution's Basic Structure that no amendment under Article 368 can destroy.",
+    "Parliament retains wide power under Articles 245 and 246 to enact retrospective statutory rules, which courts test against legislative competence and fundamental rights rather than Basic Structure."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "Constitution of India",
+        "section": "Article 329A",
+        "title": "Special provision as to elections to Parliament in the case of Prime Minister and Speaker (inserted in 1975)",
+        "url": "https://indiankanoon.org/doc/936707/"
+      },
+      "new": {
+        "act": "Constitution of India",
+        "section": "Article 329",
+        "title": "Bar to interference by courts in electoral matters",
+        "url": "https://indiankanoon.org/doc/1797219/"
+      },
+      "change": "Clause (4) of Article 329A was struck down on 7 November 1975 as unconstitutional, and the Constitution (Forty-fourth Amendment) Act, 1978 omitted Article 329A completely effective 20 June 1979; Article 329(b) now governs all parliamentary election petitions equally."
+    },
+    {
+      "old": {
+        "act": "Representation of the People Act, 1951",
+        "section": "Section 123",
+        "title": "Corrupt practices",
+        "url": "https://indiankanoon.org/doc/70252546/"
+      },
+      "change": "Upheld as amended by the 1974 and 1975 Acts; Section 123 continues to govern corrupt practices in parliamentary and state assembly elections, including official assistance, excess expenditure, bribery, and religious appeals."
+    }
+  ],
+  "lawNote": "The appeal was decided under the Representation of the People Act, 1951 as retrospectively amended in 1974 and 1975. After the Supreme Court struck down Article 329A(4) in November 1975, the Constitution (Forty-fourth Amendment) Act, 1978 omitted Article 329A altogether in 1979, so Article 329(b) and Sections 80, 100, and 123 of the 1951 Act apply equally to every parliamentary election today.",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 7 November 1975 (Constitutional Validity of Article 329A)",
+      "url": "https://indiankanoon.org/doc/936707/"
+    },
+    {
+      "label": "Order of the Supreme Court of India, 24 June 1975 (Conditional Stay Order)",
+      "url": "https://indiankanoon.org/doc/1240174/"
+    },
+    {
+      "label": "Constitution of India — Article 329 (Bar to Interference by Courts in Electoral Matters)",
+      "url": "https://indiankanoon.org/doc/1797219/"
+    },
+    {
+      "label": "Representation of the People Act, 1951 — Section 123 (Corrupt Practices)",
+      "url": "https://indiankanoon.org/doc/70252546/"
+    }
+  ],
+  "social": {
+    "hook": "In 1975, Parliament amended the Constitution to declare a sitting Prime Minister's disputed election valid and erase court orders.",
+    "script": "In 1975, Parliament amended the Constitution to declare a sitting Prime Minister's disputed election valid and erase court orders. Weeks earlier, the Allahabad High Court had unseated her for taking official assistance during her 1971 campaign and disqualified her for six years. After a conditional stay and a national Emergency, Parliament enacted retrospective election law changes and inserted Article 329A(4) to place her election beyond judicial review. On 7 November 1975, five Supreme Court judges unanimously struck down that constitutional clause as a violation of the Basic Structure, equality, and the rule of law. Yet the Court upheld the ordinary statutory amendments and allowed her appeal. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "When a 1975 constitutional amendment tried to validate a sitting Prime Minister's election and void the High Court's ruling, the Supreme Court unanimously struck down Article 329A(4) under the Basic Structure doctrine while upholding the statutory amendments.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#ConstitutionalLaw",
+      "#BasicStructure",
+      "#RuleOfLaw",
+      "#ElectionLaw",
+      "#SupremeCourtOfIndia"
+    ],
+    "shortTitle": "Can Parliament Put a Prime Minister's Election Above Courts?",
+    "carousel": [
+      {
+        "heading": "Unseating a Sitting Prime Minister",
+        "text": "In June 1975, the Allahabad High Court voided the Prime Minister's 1971 election under Section 123(7) and ordered a six-year disqualification."
+      },
+      {
+        "heading": "Parliament Changes the Rules",
+        "text": "During the Emergency, Parliament passed retrospective election law amendments and inserted Article 329A(4) to declare the election valid by decree."
+      },
+      {
+        "heading": "The Constitutional Question",
+        "text": "Can a constitutional amendment strip courts of jurisdiction and decide a single leader's election without applying any legal standard?"
+      },
+      {
+        "heading": "The Supreme Court's Balance",
+        "text": "The five-judge bench unanimously struck down Article 329A(4) under the Basic Structure doctrine, while upholding the ordinary statutory amendments."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It cemented free and fair elections and the rule of law as unamendable pillars of India's Constitution."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
