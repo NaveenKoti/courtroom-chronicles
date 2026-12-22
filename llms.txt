@@ -15,6 +15,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](https://naveenkoti.github.io/courtroom-chronicles/laws/)
 - [Glossary: legal terms in plain English](https://naveenkoti.github.io/courtroom-chronicles/glossary/)
 - [Key rulings and principles](https://naveenkoti.github.io/courtroom-chronicles/key-rulings/)
+- [Browse cases by tag](https://naveenkoti.github.io/courtroom-chronicles/tags/)
 - [Case files and study packs (PDF)](https://naveenkoti.github.io/courtroom-chronicles/case-files/)
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
@@ -138,6 +139,94 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 27 episodes
 - [Separation of powers](https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/): 1 episode
 - [Tort law](https://naveenkoti.github.io/courtroom-chronicles/topics/tort-law/): 1 episode
+
+## Tags
+
+- [All tags](https://naveenkoti.github.io/courtroom-chronicles/tags/)
+- [Absolute liability](https://naveenkoti.github.io/courtroom-chronicles/tags/absolute-liability/): 3 episodes
+- [Access to medicines](https://naveenkoti.github.io/courtroom-chronicles/tags/access-to-medicines/): 2 episodes
+- [Accomplice evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/accomplice-evidence/): 3 episodes
+- [Acquittal overturned](https://naveenkoti.github.io/courtroom-chronicles/tags/acquittal-overturned/): 3 episodes
+- [Allahabad High Court](https://naveenkoti.github.io/courtroom-chronicles/tags/allahabad-high-court/): 3 episodes
+- [Arrest and detention](https://naveenkoti.github.io/courtroom-chronicles/tags/arrest-and-detention/): 5 episodes
+- [Assassinations](https://naveenkoti.github.io/courtroom-chronicles/tags/assassinations/): 3 episodes
+- [Autopsy evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/autopsy-evidence/): 6 episodes
+- [Ballistics](https://naveenkoti.github.io/courtroom-chronicles/tags/ballistics/): 3 episodes
+- [Basic structure doctrine](https://naveenkoti.github.io/courtroom-chronicles/tags/basic-structure-doctrine/): 3 episodes
+- [Bengaluru](https://naveenkoti.github.io/courtroom-chronicles/tags/bengaluru/): 2 episodes
+- [Bihar](https://naveenkoti.github.io/courtroom-chronicles/tags/bihar/): 2 episodes
+- [Bombay High Court](https://naveenkoti.github.io/courtroom-chronicles/tags/bombay-high-court/): 3 episodes
+- [Burden of proof](https://naveenkoti.github.io/courtroom-chronicles/tags/burden-of-proof/): 6 episodes
+- [Censorship and free expression](https://naveenkoti.github.io/courtroom-chronicles/tags/censorship-and-free-expression/): 2 episodes
+- [Chain of custody](https://naveenkoti.github.io/courtroom-chronicles/tags/chain-of-custody/): 2 episodes
+- [Circumstantial evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/circumstantial-evidence/): 11 episodes
+- [Colonial-era laws](https://naveenkoti.github.io/courtroom-chronicles/tags/colonial-era-laws/): 2 episodes
+- [Compensation from the State](https://naveenkoti.github.io/courtroom-chronicles/tags/compensation-from-the-state/): 5 episodes
+- [Concealed bodies](https://naveenkoti.github.io/courtroom-chronicles/tags/concealed-bodies/): 5 episodes
+- [Confessions](https://naveenkoti.github.io/courtroom-chronicles/tags/confessions/): 6 episodes
+- [Constitution Bench](https://naveenkoti.github.io/courtroom-chronicles/tags/constitution-bench/): 17 episodes
+- [Constitutional amendments](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-amendments/): 2 episodes
+- [Constitutional morality](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-morality/): 2 episodes
+- [Consumer Protection Act](https://naveenkoti.github.io/courtroom-chronicles/tags/consumer-protection-act/): 2 episodes
+- [Conviction overturned](https://naveenkoti.github.io/courtroom-chronicles/tags/conviction-overturned/): 5 episodes
+- [Corporate accountability](https://naveenkoti.github.io/courtroom-chronicles/tags/corporate-accountability/): 7 episodes
+- [Corpus delicti](https://naveenkoti.github.io/courtroom-chronicles/tags/corpus-delicti/): 5 episodes
+- [Criminal conspiracy](https://naveenkoti.github.io/courtroom-chronicles/tags/criminal-conspiracy/): 11 episodes
+- [Criminal negligence](https://naveenkoti.github.io/courtroom-chronicles/tags/criminal-negligence/): 4 episodes
+- [Custodial violence](https://naveenkoti.github.io/courtroom-chronicles/tags/custodial-violence/): 3 episodes
+- [Death penalty](https://naveenkoti.github.io/courtroom-chronicles/tags/death-penalty/): 17 episodes
+- [Delhi](https://naveenkoti.github.io/courtroom-chronicles/tags/delhi/): 3 episodes
+- [Divorce](https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/): 2 episodes
+- [DNA evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/dna-evidence/): 7 episodes
+- [Doctors and hospitals](https://naveenkoti.github.io/courtroom-chronicles/tags/doctors-and-hospitals/): 2 episodes
+- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 3 episodes
+- [Dying declaration](https://naveenkoti.github.io/courtroom-chronicles/tags/dying-declaration/): 2 episodes
+- [Electronic evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/electronic-evidence/): 3 episodes
+- [Evidence tampering](https://naveenkoti.github.io/courtroom-chronicles/tags/evidence-tampering/): 2 episodes
+- [Eyewitness testimony](https://naveenkoti.github.io/courtroom-chronicles/tags/eyewitness-testimony/): 2 episodes
+- [Fair trial](https://naveenkoti.github.io/courtroom-chronicles/tags/fair-trial/): 4 episodes
+- [Fingerprints](https://naveenkoti.github.io/courtroom-chronicles/tags/fingerprints/): 2 episodes
+- [Fire deaths](https://naveenkoti.github.io/courtroom-chronicles/tags/fire-deaths/): 5 episodes
+- [Flawed investigations](https://naveenkoti.github.io/courtroom-chronicles/tags/flawed-investigations/): 5 episodes
+- [Fraud and forgery](https://naveenkoti.github.io/courtroom-chronicles/tags/fraud-and-forgery/): 3 episodes
+- [Gas leak disasters](https://naveenkoti.github.io/courtroom-chronicles/tags/gas-leak-disasters/): 3 episodes
+- [Governor's powers](https://naveenkoti.github.io/courtroom-chronicles/tags/governors-powers/): 2 episodes
+- [Grave and sudden provocation](https://naveenkoti.github.io/courtroom-chronicles/tags/grave-and-sudden-provocation/): 2 episodes
+- [Habeas corpus](https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/): 2 episodes
+- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 4 episodes
+- [Hostile witnesses](https://naveenkoti.github.io/courtroom-chronicles/tags/hostile-witnesses/): 4 episodes
+- [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 3 episodes
+- [Identity disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/): 3 episodes
+- [Information Technology Act](https://naveenkoti.github.io/courtroom-chronicles/tags/information-technology-act/): 2 episodes
+- [International law](https://naveenkoti.github.io/courtroom-chronicles/tags/international-law/): 3 episodes
+- [Karnataka](https://naveenkoti.github.io/courtroom-chronicles/tags/karnataka/): 4 episodes
+- [Kidnapping](https://naveenkoti.github.io/courtroom-chronicles/tags/kidnapping/): 2 episodes
+- [Last seen together](https://naveenkoti.github.io/courtroom-chronicles/tags/last-seen-together/): 2 episodes
+- [Letter petitions](https://naveenkoti.github.io/courtroom-chronicles/tags/letter-petitions/): 2 episodes
+- [Maharashtra](https://naveenkoti.github.io/courtroom-chronicles/tags/maharashtra/): 6 episodes
+- [Mental illness and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/mental-illness-and-the-law/): 2 episodes
+- [Mob violence](https://naveenkoti.github.io/courtroom-chronicles/tags/mob-violence/): 2 episodes
+- [Mumbai](https://naveenkoti.github.io/courtroom-chronicles/tags/mumbai/): 4 episodes
+- [Narco-analysis](https://naveenkoti.github.io/courtroom-chronicles/tags/narco-analysis/): 2 episodes
+- [Oleum gas leak case](https://naveenkoti.github.io/courtroom-chronicles/tags/oleum-gas-leak-case/): 2 episodes
+- [Pardons and clemency](https://naveenkoti.github.io/courtroom-chronicles/tags/pardons-and-clemency/): 2 episodes
+- [Patents Act](https://naveenkoti.github.io/courtroom-chronicles/tags/patents-act/): 2 episodes
+- [Poisoning](https://naveenkoti.github.io/courtroom-chronicles/tags/poisoning/): 4 episodes
+- [Police accountability](https://naveenkoti.github.io/courtroom-chronicles/tags/police-accountability/): 5 episodes
+- [Pre-independence cases](https://naveenkoti.github.io/courtroom-chronicles/tags/pre-independence-cases/): 2 episodes
+- [Prisoners' rights](https://naveenkoti.github.io/courtroom-chronicles/tags/prisoners-rights/): 3 episodes
+- [Rajasthan](https://naveenkoti.github.io/courtroom-chronicles/tags/rajasthan/): 2 episodes
+- [Religion and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/religion-and-the-law/): 3 episodes
+- [Serial killings](https://naveenkoti.github.io/courtroom-chronicles/tags/serial-killings/): 5 episodes
+- [Skull superimposition](https://naveenkoti.github.io/courtroom-chronicles/tags/skull-superimposition/): 2 episodes
+- [Sovereign immunity](https://naveenkoti.github.io/courtroom-chronicles/tags/sovereign-immunity/): 3 episodes
+- [Terror attacks](https://naveenkoti.github.io/courtroom-chronicles/tags/terror-attacks/): 3 episodes
+- [Transfer of trial](https://naveenkoti.github.io/courtroom-chronicles/tags/transfer-of-trial/): 2 episodes
+- [Uttar Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/uttar-pradesh/): 3 episodes
+- [Violence against women](https://naveenkoti.github.io/courtroom-chronicles/tags/violence-against-women/): 7 episodes
+- [Whole-life sentence](https://naveenkoti.github.io/courtroom-chronicles/tags/whole-life-sentence/): 2 episodes
+- [Women's rights](https://naveenkoti.github.io/courtroom-chronicles/tags/womens-rights/): 4 episodes
+- [Wrongful prosecution](https://naveenkoti.github.io/courtroom-chronicles/tags/wrongful-prosecution/): 2 episodes
 
 ## Laws covered
 

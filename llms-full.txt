@@ -15,6 +15,7 @@ Courtroom Chronicles is an English-language podcast from India that retells land
 - [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](https://naveenkoti.github.io/courtroom-chronicles/laws/)
 - [Glossary: legal terms in plain English](https://naveenkoti.github.io/courtroom-chronicles/glossary/)
 - [Key rulings and principles](https://naveenkoti.github.io/courtroom-chronicles/key-rulings/)
+- [Browse cases by tag](https://naveenkoti.github.io/courtroom-chronicles/tags/)
 - [Case files and study packs (PDF)](https://naveenkoti.github.io/courtroom-chronicles/case-files/)
 - [Sitemap](https://naveenkoti.github.io/courtroom-chronicles/sitemap.xml)
 - [Feedback and questions](https://docs.google.com/forms/d/e/1FAIpQLScopKmh7wA0qeyvCUbzYnbFhcIORl8H058YTsOzEVPW-F3Dfg/viewform)
@@ -27,189 +28,252 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP001: The Courtyard Casket and the Meaning of Life Imprisonment](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep001-the-courtyard-casket-and-the-meaning-of-life/): Three years after a wealthy landowner vanished from her estate, a video-recorded exhumation beneath her own patio forced the Supreme Court of India to redefine life imprisonment.
   - Outcome: The Supreme Court of India commuted the death sentence to imprisonment for the remainder of the convict's natural life, directing that he shall not be granted executive remission.
   - Topics: Criminal law, Sentencing, Evidence, Criminal procedure
+  - Tags: Bengaluru, Karnataka, Circumstantial evidence, DNA evidence, Skull superimposition, Concealed bodies, Whole-life sentence, Death penalty
 - [EP002: The Poison Without a Trace and the Pauper's Cremation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep002-the-poison-without-a-trace-and-the-paupers-cremation/): When a physician registered a comatose widow under a false name and left her body to be cremated as a pauper, the Supreme Court decided whether murder by poison can be proved without chemical trace.
   - Outcome: By a two-to-one majority, the Supreme Court of India upheld the murder conviction and confirmed the sentence of death.
   - Topics: Criminal law, Evidence, Sentencing
+  - Tags: Pune, Maharashtra, Poisoning, Circumstantial evidence, Corpus delicti, Autopsy evidence, Death penalty
 - [EP003: The Winter Courtyard Stove and the Conflicting Dying Declarations](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep003-the-winter-courtyard-stove-and-the-conflicting-dying/): When a pregnant bride burned in a freezing Delhi courtyard, the Supreme Court weighed her spontaneous cries to rescuing neighbours against a thumb-marked police statement claiming a stove accident.
   - Outcome: The Supreme Court of India set aside the High Court's acquittal of the husband and mother-in-law, convicted them of murder read with common intention, and sentenced them to imprisonment for life while granting the brother-in-law the benefit of doubt.
   - Topics: Criminal law, Evidence, Criminal procedure, Family law, Sentencing
+  - Tags: Shakarpur dying declaration case, Delhi, Dying declaration, Violence against women, Dowry deaths, Fire deaths
 - [EP004: The Unfallen Bath Towel and the Cooling of Blood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep004-the-unfallen-bath-towel-and-the-cooling-of-blood/): A naval officer shoots his spouse's lover, claiming an accidental discharge during a sudden struggle, but a perfectly undisturbed bath towel unravels his defense.
   - Outcome: The Supreme Court of India dismissed the appeal, affirming the life sentence for murder and holding that the three-hour interval between disclosure and shooting provided ample time for passion to cool.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing, Constitutional law
+  - Tags: Grave and sudden provocation, Burden of proof, Pardons and clemency, Jury trial
 - [EP005: The Midnight Embers and the Genetic Blueprint](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep005-the-midnight-embers-and-the-genetic-blueprint/): When charred human remains are uncovered inside a hotel clay oven, pioneering DNA evidence and a second autopsy reconstruct an otherwise unidentifiable crime.
   - Outcome: The Supreme Court of India affirmed the conviction for murder and destruction of evidence but commuted the death sentence to life imprisonment.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Tandoor murder case, DNA evidence, Ballistics, Autopsy evidence, Concealed bodies, Corpus delicti, Criminal conspiracy, Death penalty
 - [EP006: The Midnight Shots and the Hostile Witness Box](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep006-the-midnight-shots-and-the-hostile-witness-box/): When thirty-two eyewitnesses recant their testimony and the murder weapon vanishes, appellate courts reconstruct a fatal late-night shooting through unbroken physical evidence.
   - Outcome: The Supreme Court of India dismissed the appeals, upholding the high court's reversal of acquittal and confirming the life sentence for murder.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Jessica Lal murder case, Hostile witnesses, Ballistics, Circumstantial evidence, Acquittal overturned
 - [EP007: Nineteen Shards and the DNA Blueprint](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep007-nineteen-shards-and-the-dna-blueprint/): When a law student is stalked and murdered in her apartment, nineteen broken visor shards and pioneering DNA evidence shatter an influential suspect's alibi.
   - Outcome: The Supreme Court of India upheld the convictions for rape and murder but commuted the death sentence to life imprisonment.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: DNA evidence, Violence against women, Flawed investigations, Acquittal overturned, Death penalty
 - [EP008: The Five Golden Principles of Circumstantial Proof](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep008-the-five-golden-principles-of-circumstantial-proof/): When a young chemist dies of potassium cyanide poisoning, the Supreme Court defines the definitive five golden principles governing circumstantial evidence.
   - Outcome: The Supreme Court of India allowed the appeal, set aside the conviction and death sentence, and acquitted the accused of all charges.
   - Topics: Criminal law, Evidence, Sentencing
+  - Tags: Poisoning, Circumstantial evidence, Dying declaration, Violence against women, Conviction overturned, Death penalty
 - [EP009: The Foggy Midnight Run and the Spectrum of Homicide](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep009-the-foggy-midnight-run-and-the-spectrum-of-homicide/): When a luxury sedan ploughs through a winter police checkpoint killing six people, the Supreme Court defines the boundary between rash driving and culpable homicide.
   - Outcome: The Supreme Court of India set aside the high court's reduction to negligence, reinstated the conviction for culpable homicide not amounting to murder with knowledge, and directed substantial financial restitution and community service.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: BMW hit-and-run case, Criminal negligence, Hostile witnesses, Drunk driving
 - [EP010: The Forty-Storey Shadow on the Lawn](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep010-the-forty-storey-shadow-on-the-lawn/): When a commercial real estate conglomerate constructs twin forty-storey skyscrapers on a designated residential lawn, elderly homeowners take the battle to the Supreme Court.
   - Outcome: The Supreme Court of India dismissed the appeals, affirmed the high court's demolition order, and directed full refunds with twelve percent interest to affected homebuyers.
   - Topics: Property law, Commercial law, Environmental law, Natural justice
+  - Tags: Supertech twin towers case, Uttar Pradesh, Housing and land, Consumer Protection Act, Corporate accountability
 - [EP011: The Locked Apartment and the Burden of the Unseen](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep011-the-locked-apartment-and-the-burden-of-the-unseen/): When a teenage girl and a domestic helper are murdered inside a suburban home, the high court overturns a conviction based on flawed circumstantial assumptions.
   - Outcome: The high court allowed the appeals, set aside the convictions and life sentences, and acquitted both parents of all charges.
   - Topics: Criminal law, Criminal procedure, Evidence
+  - Tags: Allahabad High Court, Circumstantial evidence, Burden of proof, Flawed investigations, Chain of custody, DNA evidence, Conviction overturned
 - [EP012: The Camera in the Dust and the Boundary of Conspiracy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep012-the-camera-in-the-dust-and-the-boundary-of-conspiracy/): When a suicide bomber kills a former prime minister, ten miraculously preserved photographic exposures lead the Supreme Court to redefine criminal conspiracy.
   - Outcome: The Supreme Court of India set aside the special anti-terrorism convictions, overturned twenty-two death sentences, confirmed capital punishment for four core conspirators, and acquitted nineteen of the murder conspiracy.
   - Topics: Criminal law, Constitutional law, Evidence, Sentencing
+  - Tags: Rajiv Gandhi assassination case, Assassinations, Terror attacks, Criminal conspiracy, Death penalty
 - [EP013: The Intercepted Call and the Shadow of Conspiracy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep013-the-intercepted-call-and-the-shadow-of-conspiracy/): When a university lecturer is sentenced to death based on an intercepted phone call, appellate courts expose a flawed translation and redefine electronic evidence.
   - Outcome: The Supreme Court of India dismissed the state's appeal against the lecturer's acquittal, setting aside all charges against him while upholding convictions of core participants.
   - Topics: Criminal law, Constitutional law, Evidence, Sentencing
+  - Tags: Parliament attack case, Terror attacks, Criminal conspiracy, Electronic evidence, Confessions, Conviction overturned, Wrongful prosecution, Death penalty
 - [EP014: The Convent Well and the Solitary Witness](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep014-the-convent-well-and-the-solitary-witness/): When a young student nun is found dead inside a convent well, a twenty-eight-year legal struggle exposes systematic evidence tampering and institutional secrecy.
   - Outcome: The special trial court convicted the accused priest and nun of murder and destruction of evidence, awarding life imprisonment, which remains subject to ongoing appellate proceedings.
   - Topics: Criminal law, Criminal procedure, Evidence
+  - Tags: Sister Abhaya case, Kerala, Kerala High Court, Burden of proof, Hostile witnesses, Flawed investigations, Evidence tampering, Autopsy evidence
 - [EP015: The Municipal Drain and the Collapsed Confession](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep015-the-municipal-drain-and-the-collapsed-confession/): When skeletal remains of children are unearthed from a suburban drain, the high court overturns capital convictions citing forced confessions and sham recoveries.
   - Outcome: The high court allowed the appeals, set aside the death sentences and convictions, and acquitted the appellants of all capital murder charges.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Nithari killings, Allahabad High Court, Serial killings, Confessions, Flawed investigations, Police accountability, Conviction overturned, Death penalty
 - [EP016: The Temple Ambush and the Limits of Circumstantial Conspiracy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep016-the-temple-ambush-and-the-limits-of-circumstantial/): When a music mogul is assassinated outside a suburban temple, the conviction of a gunman hinges on an injured eyewitness while conspiracy charges against music rivals crumble.
   - Outcome: The High Court of Judicature at Bombay dismissed the convicted shooter's appeal against life imprisonment while dismissing state appeals against the acquittal of alleged co-conspirators.
   - Topics: Criminal law, Evidence, Sentencing, Procedure
+  - Tags: Bombay High Court, Assassinations, Criminal conspiracy, Eyewitness testimony, Accomplice evidence, Ballistics, Circumstantial evidence
 - [EP017: The Concrete Graves and Forensic Craniofacial Superimposition](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep017-the-concrete-graves-and-forensic-craniofacial/): When multiple missing persons are traced to bodies entombed under concrete floors, forensic skull superimposition and custodial disclosures establish capital guilt.
   - Outcome: The Supreme Court of India dismissed the appeals of the ringleader and primary henchman, upholding their death sentences, while commuting the death penalties of four other co-accused to life imprisonment.
   - Topics: Criminal law, Evidence, Forensic science, Sentencing
+  - Tags: Tamil Nadu, Serial killings, Skull superimposition, Concealed bodies, Corpus delicti, Accomplice evidence, Death penalty
 - [EP018: The Unborn Witness and the Power of Inter-State Transfer](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep018-the-unborn-witness-and-the-power-of-inter-state-transfer/): When a young poet is shot dead in her apartment, fetal DNA profiling exposes a powerful politician's motive while the Supreme Court transfers the trial to ensure a fair verdict.
   - Outcome: The Supreme Court of India allowed the transfer petition under Section 406 CrPC, shifting the murder trial to a neighboring state, where the trial court convicted the minister and accomplices, subsequently affirmed by the appellate courts.
   - Topics: Criminal law, Evidence, Forensic science, Constitutional law, Procedure
+  - Tags: Madhumita Shukla murder case, DNA evidence, Transfer of trial, Fair trial, Criminal conspiracy, Electronic evidence, Violence against women
 - [EP019: The Highway Abduction and the Evidentiary Reach of Common Intention](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep019-the-highway-abduction-and-the-evidentiary-reach-of/): When two teenage siblings are abducted and slain in a secluded forest, forensic hair matching, latent prints, and joint liability doctrine secure capital punishment.
   - Outcome: The Supreme Court of India dismissed the appeals and writ petitions filed by both convicts, upholding the confirmation of death sentences and affirming that presidential clemency under Article 72 is subject to judicial review.
   - Topics: Criminal law, Evidence, Sentencing, Constitutional law
+  - Tags: Kidnapping, Fingerprints, Death penalty, Pardons and clemency
 - [EP020: The Forest Duffel Bags and the Provocation Exception in Homicide](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep020-the-forest-duffel-bags-and-the-provocation-exception-in/): When a television executive is slain in a residential flat and dismembered, the trial court navigates grave provocation exceptions and evidence disposal laws.
   - Outcome: The Court of Sessions for Greater Mumbai acquitted both accused of murder and conspiracy, convicting the primary assailant of culpable homicide not amounting to murder under Section 304 Part I and convicting the co-accused solely under Section 201 IPC.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Neeraj Grover murder case, Mumbai, Maharashtra, Sessions court, Grave and sudden provocation, DNA evidence, Concealed bodies, Corpus delicti
 - [EP021: The Bolted Balcony Door and the Doctrine of Direct Causation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep021-the-bolted-balcony-door-and-the-doctrine-of-direct/): When fifty-nine moviegoers perish from toxic smoke in an auditorium, the Supreme Court defines corporate criminal negligence and proximate causation.
   - Outcome: The Supreme Court of India upheld the criminal negligence convictions under Section 304A IPC, establishing that structural deviations and locked exits were the proximate causa causans of the asphyxiation deaths.
   - Topics: Criminal law, Evidence, Sentencing, Commercial law
+  - Tags: Uphaar cinema fire, Fire deaths, Criminal negligence, Corporate accountability, Evidence tampering
 - [EP022: The Forest Station Wagon and the Standards of Mob Identification](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep022-the-forest-station-wagon-and-the-standards-of-mob/): When an overseas missionary and his two young sons are burned inside a vehicle, appellate courts scrutinize test identification parades and co-accused confessions.
   - Outcome: The Supreme Court of India dismissed appeals by the convicted ringleader and the prosecution, affirming life imprisonment for the primary perpetrators while upholding the acquittals of eleven co-accused.
   - Topics: Criminal law, Evidence, Sentencing, Constitutional law
+  - Tags: Graham Staines murder case, Mob violence, Fire deaths, Eyewitness testimony, Confessions, Death penalty
 - [EP023: The Temple Choultry and the Presumption of Unexplained Possession](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep023-the-temple-choultry-and-the-presumption-of-unexplained/): When a female serial predator lures devotees to temple rooms and poisons them for jewelry, forensic recoveries and Section 106 burdens establish guilt.
   - Outcome: The High Court of Karnataka dismissed the convict's appeal against conviction, declined the murder reference, and commuted the death sentence to imprisonment for the remainder of her natural life without remission.
   - Topics: Criminal law, Evidence, Sentencing
+  - Tags: Karnataka, Karnataka High Court, Serial killings, Poisoning, Last seen together, Burden of proof, Whole-life sentence, Death penalty
 - [EP024: The Padlocked Domestic Room and the Spousal Burden of Explanation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep024-the-padlocked-domestic-room-and-the-spousal-burden-of/): When a mother and two infants are found strangled behind a locked door, the Supreme Court rules that an absconding husband's silence completes the circumstantial chain.
   - Outcome: The Supreme Court of India allowed the state's criminal appeal, set aside the judgment of acquittal passed by the High Court, and convicted the respondent under Section 302 IPC, sentencing him to imprisonment for life.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Last seen together, Burden of proof, Circumstantial evidence, Violence against women, Autopsy evidence
 - [EP025: The Lake Drum and the Accomplice Dual-Test in Serial Homicide](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep025-the-lake-drum-and-the-accomplice-dual-test-in-serial/): When four commercial art students orchestrate a string of lethal burglaries using nylon ropes, an approver's confession and lake bed recoveries seal capital convictions.
   - Outcome: The Supreme Court of India dismissed the writ petitions filed by the death-row convicts, affirming their capital sentences and holding that the gruesome nature of ten premeditated murders demanded the ultimate penalty.
   - Topics: Criminal law, Evidence, Sentencing
+  - Tags: Serial killings, Accomplice evidence, Criminal conspiracy, Concealed bodies, Prisoners' rights, Death penalty
 - [EP026: The Suburban Iron Bar and the Legal Boundary of Insanity](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep026-the-suburban-iron-bar-and-the-legal-boundary-of-insanity/): When a nomadic wanderer commits dozens of bludgeoning murders, appellate courts establish the crucial boundary separating medical psychosis from Section 84 legal insanity.
   - Outcome: The High Court of Judicature at Bombay confirmed the murder conviction under Section 302 IPC, rejected the defense of legal insanity under Section 84, and commuted the death sentence to imprisonment for life.
   - Topics: Criminal law, Evidence, Sentencing, Criminal procedure
+  - Tags: Mumbai, Maharashtra, Bombay High Court, Serial killings, Mental illness and the law, Burden of proof, Prisoners' rights
 - [EP027: The Paddy Field Blaze and Corpus Delicti in Faked Death](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep027-the-paddy-field-blaze-and-corpus-delicti-in-faked-death/): When a burning sedan reveals a poisoned stranger staged to fake an insurance payout, appellate courts rule that proving the murder of a human being establishes corpus delicti.
   - Outcome: The appellate courts dismissed the appeals of the convicted co-conspirators, affirming their convictions under Sections 302, 120B, and 201 IPC and upholding their life sentences.
   - Topics: Criminal law, Evidence, Sentencing
+  - Tags: Fraud and forgery, Poisoning, Fire deaths, Corpus delicti, Autopsy evidence, Criminal conspiracy
 - [EP028: The Resurrected Ascetic and the Commonwealth Rule on Concurrent Findings](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep028-the-resurrected-ascetic-and-the-commonwealth-rule-on/): When an ash-smeared sadhu claims to be a prince believed dead for twelve years, colonial and appellate courts establish the conclusive finality of concurrent factual findings.
   - Outcome: The Judicial Committee of the Privy Council dismissed the widow's appeal with costs, affirming the concurrent decrees of the trial court and the High Court declaring the claimant to be the living prince entitled to his estate.
   - Topics: Family law, Property law, Evidence, Natural justice
+  - Tags: Bhawal Sanyasi case, Privy Council, Identity disputes, Pre-independence cases
 - [EP029: The Cancer Molecule and the Statutory Gatekeeper of Efficacy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep029-the-cancer-molecule-and-the-statutory-gatekeeper-of/): When a global pharmaceutical giant seeks a product patent for a leukemia drug's crystalline form, the Supreme Court defines therapeutic efficacy against evergreening.
   - Outcome: The Supreme Court of India dismissed the appeals filed by the multinational patent applicant with costs, upholding the orders of the patent controller and appellate tribunal denying a product patent for the crystalline form.
   - Topics: Commercial law, Constitutional law, Fundamental rights
+  - Tags: Novartis patent case, Patents Act, Access to medicines
 - [EP030: The Courtroom Witness and the Primacy of Democratic Basic Structure](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep030-the-courtroom-witness-and-the-primacy-of-democratic/): When a sitting Prime Minister's election is challenged over government assistance, appellate and constitutional rulings establish the right to know and democratic basic structure.
   - Outcome: The Supreme Court of India unanimously struck down Clause (4) of Article 329A of the Constitution as violative of the basic structure, while upholding the Prime Minister's election on the merits under amended statutory provisions.
   - Topics: Constitutional law, Fundamental rights, Evidence, Natural justice
+  - Tags: Indira Gandhi election case, Constitution Bench, Election disputes, Representation of the People Act, Basic structure doctrine, Constitutional amendments
 - [EP031: The Industrial Fume Leak and the Creation of Absolute Liability](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep031-the-industrial-fume-leak-and-the-creation-of-absolute/): When a toxic chemical gas plume blankets an urban metropolis, the Supreme Court formulates the doctrine of absolute liability with zero common law exceptions.
   - Outcome: The Supreme Court of India established the doctrine of absolute liability for hazardous industries, directed the local legal aid board to file victim compensation claims before the district judge, and affirmed its remedial jurisdiction under Article 32 to grant damages for violations of Article 21.
   - Topics: Environmental law, Constitutional law, Fundamental rights
+  - Tags: Oleum gas leak case, Constitution Bench, Gas leak disasters, Absolute liability, Hazardous industries, Corporate accountability
 - [EP032: The Station Needle and the Curative Rule on Tainted Evidence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep032-the-station-needle-and-the-curative-rule-on-tainted/): When a young nobleman is murdered via a plague-infected needle on a railway platform, the High Court invokes Section 167 of the Evidence Act to sustain conspiracy convictions.
   - Outcome: The High Court dismissed the appeals against conviction, confirmed the finding of criminal conspiracy to murder, and commuted the capital sentences of both convicts to transportation for life.
   - Topics: Criminal law, Evidence, Forensic science, Sentencing
+  - Tags: Howrah station needle murder, Calcutta High Court, Pre-independence cases, Criminal conspiracy, Circumstantial evidence
 - [EP033: The Emergency Incarcerations and the Primacy of Natural Liberty](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep033-the-emergency-incarcerations-and-the-primacy-of-natural/): When executive emergency decrees purport to suspend habeas corpus, the Supreme Court's majority ruling yields to an immortal dissent vindicated by constitutional history.
   - Outcome: The Supreme Court of India allowed the state appeals by a 4 to 1 majority, setting aside the judgments of the High Courts and holding that no person had locus standi to challenge preventive detentions during the emergency; this ruling was subsequently overruled by a nine-judge Constitution Bench…
   - Topics: Constitutional law, Fundamental rights, Criminal procedure, Natural justice
+  - Tags: ADM Jabalpur case, Constitution Bench, 1975 Emergency, Habeas corpus, Arrest and detention
 - [EP034: The Secular Guarantee of Maintenance Against Destitution](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep034-the-secular-guarantee-of-maintenance-against-destitution/): A landmark constitutional ruling established that statutory maintenance protections against vagrancy apply universally across personal laws.
   - Topics: Criminal procedure, Constitutional law, Family law, Fundamental rights
+  - Tags: Shah Bano case, Constitution Bench, Divorce, Women's rights, Religion and the law
 - [EP035: Custodial Disclosures and the Constitutional Bounds of Evidence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep035-custodial-disclosures-and-the-constitutional-bounds-of/): A landmark constitutional ruling established that statutory rules admitting facts discovered from custodial disclosures do not violate the right to equality.
   - Topics: Evidence, Criminal procedure, Constitutional law
+  - Tags: Constitution Bench, Confessions, Arrest and detention
 - [EP036: Personal Liberty, Natural Justice, and the Expanding Reach of Due Process](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep036-personal-liberty-natural-justice-and-the-expanding-reach/): A landmark constitutional ruling established that statutory procedures restricting personal liberty must be just, fair, and reasonable rather than arbitrary.
   - Topics: Constitutional law, Fundamental rights, Natural justice, Administrative law
+  - Tags: Maneka Gandhi case, Constitution Bench, Passports Act, Due process
 - [EP037: Thirty-Three Bullets and the Circumstantial Proof of Conspiracy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep037-thirty-three-bullets-and-the-circumstantial-proof-of/): A landmark constitutional ruling established that capital conspiracy cannot rest on suspicion or innocent association without proof of an agreement.
   - Outcome: Appeals of the surviving guard and the clerk dismissed with death sentences confirmed; appeal of the accused police officer allowed with complete acquittal.
   - Topics: Criminal law, Criminal procedure, Evidence, Constitutional law, Sentencing
+  - Tags: Indira Gandhi assassination case, Delhi, Assassinations, Criminal conspiracy, Circumstantial evidence, Fair trial, Death penalty
 - [EP038: The Toxic Cloud, Corporate Liability, and the Reinstatement of Prosecution](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep038-the-toxic-cloud-corporate-liability-and-the/): A landmark constitutional ruling established that court-assisted mass disaster settlements cannot extinguish criminal liability for corporate homicide.
   - Outcome: Civil compensation settlement upheld with state shortfall guarantee; quashing of criminal prosecutions set aside and criminal proceedings revived.
   - Topics: Environmental law, Criminal law, Constitutional law, Natural justice
+  - Tags: Bhopal gas tragedy, Bhopal, Constitution Bench, Gas leak disasters, Hazardous industries, Corporate accountability, Criminal negligence
 - [EP039: The Basic Structure of the Democratic Republic and the Limits of Amendment](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep039-the-basic-structure-of-the-democratic-republic-and-the/): A landmark constitutional ruling established that the legislative power to amend the constitution cannot abrogate its foundational framework.
   - Outcome: Constitutional amendments upheld in part; statutory clause barring judicial review invalidated; basic structure doctrine established as an implied limitation on amending power.
   - Topics: Constitutional law, Fundamental rights, Property law
+  - Tags: Kesavananda Bharati case, Constitution Bench, Basic structure doctrine, Constitutional amendments
 - [EP040: Thirty Million Friends and the Twenty-Four Thousand Crore Loophole](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep040-thirty-million-friends-and-the-twenty-four-thousand/): A landmark corporate ruling established that offering securities to fifty or more persons constitutes an inescapable public issue requiring statutory stock exchange listing.
   - Outcome: Appeals dismissed; issuing companies directed to refund the entire mobilized capital of over twenty-four thousand crore rupees with fifteen percent interest per annum to the market regulator for investor verification and disbursement.
   - Topics: Commercial law, Company law, Securities regulation, Corporate governance
+  - Tags: Sahara-SEBI case, Companies Act, Corporate accountability
 - [EP041: The Village Saathin and the Constitutional Canopy of Workplace Safety](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep041-the-village-saathin-and-the-constitutional-canopy-of/): A landmark constitutional ruling established binding national guidelines against workplace sexual harassment by bridging international treaty commitments into fundamental rights.
   - Outcome: Writ petition allowed; binding national guidelines and norms against workplace sexual harassment formulated and declared enforceable under Article 141 of the Constitution pending statutory enactment.
   - Topics: Constitutional law, Fundamental rights, Natural justice
+  - Tags: Vishaka case, Women's rights, Sexual harassment at work, Violence against women, International law
 - [EP042: The Scaffolds of Retribution and the Rarest of Rare Framework](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep042-the-scaffolds-of-retribution-and-the-rarest-of-rare/): A landmark constitutional ruling established that capital punishment is constitutional only when the alternative of life imprisonment is unquestionably foreclosed.
   - Outcome: Constitutional validity of death penalty for murder under Section 302 IPC and sentencing procedure under Section 354(3) CrPC upheld by four-to-one majority; individual appeal remitted for sentence reconsideration.
   - Topics: Criminal law, Criminal procedure, Sentencing, Constitutional law, Fundamental rights
+  - Tags: Constitution Bench, Punjab, Death penalty, Due process
 - [EP043: The Midnight Custody for an Online Reaction and the Defense of Free Expression](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep043-the-midnight-custody-for-an-online-reaction-and-the/): A landmark constitutional judgment struck down digital censorship provisions to shield online speech from arbitrary criminal prosecution.
   - Outcome: Writ petitions allowed in part; Section 66A of the Information Technology Act, 2000 struck down in its entirety as unconstitutional under Article 19(1)(a) and not saved by Article 19(2); Section 79(3)(b) read down to require court orders or government notices for intermediary content removal.
   - Topics: Constitutional law, Freedom of speech, Information technology, Criminal procedure, Fundamental rights
+  - Tags: Shreya Singhal case, Information Technology Act, Censorship and free expression, Arrest and detention
 - [EP044: The Fabricated Rocket Conspiracy and the Constitutional Guarantee of Dignity](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep044-the-fabricated-rocket-conspiracy-and-the-constitutional/): A landmark constitutional ruling awarded substantial public law compensation to an aerospace scientist subjected to malicious prosecution and custodial torment.
   - Outcome: Appeals allowed; state directed to pay fifty lakh rupees as public law compensation for mental cruelty and reputational ruin, alongside the constitution of a committee headed by a retired Supreme Court judge to recommend action against erring officers.
   - Topics: Constitutional law, Malicious prosecution, Custodial torture, Human dignity, Article 21 jurisprudence
+  - Tags: ISRO spy case, Official Secrets Act, Custodial violence, Police accountability, Wrongful prosecution, Compensation from the State
 - [EP045: Three Words in a Registered Envelope and the Constitutional Shield of Equality](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep045-three-words-in-a-registered-envelope-and-the/): A landmark constitutional judgment invalidated instant unilateral divorce to protect the fundamental rights and human dignity of married women.
   - Outcome: Writ petitions allowed; the practice of Talaq-e-biddat (instant triple talaq) set aside and declared unconstitutional, null, and void by a 3:2 majority.
   - Topics: Constitutional law, Gender justice, Fundamental rights, Personal law, Article 14 equality
+  - Tags: Triple talaq case, Constitution Bench, Divorce, Women's rights, Religion and the law, Constitutional morality
 - [EP046: The Counterfeit Treasury Press, Organized Syndicate, and the Shield of Mental Privacy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep046-the-counterfeit-treasury-press-organized-syndicate-and/): A nationwide counterfeit revenue syndicate prompted historic legal reckonings over organized crime statutes and the constitutional boundaries of involuntary interrogation.
   - Outcome: Special tribunal convictions and multi-crore penal fines affirmed under organized crime statutes; subsequent Constitution Bench ruling strictly invalidating involuntary narco-analysis, brain mapping, and polygraph tests as unconstitutional violations of Articles 20(3) and 21.
   - Topics: Criminal law, Criminal procedure, Constitutional law, Privacy, Fundamental rights
+  - Tags: Stamp paper scam, Organised crime, Fraud and forgery, Criminal conspiracy, Narco-analysis
 - [EP047: Thirty-Seven Years in Room Four and the Constitutional Frontiers of Dying with Dignity](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep047-thirty-seven-years-in-room-four-and-the-constitutional/): A historic constitutional judgment recognized passive euthanasia and affirmed that the fundamental right to life embraces a dignified death.
   - Outcome: Writ petition dismissed regarding the specific patient; passive euthanasia recognized as legally permissible in India subject to strict High Court approval procedures and multi-disciplinary medical board evaluations.
   - Topics: Constitutional law, Fundamental rights, Criminal law, Natural justice, Privacy
+  - Tags: Euthanasia, Doctors and hospitals, Violence against women
 - [EP048: The Handcuffs on the Railway Track and the Abolition of Sovereign Immunity in Custody](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep048-the-handcuffs-on-the-railway-track-and-the-abolition-of/): A landmark constitutional judgment dismantled the shield of sovereign immunity to hold the state strictly liable for custodial violence.
   - Outcome: Writ petition allowed; State directed to pay one lakh fifty thousand rupees in monetary compensation to the deceased victim's mother, alongside directives to prosecute culpable police officers.
   - Topics: Constitutional law, Fundamental rights, Criminal procedure, Criminal law, Human dignity
+  - Tags: Nilabati Behera case, Custodial violence, Police accountability, Compensation from the State, Sovereign immunity, Letter petitions, Autopsy evidence
 - [EP049: The Biometric Mandate and the Nine-Judge Charter of Fundamental Privacy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep049-the-biometric-mandate-and-the-nine-judge-charter-of/): A unanimous nine-judge Constitution Bench declared privacy an intrinsic fundamental right protected against arbitrary state intrusion.
   - Outcome: Reference answered unanimously (9:0); the right to privacy is declared an intrinsic fundamental right under Article 21 and Part III of the Constitution, overruling prior contrary larger-bench observations.
   - Topics: Constitutional law, Fundamental rights, Privacy, Natural justice
+  - Tags: Puttaswamy privacy case, Constitution Bench, Information Technology Act
 - [EP050: Respectful Silence at Morning Assembly and the Constitutional Shield of Conscience](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep050-respectful-silence-at-morning-assembly-and-the/): A landmark constitutional judgment protected three expelled schoolchildren, holding that respectful silence during the national anthem violates no law.
   - Outcome: Appeal allowed; High Court judgments set aside and school authorities directed to readmit the three students and allow them to pursue their studies without hindrance.
   - Topics: Constitutional law, Fundamental rights, Natural justice
+  - Tags: National anthem case, Censorship and free expression, Religion and the law
 - [EP051: The Fatal Overdose Prescription and the Landmark Reckoning in Medical Negligence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep051-the-fatal-overdose-prescription-and-the-landmark/): A fifteen-year legal battle over a massive steroid overdose reshaped medical negligence accountability and produced a record compensation award.
   - Outcome: Criminal appeals dismissed; civil appeals allowed with doctors and the private hospital held liable for medical negligence, culminating in a record compensation decree of over eleven crore rupees including six percent annual interest.
   - Topics: Criminal law, Evidence, Natural justice
+  - Tags: Kunal Saha case, Doctors and hospitals, Criminal negligence, Consumer Protection Act
 - [EP052: The Apology of History and the Decriminalization of Consensual Adult Intimacy](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep052-the-apology-of-history-and-the-decriminalization-of/): A unanimous five-judge Constitution Bench struck down the colonial-era criminalization of consensual adult intimacy in private as unconstitutional.
   - Outcome: Writ petition allowed unanimously (5:0); Section 377 of the Indian Penal Code declared unconstitutional to the extent it criminalized consensual sexual conduct between adults in private, overruling the 2013 two-judge bench decision.
   - Topics: Constitutional law, Fundamental rights, Privacy, Criminal law
+  - Tags: Section 377 case, Constitution Bench, LGBTQ rights, Constitutional morality, Colonial-era laws
 - [EP053: The Poison Cloud of Kirti Nagar and the Birth of Absolute Industrial Liability](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep053-the-poison-cloud-of-kirti-nagar-and-the-birth-of/): Following a toxic gas leak in west Delhi, a Constitution Bench replaced nineteenth-century exceptions with absolute liability for hazardous industries.
   - Outcome: Reference answered by the five-judge Constitution Bench; the court affirmed broad remedial powers under Article 32 and established absolute liability without exceptions for enterprises carrying on hazardous or inherently dangerous activities.
   - Topics: Constitutional law, Environmental law, Tort law, Public interest litigation
+  - Tags: Oleum gas leak case, Constitution Bench, Delhi, Gas leak disasters, Absolute liability, Hazardous industries, Corporate accountability
 - [EP054: The Lone Survivor at Arthur Road and Constitutional Due Process in a Terror Trial](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep054-the-lone-survivor-at-arthur-road-and-constitutional-due/): Even in the prosecution of the sole surviving gunman of the 2008 Mumbai terror attacks, the Supreme Court enforced strict constitutional and evidentiary standards.
   - Outcome: Appeals dismissed; the Supreme Court confirmed the death sentences imposed by the special trial court and affirmed by the Bombay High Court, while laying down binding constitutional rules on pre-trial legal aid.
   - Topics: Criminal law, Constitutional law, Evidence, Natural justice
+  - Tags: 26/11 Mumbai attacks, Mumbai, Maharashtra, Terror attacks, Death penalty, Fair trial, Due process, Electronic evidence, Confessions
 - [EP055: The Burning Bakery of Hanuman Tekri and the Duty of a Trial Judge](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep055-the-burning-bakery-of-hanuman-tekri-and-the-duty-of-a/): After thirty-seven witnesses turned hostile in a massacre trial, the Supreme Court ordered an unprecedented out-of-state retrial and jailed a perjuring witness.
   - Outcome: Acquittals quashed and de novo retrial transferred to Maharashtra (2004); star witness later convicted of criminal contempt and sentenced to one year of simple imprisonment and a fifty-thousand-rupee fine (2006).
   - Topics: Criminal law, Criminal procedure, Evidence, Constitutional law
+  - Tags: Best Bakery case, Gujarat, Mob violence, Fire deaths, Hostile witnesses, Transfer of trial, Fair trial
 - [EP056: The Paternity Test of a Titan and the Right to Know One's Origins](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep056-the-paternity-test-of-a-titan-and-the-right-to-know-ones/): In a civil paternity suit against a former state chief minister, the Delhi High Court separated legal legitimacy from biological truth and enforced DNA testing.
   - Outcome: DNA testing directed (2010) and enforced with police assistance (2012); following Supreme Court dismissal of the challenge, forensic testing confirmed biological paternity, leading to a final declaratory decree in April 2014.
   - Topics: Evidence, Constitutional law, Family law, Privacy
+  - Tags: Delhi High Court, DNA evidence, Identity disputes
 - [EP057: The Man Who Died on Paper and the Struggle for Legal Personhood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep057-the-man-who-died-on-paper-and-the-struggle-for-legal/): Declared dead in village land records through a petty bribe, a living weaver fought for eighteen years to prove his existence and expose an entire underworld.
   - Outcome: Suo motu public interest petition disposed of on January 7, 2000 by referring the systemic land-record fraud to the National Human Rights Commission and directing criminal and departmental proceedings; a subsequent writ claim for state compensation was dismissed in February 2023.
   - Topics: Constitutional law, Property law, Criminal law, Natural justice
+  - Tags: Lal Bihari Mritak case, Allahabad High Court, Uttar Pradesh, Identity disputes, Housing and land, Fraud and forgery, Compensation from the State
 - [EP058: The Truth Serum in the Vein and the Right to Mental Silence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep058-the-truth-serum-in-the-vein-and-the-right-to-mental/): When police sought to inject sodium pentothal into murder suspects without consent, the Supreme Court drew a constitutional line at the human mind.
   - Outcome: Appeals allowed; involuntary administration of narco-analysis, polygraph, and brain electrical activation profile tests declared unconstitutional under Articles 20(3) and 21.
   - Topics: Constitutional law, Criminal procedure, Evidence, Human rights
+  - Tags: Bengaluru, Karnataka, Narco-analysis
 - [EP059: The Governor's Midnight Report and the Floor Test Rule](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep059-the-governors-midnight-report-and-the-floor-test-rule/): After a state government was dismissed overnight without a legislative vote, a nine-judge Constitution Bench rewrote the limits of President's Rule.
   - Outcome: Proclamations in Karnataka, Meghalaya, and Nagaland declared unconstitutional (without restoring expired terms); December 1992 proclamations in four states upheld as valid measures to protect secularism.
   - Topics: Constitutional law, Federalism, Executive power, Judicial review
+  - Tags: S.R. Bommai case, Constitution Bench, Karnataka, Governor's powers, Basic structure doctrine
 - [EP060: Fourteen Years After Acquittal and the Birth of Constitutional Compensation](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep060-fourteen-years-after-acquittal-and-the-birth-of/): Kept behind bars for more than fourteen years after a court acquitted him, a former prisoner won the Supreme Court's first constitutional tort damages.
   - Outcome: Writ petition allowed with directions; State of Bihar ordered to pay 30,000 rupees in interim compensation within two weeks (in addition to 5,000 rupees already paid), without prejudice to a civil suit for full damages.
   - Topics: Constitutional law, Human rights, Criminal procedure, Public law remedies
+  - Tags: Rudul Sah case, Bihar, Habeas corpus, Compensation from the State, Prisoners' rights, Mental illness and the law, Arrest and detention
 - [EP061: The Governor Who Became a Parliament and the End of Ordinance Raj](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep061-the-governor-who-became-a-parliament-and-the-end-of/): After a state kept hundreds of temporary emergency ordinances alive for up to fourteen years without a legislative vote, the Supreme Court struck down the practice as a fraud on the Constitution.
   - Outcome: Writ petitions allowed; the Bihar Intermediate Education Council Ordinance, 1983 struck down as unconstitutional and void, with 10,000 rupees in costs awarded to the first petitioner.
   - Topics: Constitutional law, Executive power, Separation of powers, Public interest litigation
+  - Tags: D.C. Wadhwa case, Constitution Bench, Bihar, Governor's powers, Ordinances
 - [EP062: The Rain on the Footpath and the Right to Livelihood](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep062-the-rain-on-the-footpath-and-the-right-to-livelihood/): When monsoon bulldozers tore down roadside shelters in Bombay, the Supreme Court held that stripping away a person's livelihood deprives them of life itself.
   - Outcome: Writ petitions disposed of with directions; right to livelihood affirmed under Article 21, Section 314 of the Bombay Municipal Corporation Act upheld as discretionary rather than arbitrary, and evictions stayed until October 31, 1985.
   - Topics: Constitutional law, Fundamental rights, Natural justice, Property law
+  - Tags: Olga Tellis case, Constitution Bench, Mumbai, Maharashtra, Housing and land, Right to livelihood
 - [EP063: The Eleven Commandments of the Lock-Up and Custodial Accountability](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep063-the-eleven-commandments-of-the-lock-up-and-custodial/): Prompted by a lawyer's letter about unexplained deaths in police lock-ups, the Supreme Court issued eleven mandatory arrest rules backed by contempt.
   - Outcome: Writ petitions disposed of with eleven binding preventive requirements governing all arrests and detentions across India, backed by contempt of court and public-law monetary compensation.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
+  - Tags: D.K. Basu case, Custodial violence, Police accountability, Arrest and detention, Compensation from the State, Sovereign immunity, Letter petitions
 
 ## Season 2 (6 episodes so far)
 
@@ -219,21 +283,27 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [EP064: The Polluter Who Buried Toxic Sludge and the Birth of Polluter Pays](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep064-the-polluter-who-buried-toxic-sludge-and-the-birth-of/): After chemical plants buried thousands of tonnes of toxic acid sludge and poisoned a Rajasthan village's wells, the Supreme Court ordered them to pay the full cleanup bill.
   - Outcome: Writ petition allowed (1996) with sealing of all chemical plants, attachment of assets, and direction to recover remediation costs; subsequent interlocutory applications dismissed (2011) with 37.385 crore rupees payable at 12 percent compound interest from November 4, 1997 and ten lakh rupees in…
   - Topics: Environmental law, Constitutional law, Fundamental rights, Criminal procedure
+  - Tags: Bichhri pollution case, Rajasthan, Hazardous industries, Absolute liability, Corporate accountability, Polluter pays, Environment Protection Act
 - [EP065: One Broken Tail Lamp Glass and the Evidence That Reversed an Acquittal](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep065-one-broken-tail-lamp-glass-and-the-evidence-that/): When a High Court acquitted four men in three ritual child murders, a tiny shard of red tail-lamp glass by a canal helped the Supreme Court rebuild the chain of proof.
   - Outcome: The Supreme Court of India allowed the State's appeal, set aside the High Court's acquittal, convicted the three surviving accused under Sections 302, 34, 120B, 364, and 201 of the Indian Penal Code, 1860, and commuted the Sessions Court's death sentence to life imprisonment.
   - Topics: Criminal law, Criminal procedure, Evidence, Sentencing
+  - Tags: Maharashtra, Kidnapping, Criminal conspiracy, Confessions, Circumstantial evidence, Acquittal overturned, Death penalty
 - [EP066: The Missing Brass Jug and the Broken Chain of Forensic Custody](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep066-the-missing-brass-jug-and-the-broken-chain-of-forensic/): After two courts convicted four men in a robbery-murder, the key brass jug carrying the main fingerprint never reached the trial courtroom.
   - Outcome: The Supreme Court of India allowed both appeals, set aside the convictions and sentences recorded against the three appellants under Sections 302, 380, and 460 of the Indian Penal Code, 1860, and ordered their immediate release.
   - Topics: Criminal law, Criminal procedure, Evidence
+  - Tags: Rajasthan, Chain of custody, Fingerprints, Flawed investigations, Conviction overturned, Circumstantial evidence
 - [EP067: The Vanished Police-Seized Gold and the Colonial Shield of Sovereign Immunity](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep067-the-vanished-police-seized-gold-and-the-colonial-shield/): When a head constable stole 103 tolas of seized gold from a police storeroom and fled across the border, could the State refuse to pay a single rupee?
   - Outcome: Appeal dismissed; each party directed to bear its own costs.
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Property law
+  - Tags: Kasturilal case, Constitution Bench, Uttar Pradesh, Sovereign immunity, Police accountability, Colonial-era laws
 - [EP068: The Two-Lakh Cancer Pill and India's First Compulsory Licence](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep068-the-two-lakh-cancer-pill-and-indias-first-compulsory/): When a patented cancer drug cost over Rs. 2.8 lakh a month and reached barely two percent of patients, could the State compel the patent holder to license a 97 percent cheaper generic?
   - Outcome: Writ petition dismissed with no order as to costs; compulsory licence upheld at a 7 percent royalty.
   - Topics: Commercial law, Constitutional law, Public health
+  - Tags: Nexavar case, Bombay High Court, Patents Act, Access to medicines, International law
 - [EP069: Only After the Father: How a Rejected Bond Form Secured Mothers' Guardianship Rights](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep069-only-after-the-father-how-a-rejected-bond-form-secured/): When the central bank rejected a mother's savings bond form for her baby because the child's father was still alive, could a five-word statutory phrase keep living mothers legally sidelined?
   - Outcome: Writ petitions disposed of with no order as to costs; statutory provisions preserved through a gender-equal interpretation.
   - Topics: Family law, Constitutional law, Fundamental rights
+  - Tags: Hariharan case, Women's rights, Guardianship, International law
 
 ## Topics
 
@@ -273,6 +343,94 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Sentencing](https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/): 27 episodes
 - [Separation of powers](https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/): 1 episode
 - [Tort law](https://naveenkoti.github.io/courtroom-chronicles/topics/tort-law/): 1 episode
+
+## Tags
+
+- [All tags](https://naveenkoti.github.io/courtroom-chronicles/tags/)
+- [Absolute liability](https://naveenkoti.github.io/courtroom-chronicles/tags/absolute-liability/): 3 episodes
+- [Access to medicines](https://naveenkoti.github.io/courtroom-chronicles/tags/access-to-medicines/): 2 episodes
+- [Accomplice evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/accomplice-evidence/): 3 episodes
+- [Acquittal overturned](https://naveenkoti.github.io/courtroom-chronicles/tags/acquittal-overturned/): 3 episodes
+- [Allahabad High Court](https://naveenkoti.github.io/courtroom-chronicles/tags/allahabad-high-court/): 3 episodes
+- [Arrest and detention](https://naveenkoti.github.io/courtroom-chronicles/tags/arrest-and-detention/): 5 episodes
+- [Assassinations](https://naveenkoti.github.io/courtroom-chronicles/tags/assassinations/): 3 episodes
+- [Autopsy evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/autopsy-evidence/): 6 episodes
+- [Ballistics](https://naveenkoti.github.io/courtroom-chronicles/tags/ballistics/): 3 episodes
+- [Basic structure doctrine](https://naveenkoti.github.io/courtroom-chronicles/tags/basic-structure-doctrine/): 3 episodes
+- [Bengaluru](https://naveenkoti.github.io/courtroom-chronicles/tags/bengaluru/): 2 episodes
+- [Bihar](https://naveenkoti.github.io/courtroom-chronicles/tags/bihar/): 2 episodes
+- [Bombay High Court](https://naveenkoti.github.io/courtroom-chronicles/tags/bombay-high-court/): 3 episodes
+- [Burden of proof](https://naveenkoti.github.io/courtroom-chronicles/tags/burden-of-proof/): 6 episodes
+- [Censorship and free expression](https://naveenkoti.github.io/courtroom-chronicles/tags/censorship-and-free-expression/): 2 episodes
+- [Chain of custody](https://naveenkoti.github.io/courtroom-chronicles/tags/chain-of-custody/): 2 episodes
+- [Circumstantial evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/circumstantial-evidence/): 11 episodes
+- [Colonial-era laws](https://naveenkoti.github.io/courtroom-chronicles/tags/colonial-era-laws/): 2 episodes
+- [Compensation from the State](https://naveenkoti.github.io/courtroom-chronicles/tags/compensation-from-the-state/): 5 episodes
+- [Concealed bodies](https://naveenkoti.github.io/courtroom-chronicles/tags/concealed-bodies/): 5 episodes
+- [Confessions](https://naveenkoti.github.io/courtroom-chronicles/tags/confessions/): 6 episodes
+- [Constitution Bench](https://naveenkoti.github.io/courtroom-chronicles/tags/constitution-bench/): 17 episodes
+- [Constitutional amendments](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-amendments/): 2 episodes
+- [Constitutional morality](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-morality/): 2 episodes
+- [Consumer Protection Act](https://naveenkoti.github.io/courtroom-chronicles/tags/consumer-protection-act/): 2 episodes
+- [Conviction overturned](https://naveenkoti.github.io/courtroom-chronicles/tags/conviction-overturned/): 5 episodes
+- [Corporate accountability](https://naveenkoti.github.io/courtroom-chronicles/tags/corporate-accountability/): 7 episodes
+- [Corpus delicti](https://naveenkoti.github.io/courtroom-chronicles/tags/corpus-delicti/): 5 episodes
+- [Criminal conspiracy](https://naveenkoti.github.io/courtroom-chronicles/tags/criminal-conspiracy/): 11 episodes
+- [Criminal negligence](https://naveenkoti.github.io/courtroom-chronicles/tags/criminal-negligence/): 4 episodes
+- [Custodial violence](https://naveenkoti.github.io/courtroom-chronicles/tags/custodial-violence/): 3 episodes
+- [Death penalty](https://naveenkoti.github.io/courtroom-chronicles/tags/death-penalty/): 17 episodes
+- [Delhi](https://naveenkoti.github.io/courtroom-chronicles/tags/delhi/): 3 episodes
+- [Divorce](https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/): 2 episodes
+- [DNA evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/dna-evidence/): 7 episodes
+- [Doctors and hospitals](https://naveenkoti.github.io/courtroom-chronicles/tags/doctors-and-hospitals/): 2 episodes
+- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 3 episodes
+- [Dying declaration](https://naveenkoti.github.io/courtroom-chronicles/tags/dying-declaration/): 2 episodes
+- [Electronic evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/electronic-evidence/): 3 episodes
+- [Evidence tampering](https://naveenkoti.github.io/courtroom-chronicles/tags/evidence-tampering/): 2 episodes
+- [Eyewitness testimony](https://naveenkoti.github.io/courtroom-chronicles/tags/eyewitness-testimony/): 2 episodes
+- [Fair trial](https://naveenkoti.github.io/courtroom-chronicles/tags/fair-trial/): 4 episodes
+- [Fingerprints](https://naveenkoti.github.io/courtroom-chronicles/tags/fingerprints/): 2 episodes
+- [Fire deaths](https://naveenkoti.github.io/courtroom-chronicles/tags/fire-deaths/): 5 episodes
+- [Flawed investigations](https://naveenkoti.github.io/courtroom-chronicles/tags/flawed-investigations/): 5 episodes
+- [Fraud and forgery](https://naveenkoti.github.io/courtroom-chronicles/tags/fraud-and-forgery/): 3 episodes
+- [Gas leak disasters](https://naveenkoti.github.io/courtroom-chronicles/tags/gas-leak-disasters/): 3 episodes
+- [Governor's powers](https://naveenkoti.github.io/courtroom-chronicles/tags/governors-powers/): 2 episodes
+- [Grave and sudden provocation](https://naveenkoti.github.io/courtroom-chronicles/tags/grave-and-sudden-provocation/): 2 episodes
+- [Habeas corpus](https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/): 2 episodes
+- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 4 episodes
+- [Hostile witnesses](https://naveenkoti.github.io/courtroom-chronicles/tags/hostile-witnesses/): 4 episodes
+- [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 3 episodes
+- [Identity disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/): 3 episodes
+- [Information Technology Act](https://naveenkoti.github.io/courtroom-chronicles/tags/information-technology-act/): 2 episodes
+- [International law](https://naveenkoti.github.io/courtroom-chronicles/tags/international-law/): 3 episodes
+- [Karnataka](https://naveenkoti.github.io/courtroom-chronicles/tags/karnataka/): 4 episodes
+- [Kidnapping](https://naveenkoti.github.io/courtroom-chronicles/tags/kidnapping/): 2 episodes
+- [Last seen together](https://naveenkoti.github.io/courtroom-chronicles/tags/last-seen-together/): 2 episodes
+- [Letter petitions](https://naveenkoti.github.io/courtroom-chronicles/tags/letter-petitions/): 2 episodes
+- [Maharashtra](https://naveenkoti.github.io/courtroom-chronicles/tags/maharashtra/): 6 episodes
+- [Mental illness and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/mental-illness-and-the-law/): 2 episodes
+- [Mob violence](https://naveenkoti.github.io/courtroom-chronicles/tags/mob-violence/): 2 episodes
+- [Mumbai](https://naveenkoti.github.io/courtroom-chronicles/tags/mumbai/): 4 episodes
+- [Narco-analysis](https://naveenkoti.github.io/courtroom-chronicles/tags/narco-analysis/): 2 episodes
+- [Oleum gas leak case](https://naveenkoti.github.io/courtroom-chronicles/tags/oleum-gas-leak-case/): 2 episodes
+- [Pardons and clemency](https://naveenkoti.github.io/courtroom-chronicles/tags/pardons-and-clemency/): 2 episodes
+- [Patents Act](https://naveenkoti.github.io/courtroom-chronicles/tags/patents-act/): 2 episodes
+- [Poisoning](https://naveenkoti.github.io/courtroom-chronicles/tags/poisoning/): 4 episodes
+- [Police accountability](https://naveenkoti.github.io/courtroom-chronicles/tags/police-accountability/): 5 episodes
+- [Pre-independence cases](https://naveenkoti.github.io/courtroom-chronicles/tags/pre-independence-cases/): 2 episodes
+- [Prisoners' rights](https://naveenkoti.github.io/courtroom-chronicles/tags/prisoners-rights/): 3 episodes
+- [Rajasthan](https://naveenkoti.github.io/courtroom-chronicles/tags/rajasthan/): 2 episodes
+- [Religion and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/religion-and-the-law/): 3 episodes
+- [Serial killings](https://naveenkoti.github.io/courtroom-chronicles/tags/serial-killings/): 5 episodes
+- [Skull superimposition](https://naveenkoti.github.io/courtroom-chronicles/tags/skull-superimposition/): 2 episodes
+- [Sovereign immunity](https://naveenkoti.github.io/courtroom-chronicles/tags/sovereign-immunity/): 3 episodes
+- [Terror attacks](https://naveenkoti.github.io/courtroom-chronicles/tags/terror-attacks/): 3 episodes
+- [Transfer of trial](https://naveenkoti.github.io/courtroom-chronicles/tags/transfer-of-trial/): 2 episodes
+- [Uttar Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/uttar-pradesh/): 3 episodes
+- [Violence against women](https://naveenkoti.github.io/courtroom-chronicles/tags/violence-against-women/): 7 episodes
+- [Whole-life sentence](https://naveenkoti.github.io/courtroom-chronicles/tags/whole-life-sentence/): 2 episodes
+- [Women's rights](https://naveenkoti.github.io/courtroom-chronicles/tags/womens-rights/): 4 episodes
+- [Wrongful prosecution](https://naveenkoti.github.io/courtroom-chronicles/tags/wrongful-prosecution/): 2 episodes
 
 ## Laws covered
 
