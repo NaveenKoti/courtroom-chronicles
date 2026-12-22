@@ -1245,8 +1245,10 @@ def tag_words(x):
 
 
 def search_extra(x):
-    """Words added to a card's quick search on top of its visible text: keywords file, tags and the case name."""
-    return " ".join([x.get("caseName", "")] + list(search_keywords.get(x["id"], [])) + tag_words(x))
+    """Words added to a card's quick search on top of its visible text: the case name, the episode's own "keywords"
+    list (search-only, written by the case-notes pipeline), data/search-keywords.json and tags."""
+    own = [k for k in (x.get("keywords") or []) if isinstance(k, str)]
+    return " ".join([x.get("caseName", "")] + own + list(search_keywords.get(x["id"], [])) + tag_words(x))
 
 
 SEARCH_STOP = set("the a an of and to in on for by with at from as is was were be been that this it its his her their he she "

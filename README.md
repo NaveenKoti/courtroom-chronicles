@@ -15,6 +15,7 @@ Long statute links can be written as short names in the JSON (`"url": "@IPC"`); 
 - `data/search-keywords.json` lists extra words the home-page search matches for each episode: case, event and place
   names such as `"26/11"`, `"Best Bakery case"` or `"Uphaar"`. They are for search only and never appear on a page.
   Keep people's own names out (no judges, lawyers or accused), as decided on 22 Dec 2026.
+  An episode JSON can carry the same kind of list itself as `"keywords": ["...", ...]`; search uses both.
 - The search also reads each episode's `"tags"` and its whole case notes. `build.py` writes `assets/search-index.json`
   (the words of every episode's notes), which the home page loads the first time someone searches. "26/11", "26-11",
   "26 11" and "2611" all find the same episode, and so do "M.C. Mehta" and "mc mehta".
