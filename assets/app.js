@@ -2,6 +2,13 @@
 (function () {
   "use strict";
   function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  /* What someone types in a search box: accents dropped, and "26/11", "26-11", "M.C." or "Jehovah's" joined up into
+     "2611", "mc", "jehovahs". build.py stores every word both ways (search_norm), so either spelling finds it. */
+  function qnorm(s) {
+    s = (s || "").toLowerCase();
+    if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+    return norm(s.replace(/(\d)[\/.\-](?=\d)/g, "$1").replace(/([a-z])\.(?=[a-z])/g, "$1").replace(/['\u2019]/g, ""));
+  }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
 
   /* ---------- phone menu: show the Menu button and fold the links behind it ---------- */
@@ -62,14 +69,35 @@
     if (params.get("season")) { season = params.get("season"); }
     if (params.get("theme")) { theme = params.get("theme"); }
     var PAGE = 12, limit = PAGE, more = document.getElementById("more");
+    /* Each card carries a short search text (data-s). The full case notes of every episode are in a separate file that
+       loads the first time someone uses the search, so a search also reaches the summary, timeline, judgment and sources. */
+    var full = {}, idxState = 0;
+    function loadIndex() {
+      if (idxState || !window.fetch) return;
+      idxState = 1;
+      fetch(q.getAttribute("data-index") || "assets/search-index.json").then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (d) { full = (d && d.eps) || {}; idxState = 2; if (q.value.trim()) apply(true); })
+        .catch(function () { idxState = 0; });
+    }
     /* All cards stay in the HTML (search engines see them); the list only shows the first PAGE matches until "Load more". */
+    function hit(c, terms) {
+      var s = c.getAttribute("data-s") + " " + (full[c.getAttribute("data-n")] || "");
+      return terms.every(function (t) { return s.indexOf(t) > -1; });
+    }
     function apply(keep) {
       if (keep !== true) limit = PAGE;
-      var terms = norm(q.value).split(" ").filter(Boolean), matches = 0;
+      var typed = qnorm(q.value), terms = typed.split(" ").filter(Boolean), matches = 0;
+      if (terms.length) loadIndex();
+      /* "26 11" typed with a space: if the joined form ("2611") finds an episode, search for that instead */
+      var alt = typed.replace(/(^|\s)(\d{1,2}) (\d{1,2})(?=\s|$)/g, "$1$2$3");
+      if (alt !== typed) {
+        var altTerms = alt.split(" ").filter(Boolean);
+        if (cards.some(function (c) { return hit(c, altTerms); })) terms = altTerms;
+      }
       cards.sort(function (a, b) { var d = a.getAttribute("data-n") - b.getAttribute("data-n"); return sort.value === "old" ? d : -d; })
            .forEach(function (c) { list.appendChild(c); });
       cards.forEach(function (c) {
-        var s = c.getAttribute("data-s"), ok = terms.every(function (t) { return s.indexOf(t) > -1; });
+        var ok = hit(c, terms);
         if (ok && topic) ok = c.getAttribute("data-t").indexOf("|" + topic + "|") > -1;
         if (ok && season) ok = c.getAttribute("data-season") === season;
         if (ok && theme) ok = c.getAttribute("data-th") === theme;
@@ -86,6 +114,7 @@
     }
     if (more) more.addEventListener("click", function () { limit += PAGE; apply(true); track("load_more", { shown: limit }); });
     q.addEventListener("input", function () { apply(); }); sort.addEventListener("change", function () { apply(); });
+    q.addEventListener("focus", loadIndex);
     seasonChips.forEach(function (b) { b.addEventListener("click", function () { season = b.getAttribute("data-season"); apply(); track("season_filter", { season: season || "all" }); }); });
     chips.forEach(function (b) { b.addEventListener("click", function () { topic = b.getAttribute("data-t"); apply(); }); });
     themeChips.forEach(function (b) { b.addEventListener("click", function () { theme = b.getAttribute("data-th"); apply(); track("theme_filter", { theme: theme || "all" }); }); });
@@ -99,7 +128,7 @@
     var rthemes = document.querySelectorAll("#rthemes .chip"), rth = "";
     var clr = document.getElementById("lclear"), em = document.getElementById("lempty");
     function applyLaw() {
-      var terms = norm(lq.value).split(" ").filter(Boolean);
+      var terms = qnorm(lq.value).split(" ").filter(Boolean);
       rows.forEach(function (r) { var s = r.getAttribute("data-s"); r.hidden = !terms.every(function (t) { return s.indexOf(t) > -1; }); });
       document.querySelectorAll(".lawgroup").forEach(function (g) {
         var themeOk = !rth || g.getAttribute("data-th") === rth;
