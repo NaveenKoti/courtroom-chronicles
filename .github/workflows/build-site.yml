@@ -12,6 +12,7 @@ on:
       - "build.py"
       - "casefiles.py"
       - "data/packs.json"
+      - "data/tags.json"
       - "data/themes.json"
       - "assets/style.css"
       - "assets/app.js"

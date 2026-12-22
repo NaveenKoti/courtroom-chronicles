@@ -348,3 +348,12 @@ body.has-mp .fab{bottom:92px}
   .top.has-menu.open nav a{color:var(--text);font-size:1.05rem;padding:0 4px;border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:reduce){.burger,.burger::before,.burger::after{transition:none}}
+/* Tags: specific labels (case, court, place, law, idea). Pages exist for tags shared by 2+ episodes. */
+.chips.tags .chip.tag{font-size:.8rem;padding:3px 10px;border-style:dashed}
+.chips.tags span.chip.tag{cursor:default}
+.chips.tags span.chip.tag:hover{border-color:var(--line);color:var(--text)}
+.ctags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
+.ctags li{margin:0}
+.ctag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);text-decoration:none}
+.card a.ctag{color:var(--muted)}
+.card a.ctag:hover{border-color:var(--accent);color:var(--accent)}
