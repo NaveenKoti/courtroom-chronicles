@@ -13,6 +13,7 @@ on:
       - "casefiles.py"
       - "data/packs.json"
       - "data/tags.json"
+      - "data/search-keywords.json"
       - "data/themes.json"
       - "assets/style.css"
       - "assets/app.js"
