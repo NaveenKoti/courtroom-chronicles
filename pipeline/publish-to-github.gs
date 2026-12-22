@@ -164,6 +164,7 @@ function publishEpisodeFile(file, c) {
   var text = file.getBlob().getDataAsString('UTF-8').trim();
   text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
   var ep = JSON.parse(text); // fails loudly if the JSON is broken
+  cleanTagsAndKeywords_(ep, file.getName());
 
   if (!/^ep\d{3}$/i.test(ep.id || '')) throw new Error("'id' must look like ep012");
   ['title', 'hook', 'summary'].forEach(function (k) {
@@ -211,4 +212,47 @@ function publishEpisodeFile(file, c) {
     Utilities.sleep(1000 * attempt); // someone else changed the file in between: re-read and retry
   }
   throw new Error('file kept changing during publish; it will be retried on the next run');
+}
+
+/**
+ * Tags and search keywords (added Dec 2026).
+ * Tidies "tags" and "keywords" in a new episode before it is copied to GitHub: keeps plain
+ * strings only, trims spaces, drops empties and duplicates. It never stops a publish.
+ * From EP074 on, an episode with no tags or no keywords still goes to GitHub, and you get one
+ * email so you can check the Gemini case-notes task. Older episodes get theirs from
+ * data/tags.json and data/search-keywords.json in the repo, so they are not checked here.
+ */
+var TAGS_CHECK_FROM_EPISODE = 74;
+
+function cleanTagsAndKeywords_(ep, fileName) {
+  var missing = [];
+  ['tags', 'keywords'].forEach(function (k) {
+    if (ep[k] === undefined || ep[k] === null) { missing.push(k); return; }
+    var list = Array.isArray(ep[k]) ? ep[k] : [ep[k]];
+    var seen = {}, out = [];
+    list.forEach(function (v) {
+      if (v && typeof v === 'object') v = v.name || v.label || '';
+      if (typeof v !== 'string') return;
+      v = v.replace(/\s+/g, ' ').trim();
+      var key = v.toLowerCase();
+      if (!v || seen[key]) return;
+      seen[key] = true;
+      out.push(v);
+    });
+    if (out.length) ep[k] = out; else { delete ep[k]; missing.push(k); }
+  });
+  var n = Number(String(ep.id || '').replace(/\D/g, ''));
+  if (missing.length && n >= TAGS_CHECK_FROM_EPISODE) {
+    try {
+      MailApp.sendEmail(Session.getActiveUser().getEmail(),
+        'Courtroom Chronicles: ' + fileName + ' has no ' + missing.join(' or '),
+        fileName + ' was still published to the site, but it has no ' + missing.join(' or ') + '.\n' +
+        'Its tag chips and extra search words will be missing until the Gemini case-notes task adds them ' +
+        '(see pipeline/gemini-case-notes-tags-keywords.md in the repo), or until they are added to ' +
+        'data/tags.json and data/search-keywords.json on GitHub.');
+    } catch (e) {
+      Logger.log('Could not send the tags email for ' + fileName + ': ' + e.message);
+    }
+  }
+  return missing;
 }
