@@ -8,7 +8,7 @@ assets/style.css and assets/app.js are plain files you can edit.
 Optional: data/audio.json (made by fetch_audio.py) supplies audio URLs from your RSS feed.
 Standard library only (Pillow is optional, for share images).
 """
-import glob, hashlib, html, json, os, re, shutil, sys
+import glob, hashlib, html, json, os, re, shutil, sys, unicodedata
 from datetime import date
 from urllib.parse import quote
 
@@ -59,6 +59,23 @@ def safe_url(u):
 
 def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def search_norm(s):
+    """Words for the episode search, as unique words in first-seen order. Each text is added twice: as written
+    ("26/11" -> "26 11", "M.C." -> "m c") and joined up ("26/11" -> "2611", "M.C." -> "mc", "Jehovah's" -> "jehovahs"),
+    so a search typed either way finds it. assets/app.js cleans the typed search the same way (qnorm)."""
+    s = unicodedata.normalize("NFKD", s or "")
+    s = "".join(ch for ch in s if not unicodedata.combining(ch)).lower()
+    joined = re.sub(r"(?<=\d)[/.\-](?=\d)", "", s)
+    joined = re.sub(r"(?<=[a-z])\.(?=[a-z])", "", joined)
+    joined = re.sub(r"['\u2019]", "", joined)
+    seen, out = set(), []
+    for w in (norm(s) + " " + norm(joined)).split():
+        if w not in seen:
+            seen.add(w)
+            out.append(w)
+    return " ".join(out)
 
 
 def slug_words(s):
@@ -114,6 +131,11 @@ def derive_case_name(feed_title):
 seo_map = {}
 if os.path.exists("data/seo.json"):
     seo_map = json.load(open("data/seo.json", encoding="utf-8"))
+# Optional: data/search-keywords.json maps an episode id to extra words the home-page search should match (case, event
+# and place names such as "26/11" or "Best Bakery case"). They are used for search only and never shown on a page.
+search_keywords = {}
+if os.path.exists("data/search-keywords.json"):
+    search_keywords = {k: v for k, v in json.load(open("data/search-keywords.json", encoding="utf-8")).items() if not k.startswith("_")}
 # Optional: data/youtube.json (made by fetch_youtube.py) maps an episode id to its YouTube video.
 youtube_map = {}
 if os.path.exists("data/youtube.json"):
@@ -929,7 +951,7 @@ def render_laws_index():
                 link = '<a href="../episodes/%s/#law">%s</a>' % (esc(r["slug"]), esc(prov_label(p)))
                 cases = "EP%03d" % r["n"]
             out.append('<li data-s="%s"><span class="ls">%s</span> <span class="lt">%s</span> <span class="lc">%s</span></li>' % (
-                esc(norm(prov_label(p) + " " + p["title"])), link, esc(p["title"]), esc(cases)))
+                esc(search_norm(prov_label(p) + " " + p["title"])), link, esc(p["title"]), esc(cases)))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
     out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
@@ -1012,7 +1034,7 @@ def render_glossary():
             else:
                 meaning = esc(m)
             out.append('<li data-s="%s"><span class="ls">%s%s</span><span class="lt">%s</span><span class="lc">%s</span></li>' % (
-                esc(norm(e["name"] + " " + e["latin"] + " " + e["meaning"])), esc(e["name"]), lat, meaning,
+                esc(search_norm(e["name"] + " " + e["latin"] + " " + e["meaning"])), esc(e["name"]), lat, meaning,
                 ("Seen in " + eps) if eps else ""))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
@@ -1047,14 +1069,14 @@ def render_rulings():
             by = (q.get("by") or "The Court").strip()
             ctx = (q.get("context") or "").strip()
             out.append('<blockquote class="judgeq" data-s="%s"><p>\u201c%s\u201d</p><footer>%s%s</footer></blockquote>' % (
-                esc(norm(t)), esc(t), esc(by), (" \u2014 " + esc(ctx)) if ctx else ""))
+                esc(search_norm(t)), esc(t), esc(by), (" \u2014 " + esc(ctx)) if ctx else ""))
         out.append('<ul class="lawlist glosslist rl">')
         for p in (j.get("points") or []):
-            out.append('<li data-s="%s"><span class="lt">%s</span></li>' % (esc(norm(p)), esc(p)))
+            out.append('<li data-s="%s"><span class="lt">%s</span></li>' % (esc(search_norm(p)), esc(p)))
         for p in (x.get("principles") or []):
             if p.get("name") and p.get("inThisCase"):
                 out.append('<li data-s="%s"><span class="ls">%s</span><span class="lt">%s</span></li>' % (
-                    esc(norm(p["name"] + " " + p["inThisCase"])), esc(p["name"]), esc(p["inThisCase"])))
+                    esc(search_norm(p["name"] + " " + p["inThisCase"])), esc(p["name"]), esc(p["inThisCase"])))
         out.append("</ul></div></details>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
     out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
@@ -1096,7 +1118,7 @@ def render_casefiles(cf):
             x = c["x"]
             out.append('<li data-s="%s"><span class="ls"><a href="../episodes/%s/">EP%03d</a></span><span class="lt">%s</span>'
                        '<span class="lc">%s</span></li>' % (
-                           esc(norm(x["title"] + " " + " ".join(x.get("topics", [])) + " " + (x.get("theme") or ""))), esc(x["slug"]), x["n"], esc(label_with_case(x)),
+                           esc(search_norm(x["title"] + " " + " ".join(x.get("topics", [])) + " " + (x.get("theme") or "") + " " + search_extra(x))), esc(x["slug"]), x["n"], esc(label_with_case(x)),
                            esc(THEME_LABELS.get(x.get("theme"), ""))))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s Sources in each file are links to public judgments and official texts; check details against the original judgment before relying on them.</p></main>\n' % esc(site.get("disclaimer", "")))
@@ -1201,6 +1223,48 @@ def card_html(x, root=""):
                 (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x, root)))
 
 
+def text_values(v, skip=("url", "ytUrl", "disclaimer", "script", "carousel", "audio", "listen", "slug", "id")):
+    """Every piece of text in an episode's JSON, leaving out links, the disclaimer and the long social script."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if k not in skip:
+                yield from text_values(x, skip)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            yield from text_values(x, skip)
+
+
+def tag_words(x):
+    """Tags from the episode JSON ("tags": ["...", ...] or [{"name": "..."}]), if it has any."""
+    out = []
+    for t in x.get("tags") or []:
+        out.append(t if isinstance(t, str) else str((t or {}).get("name") or (t or {}).get("label") or ""))
+    return out
+
+
+def search_extra(x):
+    """Words added to a card's quick search on top of its visible text: keywords file, tags and the case name."""
+    return " ".join([x.get("caseName", "")] + list(search_keywords.get(x["id"], [])) + tag_words(x))
+
+
+SEARCH_STOP = set("the a an of and to in on for by with at from as is was were be been that this it its his her their he she "
+                  "they or not but which who whom into after before under over than then there had has have would could "
+                  "should may might also only any all no if when while upon such these those can did do does".split())
+
+
+def search_index():
+    """assets/search-index.json: for each episode number, the unique words of its whole case notes. The home page loads
+    it the first time someone searches, so a search reaches the full summary, timeline, judgment and sources, not
+    only the card. Word order is not kept because the search matches each typed word on its own."""
+    idx = {}
+    for x in episodes:
+        words = search_norm(" ".join(list(text_values(x)) + [search_extra(x)])).split()
+        idx[str(x["n"])] = " ".join(w for w in words if w not in SEARCH_STOP)
+    return json.dumps({"v": 1, "eps": idx}, ensure_ascii=False, separators=(",", ":"))
+
+
 def render_index():
     n = len(episodes)
     latest = episodes[-1]
@@ -1233,7 +1297,7 @@ def render_index():
                   esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
     out.append('<section class="wrap" id="episodes"><h2>Episodes</h2>'
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
-               '<input id="q" type="search" placeholder="Search cases, laws, topics (e.g. dying declaration, section 302, DNA)" autocomplete="off">'
+               '<input id="q" type="search" placeholder="Search cases, laws, places (e.g. 26/11, Best Bakery, section 302, DNA)" autocomplete="off">'
                '<label class="sr" for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>'
                '<p class="chips" id="themes" aria-label="Filter by theme">%s</p>'
                '<details class="filters"><summary>More filters: season and topic</summary>'
@@ -1252,11 +1316,11 @@ def render_index():
                          " ".join(p.get("name", "") for p in x.get("principles", [])),
                          " ".join("%s %s %s" % ((m.get("old") or {}).get("section", ""), (m.get("old") or {}).get("title", ""),
                                                 (m.get("new") or {}).get("section", "")) for m in x.get("lawMapping", [])),
-                         " ".join(x.get("summary", [])[:1])])
+                         " ".join(x.get("summary", [])[:1]), search_extra(x)])
         meta = " · ".join(v for v in (short_court(x), fact_year(x)) if v)
         out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-th="%s" data-season="%d"><a href="episodes/%s/">%s'
                    '<span class="num">EP%03d</span><h3>%s</h3></a><p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
-                       x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
+                       x["n"], esc(search_norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
                        esc(x["title"]), esc(x["hook"]), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x)))
     out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p>'
                '<p class="loadmore"><button type="button" id="more" class="btn ghost" hidden>Load more episodes</button></p></section>\n')
@@ -1352,6 +1416,7 @@ def main():
     for n in SEASON_EPS:
         write("seasons/%d/index.html" % n, render_season(n))
     write("index.html", render_index())
+    write("assets/search-index.json", search_index())
     for i, x in enumerate(episodes):
         prev = episodes[i - 1] if i > 0 else None
         nxt = episodes[i + 1] if i < len(episodes) - 1 else None
