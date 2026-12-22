@@ -1314,7 +1314,8 @@ def card_actions(x, root=""):
         play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="%sepisodes/%s/" '
                 'aria-label="Play episode %d: %s"><span aria-hidden="true">&#9654;</span> Play%s</button>'
                 % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), root, esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
-    return '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
+    # Linked tags sit just above the actions on every card (home, topic, tag and season lists).
+    return card_tags(x, root) + '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
 
 
 def card_tags(x, root=""):
@@ -1329,9 +1330,9 @@ def card_html(x, root=""):
     """One episode card: art, number, title, hook, court/year/theme, play and case notes. Same markup on every list."""
     meta = " · ".join(v for v in (short_court(x), fact_year(x)) if v)
     return ('<li class="card"><a href="%sepisodes/%s/">%s<span class="num">EP%03d</span><h3>%s</h3></a>'
-            '<p class="hook">%s</p><p class="meta">%s%s</p>%s%s</li>\n' % (
+            '<p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
                 root, esc(x["slug"]), card_thumb(x, root=root), x["n"], esc(x["title"]), esc(x["hook"]), esc(meta),
-                (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_tags(x, root), card_actions(x, root)))
+                (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x, root)))
 
 
 def render_index():
@@ -1366,7 +1367,7 @@ def render_index():
                   esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
     out.append('<section class="wrap" id="episodes"><h2>Episodes</h2>'
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
-               '<input id="q" type="search" placeholder="Search cases, laws, places, tags (e.g. dying declaration, section 302, Mumbai)" autocomplete="off">'
+               '<input id="q" type="search" placeholder="Search cases, laws, topics (e.g. dying declaration, section 302, DNA)" autocomplete="off">'
                '<label class="sr" for="sort">Sort</label><select id="sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>'
                '<p class="chips" id="themes" aria-label="Filter by theme">%s</p>'
                '<details class="filters"><summary>More filters: season and topic</summary>'
@@ -1380,7 +1381,7 @@ def render_index():
                    '<button type="button" class="chip on" data-t="">All</button>' + "".join(
                        '<button type="button" class="chip" data-t="%s">%s</button>' % (esc(t.lower()), esc(t)) for t in topics_multi), n))
     for x in sorted(episodes, key=lambda z: -z["n"]):
-        blob = " ".join([x["title"], x.get("caseName", ""), x["hook"], " ".join(x.get("topics", [])), " ".join(x.get("tags", [])), " ".join(x.get("laws", [])),
+        blob = " ".join([x["title"], x.get("caseName", ""), x["hook"], " ".join(x.get("topics", [])), " ".join(x.get("laws", [])),
                          " ".join(f.get("value", "") for f in x.get("facts", [])), " ".join(x.get("takeaways", [])),
                          " ".join(p.get("name", "") for p in x.get("principles", [])),
                          " ".join("%s %s %s" % ((m.get("old") or {}).get("section", ""), (m.get("old") or {}).get("title", ""),
@@ -1388,9 +1389,9 @@ def render_index():
                          " ".join(x.get("summary", [])[:1])])
         meta = " · ".join(v for v in (short_court(x), fact_year(x)) if v)
         out.append('<li class="card" data-n="%d" data-s="%s" data-t="|%s|" data-th="%s" data-season="%d"><a href="episodes/%s/">%s'
-                   '<span class="num">EP%03d</span><h3>%s</h3></a><p class="hook">%s</p><p class="meta">%s%s</p>%s%s</li>\n' % (
+                   '<span class="num">EP%03d</span><h3>%s</h3></a><p class="hook">%s</p><p class="meta">%s%s</p>%s</li>\n' % (
                        x["n"], esc(norm(blob)), esc("|".join(t.lower() for t in x.get("topics", []))), esc(x.get("theme", "")), x["season"], esc(x["slug"]), card_thumb(x), x["n"],
-                       esc(x["title"]), esc(x["hook"]), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_tags(x), card_actions(x)))
+                       esc(x["title"]), esc(x["hook"]), esc(meta), (" · " + THEME_LABELS[x["theme"]]) if THEME_LABELS.get(x.get("theme")) else "", card_actions(x)))
     out.append('</ul><p id="none" class="small" hidden>No episodes match. Try fewer words.</p>'
                '<p class="loadmore"><button type="button" id="more" class="btn ghost" hidden>Load more episodes</button></p></section>\n')
     top = sorted(PAGES.values(), key=lambda p: -len(p["eps"]))[:8]
