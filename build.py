@@ -238,6 +238,45 @@ for _x in episodes:
         if _s:
             TOPICS.setdefault(_s, {"slug": _s, "name": _t, "eps": []})["eps"].append(_x)
 
+# Tags: specific labels for search and browsing (case and event names, courts, places, acts, legal ideas, themes).
+# They come from data/tags.json ("episodes": {"ep021": [...]}) and/or a "tags" list in the episode JSON; both are merged.
+# Rule: case, event and place names only, never the name of a judge, lawyer, accused, witness or other person.
+# A tag used by two or more published episodes gets its own page at /tags/<slug>/; the rest show as plain labels.
+TAGDATA = {}
+if os.path.exists("data/tags.json"):
+    TAGDATA = json.load(open("data/tags.json", encoding="utf-8"))
+TAG_GROUPS = {g: list(v) for g, v in (TAGDATA.get("groups") or {}).items() if isinstance(v, list)}
+_tag_src = TAGDATA.get("episodes") or {}
+for _x in episodes:
+    _seen, _out = set(), []
+    for _t in list(_x.get("tags") or []) + list(_tag_src.get(_x["id"]) or []):
+        _t = " ".join(str(_t).split())
+        _s = slug_words(_t)
+        if not _s or _s in _seen or _s in TOPICS:   # a tag that repeats a topic name stays a topic only
+            continue
+        _seen.add(_s)
+        _out.append(_t)
+    _x["tags"] = _out
+TAGS = {}
+for _x in episodes:
+    for _t in _x["tags"]:
+        TAGS.setdefault(slug_words(_t), {"slug": slug_words(_t), "name": _t, "eps": []})["eps"].append(_x)
+TAG_PAGES = {s: t for s, t in TAGS.items() if len(t["eps"]) >= 2}
+
+
+def tag_group(name):
+    for g, names in TAG_GROUPS.items():
+        if name in names:
+            return g
+    return "More tags"
+
+
+def tag_chip(t, root, cls="chip tag"):
+    s = slug_words(t)
+    if s in TAG_PAGES:
+        return '<a class="%s" href="%stags/%s/">%s</a>' % (cls, root, esc(s), esc(t))
+    return '<span class="%s">%s</span>' % (cls, esc(t))
+
 
 def read_minutes(x):
     parts = list(x.get("summary", [])) + list(x.get("takeaways", []))
@@ -408,14 +447,15 @@ def ga_snippet(noindex=False):
             "gtag('js',new Date());gtag('config','%(i)s');</script>\n" % {"i": GA_ID})
 
 
-def seo_meta():
-    """Author, keywords and geo meta tags (values come from site.json 'seo')."""
+def seo_meta(keywords=None):
+    """Author, keywords and geo meta tags (values come from site.json 'seo'; a page can pass its own keywords)."""
     sc = site.get("seo") or {}
     out = []
     if sc.get("author"):
         out.append('<meta name="author" content="%s">' % esc(sc["author"]))
-    if sc.get("keywords"):
-        out.append('<meta name="keywords" content="%s">' % esc(", ".join(sc["keywords"])))
+    kw = list(keywords or []) or list(sc.get("keywords") or [])
+    if kw:
+        out.append('<meta name="keywords" content="%s">' % esc(", ".join(kw)))
     g = sc.get("geo") or {}
     if g.get("region"):
         out.append('<meta name="geo.region" content="%s">' % esc(g["region"]))
@@ -429,7 +469,7 @@ def seo_meta():
     return "\n".join(out) + "\n"
 
 
-def head(title, desc, canonical, depth, extra="", og_type="website", image_path=None, prev=None, nxt=None, noindex=False):
+def head(title, desc, canonical, depth, extra="", og_type="website", image_path=None, prev=None, nxt=None, noindex=False, keywords=None):
     root = "../" * depth
     img = ""
     ip = image_path or (site.get("ogImage") if site.get("ogImage") and os.path.exists(site.get("ogImage", "")) else None)
@@ -475,7 +515,7 @@ def head(title, desc, canonical, depth, extra="", og_type="website", image_path=
 %(ga)s%(extra)s</head>
 """ % dict(lang=site.get("lang", "en"), title=esc(title), desc=esc(desc), canon=esc(canonical), site=esc(site["title"]),
            ogt=og_type, card="summary_large_image" if img else "summary", img=img, pn=pn, rss=rss_tag,
-           root=root, extra=extra, robots=robots, fav=FAVICON, ga=ga_snippet(noindex), seo=seo_meta())
+           root=root, extra=extra, robots=robots, fav=FAVICON, ga=ga_snippet(noindex), seo=seo_meta(keywords))
 
 
 LOGO_SHAPES = (
@@ -501,7 +541,7 @@ def header(depth):
 <header class="top"><div class="wrap bar">
 <a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
 <button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden><span class="burger" aria-hidden="true"></span>Menu</button>
-<nav id="mainnav" aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
+<nav id="mainnav" aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)stags/">Tags</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
 </div></header>
 """ % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
 
@@ -646,7 +686,7 @@ def render_episode(x, prev, nxt):
     mins = read_minutes(x)
     og = make_og(x)
     make_thumb(x)
-    kw = ([x["caseName"]] if x.get("caseName") else []) + list(topics)
+    kw = ([x["caseName"]] if x.get("caseName") else []) + list(x.get("tags", [])) + list(topics)
 
     graph = [
         {"@type": "PodcastEpisode", "@id": url + "#episode", "url": url, "name": x["title"],
@@ -669,7 +709,7 @@ def render_episode(x, prev, nxt):
     if safe_url(a.get("url")):
         graph[0]["associatedMedia"] = {"@type": "AudioObject", "contentUrl": safe_url(a["url"]), "encodingFormat": "audio/mpeg"}
     ld = jsonld({"@context": "https://schema.org", "@graph": graph})
-    out = [head(title, desc, url, 2, extra=ld + "\n", og_type="article", image_path=og, prev=prev, nxt=nxt)]
+    out = [head(title, desc, url, 2, extra=ld + "\n", og_type="article", image_path=og, prev=prev, nxt=nxt, keywords=kw)]
     out.append("<body>\n" + header(2))
     out.append('<main id="main" class="wrap ep">\n')
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">%s</a> › <span>EP%03d</span></nav>\n'
@@ -683,6 +723,8 @@ def render_episode(x, prev, nxt):
     if topics:
         out.append('<p class="chips">%s</p>' % "".join(
             '<a class="chip" href="../../topics/%s/">%s</a>' % (esc(slug_words(t)), esc(t)) for t in topics))
+    if x.get("tags"):
+        out.append('<p class="chips tags" aria-label="Tags">%s</p>' % "".join(tag_chip(t, "../../") for t in x["tags"]))
     # v26: optional social block (hashtags + share links). Absent in older episodes, so their pages are unchanged.
     soc = x.get("social") if isinstance(x.get("social"), dict) else {}
     tags = [t for t in (soc.get("hashtags") or []) if isinstance(t, str) and re.fullmatch(r"#\w{2,40}", t)]
@@ -843,6 +885,89 @@ def render_topic(t):
             '<a class="chip" href="../%s/">%s</a>' % (esc(o["slug"]), esc(o["name"])) for o in sorted(others, key=lambda o: o["name"])))
     out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
     out.append(footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
+def render_tag(t):
+    url = "%s/tags/%s/" % (BASE, t["slug"])
+    eps = sorted(t["eps"], key=lambda r: -r["n"])
+    n = len(eps)
+    group = tag_group(t["name"])
+    nm = t["name"]
+    soft = nm[:1].lower() + nm[1:] if len(nm) > 1 and nm[1:2].islower() else nm   # "Death penalty" -> "death penalty"; "DNA evidence" stays
+    if nm == "Constitution Bench":
+        lead = "decided by a Constitution Bench of the Supreme Court"
+    else:
+        lead = {"Courts": "heard in the %s" % nm, "Places": "set in %s" % nm, "Laws and acts": "involving the %s" % nm,
+                "Cases and events": "on the %s" % nm}.get(group, "on %s" % soft)
+    desc = short("%d Indian court case%s %s, explained in plain English with timelines, rulings and the law: %s." % (
+        n, "" if n == 1 else "s", lead, "; ".join(x["title"] for x in eps[:3])), 158)
+    title = "%s: Indian court cases explained | %s" % (t["name"], site["title"])
+    co = {}
+    for x in eps:
+        for o in x.get("tags", []):
+            so = slug_words(o)
+            if so != t["slug"] and so in TAG_PAGES:
+                co[so] = co.get(so, 0) + 1
+    related = sorted(co, key=lambda so: (-co[so], TAG_PAGES[so]["name"]))[:12]
+    ld = jsonld({"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "%s cases" % t["name"], "url": url, "description": desc,
+         "inLanguage": site.get("lang", "en"), "keywords": ", ".join([t["name"]] + [TAG_PAGES[so]["name"] for so in related[:6]]),
+         "about": {"@type": "Thing", "name": t["name"]},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n, "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": ep_url(x), "name": x["title"]} for i, x in enumerate(eps)]}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": site["title"], "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Tags", "item": BASE + "/tags/"},
+            {"@type": "ListItem", "position": 3, "name": t["name"], "item": url}]}]})
+    out = [head(title, desc, url, 2, extra=ld + "\n", keywords=[t["name"]] + [TAG_PAGES[so]["name"] for so in related[:6]])]
+    out.append("<body>\n" + header(2) + '<main id="main" class="wrap ep">\n')
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">%s</a> › <a href="../">Tags</a> › <span>%s</span></nav>\n'
+               % (esc(site["title"]), esc(t["name"])))
+    out.append('<article><header class="eph"><p class="kicker">Tag · %s</p><h1>%s</h1><p class="hook">%d episode%s %s.</p></header>\n'
+               % (esc(group), esc(t["name"]), n, "" if n == 1 else "s", esc(lead)))
+    out.append('<section class="sec" id="episodes"><h2>Episodes</h2><ul class="cards">%s</ul></section>\n' % "".join(
+        card_html(x, "../../") for x in eps))
+    if related:
+        out.append('<section class="sec"><h2>Related tags</h2><p class="chips">%s<a class="chip" href="../">All tags →</a></p></section>\n' % "".join(
+            '<a class="chip" href="../%s/">%s <small>(%d)</small></a>' % (esc(so), esc(TAG_PAGES[so]["name"]), len(TAG_PAGES[so]["eps"])) for so in related))
+    out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
+    out.append(footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    return "".join(out)
+
+
+def render_tags_index():
+    url = BASE + "/tags/"
+    groups = {}
+    for tg in TAGS.values():
+        groups.setdefault(tag_group(tg["name"]), []).append(tg)
+    order = list(TAG_GROUPS) + [g for g in groups if g not in TAG_GROUPS]
+    desc = short("Browse %d Indian court cases by tag: case and event names, courts, places, laws and acts, legal ideas and themes." % len(episodes), 158)
+    ld = jsonld({"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "name": "Tags", "url": url, "description": desc, "inLanguage": site.get("lang", "en")},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": site["title"], "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Tags", "item": url}]}]})
+    out = [head("Browse cases by tag | %s" % site["title"], desc, url, 1, extra=ld + "\n")]
+    out.append("<body>\n" + header(1) + '<main id="main" class="wrap ep">\n')
+    out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Tags</span></nav>\n' % esc(site["title"]))
+    out.append('<article><header class="eph"><p class="kicker">Browse</p><h1>Cases by tag</h1>'
+               '<p class="hook">Every episode is tagged with the case or event it covers, the court, the place, the laws and the legal ideas in it. '
+               'Tags shared by several cases open a page listing them; the rest go straight to their episode.</p></header>\n')
+    for g in order:
+        tl = sorted(groups.get(g, []), key=lambda tg: tg["name"].lower())
+        if not tl:
+            continue
+        chips = []
+        for tg in tl:
+            if tg["slug"] in TAG_PAGES:
+                chips.append('<a class="chip" href="%s/">%s <small>(%d)</small></a>' % (esc(tg["slug"]), esc(tg["name"]), len(tg["eps"])))
+            else:
+                x = tg["eps"][0]
+                chips.append('<a class="chip" href="../episodes/%s/">%s <small>EP%03d</small></a>' % (esc(x["slug"]), esc(tg["name"]), x["n"]))
+        out.append('<section class="sec" id="%s"><h2>%s</h2><p class="chips">%s</p></section>\n' % (esc(slug_words(g)), esc(g), "".join(chips)))
+    out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
+    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1189,7 +1314,16 @@ def card_actions(x, root=""):
         play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="%sepisodes/%s/" '
                 'aria-label="Play episode %d: %s"><span aria-hidden="true">&#9654;</span> Play%s</button>'
                 % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), root, esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
-    return '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
+    # Linked tags sit just above the actions on every card (home, topic, tag and season lists).
+    return card_tags(x, root) + '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
+
+
+def card_tags(x, root=""):
+    """Up to four linked tags under a card (only tags that have their own page), so lists link to tag pages."""
+    ts = [t for t in x.get("tags", []) if slug_words(t) in TAG_PAGES][:4]
+    if not ts:
+        return ""
+    return '<ul class="ctags" aria-label="Tags">%s</ul>' % "".join("<li>%s</li>" % tag_chip(t, root, "ctag") for t in ts)
 
 
 def card_html(x, root=""):
@@ -1270,6 +1404,11 @@ def render_index():
         out.append('<section class="wrap" id="topics-browse"><h2>Browse by topic</h2><p class="chips">%s</p></section>\n' % "".join(
             '<a class="chip" href="topics/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"]))
             for t in sorted((t for t in TOPICS.values() if len(t["eps"]) >= 2), key=lambda t: (-len(t["eps"]), t["name"]))))
+    if TAG_PAGES:
+        top_tags = sorted(TAG_PAGES.values(), key=lambda t: (-len(t["eps"]), t["name"]))[:24]
+        out.append('<section class="wrap" id="tags-browse"><h2>Browse by tag</h2><p>Courts, places, laws and legal ideas that come up in more than one case.</p>'
+                   '<p class="chips">%s<a class="chip" href="tags/">All tags →</a></p></section>\n' % "".join(
+                       '<a class="chip" href="tags/%s/">%s <small>(%d)</small></a>' % (esc(t["slug"]), esc(t["name"]), len(t["eps"])) for t in top_tags))
     out.append('<section class="wrap how" aria-label="How it works"><ol>'
                '<li><span>1</span><div><strong>Listen to the story</strong>Each case is told as an episode you can play anywhere.</div></li>'
                '<li><span>2</span><div><strong>Read the case notes</strong>Timeline, key holdings and plain-English principles.</div></li>'
@@ -1291,7 +1430,7 @@ def llms_text(full):
          "- [Apple Podcasts](%s)" % LINKS.get("apple", BASE + "/"), "- [YouTube](%s)" % LINKS.get("youtube", BASE + "/"),
          "- [RSS feed](%s)" % LINKS.get("rss", BASE + "/"), "", "## Site",
          "- [All episodes](%s/)" % BASE, "- [Law finder: IPC/BNS, CrPC/BNSS, Evidence Act and Constitution sections](%s/laws/)" % BASE,
-         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Key rulings and principles](%s/key-rulings/)" % BASE, "- [Case files and study packs (PDF)](%s/case-files/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
+         "- [Glossary: legal terms in plain English](%s/glossary/)" % BASE, "- [Key rulings and principles](%s/key-rulings/)" % BASE, "- [Browse cases by tag](%s/tags/)" % BASE, "- [Case files and study packs (PDF)](%s/case-files/)" % BASE, "- [Sitemap](%s/sitemap.xml)" % BASE]
     if FEEDBACK_URL:
         L += ["- [Feedback and questions](%s)" % FEEDBACK_URL]
     L.append("")
@@ -1316,11 +1455,16 @@ def llms_text(full):
                     L.append("  - Principles: " + "; ".join(short(p, 140) for p in pr))
                 if x.get("topics"):
                     L.append("  - Topics: " + ", ".join(x["topics"]))
+                if x.get("tags"):
+                    L.append("  - Tags: " + ", ".join(x["tags"]))
         L.append("")
     if TOPICS:
         L += ["## Topics", ""] + ["- [%s](%s/topics/%s/): %d episode%s" % (
             t["name"], BASE, t["slug"], len(t["eps"]), "" if len(t["eps"]) == 1 else "s")
             for t in sorted(TOPICS.values(), key=lambda t: t["name"])] + [""]
+    if TAG_PAGES:
+        L += ["## Tags", "", "- [All tags](%s/tags/)" % BASE] + ["- [%s](%s/tags/%s/): %d episodes" % (
+            t["name"], BASE, t["slug"], len(t["eps"])) for t in sorted(TAG_PAGES.values(), key=lambda t: t["name"].lower())] + [""]
     if PAGES:
         L += ["## Laws covered", ""] + ["- [%s](%s/laws/%s/)" % (prov_label(p), BASE, sl) for sl, p in sorted(PAGES.items())] + [""]
     L += ["## Notes", "- " + site.get("disclaimer", "Educational content only; not legal advice."), ""]
@@ -1347,6 +1491,7 @@ def main():
     clean("episodes", {x["slug"] for x in episodes})
     clean("laws", set(PAGES))
     clean("topics", set(TOPICS))
+    clean("tags", set(TAG_PAGES))
     clean("go", {x["id"] for x in episodes})
     clean("seasons", {str(n) for n in SEASON_EPS})
     for n in SEASON_EPS:
@@ -1359,6 +1504,9 @@ def main():
         write("go/%s/index.html" % x["id"], render_alias(x))
     for s, t in TOPICS.items():
         write("topics/%s/index.html" % s, render_topic(t))
+    write("tags/index.html", render_tags_index())
+    for s, t in TAG_PAGES.items():
+        write("tags/%s/index.html" % s, render_tag(t))
     write("laws/index.html", render_laws_index())
     write("glossary/index.html", render_glossary())
     write("key-rulings/index.html", render_rulings())
@@ -1381,6 +1529,7 @@ def main():
     urls += [(ep_url(x), "0.8", (x.get("audio") or {}).get("date")) for x in episodes]
     urls += [("%s/laws/%s/" % (BASE, s), "0.6", None) for s in PAGES]
     urls += [("%s/topics/%s/" % (BASE, s), "0.6", None) for s in TOPICS]
+    urls += [(BASE + "/tags/", "0.7", None)] + [("%s/tags/%s/" % (BASE, s), "0.6", None) for s in TAG_PAGES]
     urls += [(season_url(n), "0.7", None) for n in SEASON_EPS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join("  <url><loc>%s</loc>%s<priority>%s</priority></url>\n" % (
@@ -1396,7 +1545,10 @@ def main():
           '<p>That page does not exist. <a href="/">Go to all episodes</a>.</p></main>\n' + footer() + "</body>\n</html>\n")
     write(".nojekyll", "")
     og_ok = sum(1 for x in episodes if glob.glob("assets/og/%s-*.png" % x["id"]))
-    print("Built %d episode pages, %d law pages (+ law index), share images for %d episodes." % (len(episodes), len(PAGES), og_ok))
+    print("Built %d episode pages, %d law pages (+ law index), %d tag pages (+ tag index), share images for %d episodes." % (len(episodes), len(PAGES), len(TAG_PAGES), og_ok))
+    untagged = [x["id"] for x in episodes if not x.get("tags")]
+    if untagged:
+        print("Episodes with no tags yet (add them to data/tags.json): %s" % ", ".join(untagged))
     if hidden:
         print("Hidden until they appear in the RSS feed (%d): %s" % (len(hidden), ", ".join(hidden)))
     if og_ok < len(episodes):
