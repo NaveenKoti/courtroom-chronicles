@@ -2,7 +2,7 @@
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2")}
 :root{
   --bg:#faf8f4;--surface:#fff;--text:#1d1b19;--muted:#615b54;--line:#e3ddd3;
-  --accent:#7a1f2b;--accent-ink:#fff;--tint:#f3ece6;--key:#b8892f;--link:#7a1f2b;
+  --accent:#7a1f2b;--accent-ink:#fff;--tint:#f3ece6;--key:#8a6217;--link:#7a1f2b;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;
   --serif:"Source Serif 4",Georgia,"Iowan Old Style","Times New Roman",serif;
@@ -152,10 +152,10 @@ ol.tl p{margin:2px 0 0;font-size:.95rem}
 .latest .go{color:var(--accent);font-weight:700;font-size:.92rem;margin-top:4px}
 .btn.p-apple{background:#6d2d8f;border-color:#6d2d8f;color:#fff}
 .btn.p-youtube{background:#b3261e;border-color:#b3261e;color:#fff}
-.btn.p-spotify{background:#1a7f43;border-color:#1a7f43;color:#fff}
+.btn.p-spotify{background:#166c39;border-color:#166c39;color:#fff}
 .btn.p-rss{background:transparent;color:var(--accent)}
 .btn.ghost.p-apple,.btn.ghost.p-youtube,.btn.ghost.p-spotify{background:transparent}
-.btn.ghost.p-spotify{color:#1a7f43}.btn.ghost.p-apple{color:#6d2d8f}.btn.ghost.p-youtube{color:#b3261e}
+.btn.ghost.p-spotify{color:#166c39}.btn.ghost.p-apple{color:#6d2d8f}.btn.ghost.p-youtube{color:#b3261e}
 @media (prefers-color-scheme:dark){
   .btn.ghost.p-spotify{color:#6fd39a;border-color:#6fd39a}.btn.ghost.p-apple{color:#c99be6;border-color:#c99be6}.btn.ghost.p-youtube{color:#f09a94;border-color:#f09a94}
 }
@@ -302,10 +302,6 @@ body.has-mp .fab{bottom:92px}
 .azbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;position:sticky;top:0;background:var(--bg,#fff);padding:8px 0;z-index:5}.azbar a{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none}.lawgroup{scroll-margin-top:64px}
 /* small screens: header menu in one scrollable row, feedback lives in the footer */
 @media (max-width:640px){
-  .top nav{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:4px}
-  .top nav::-webkit-scrollbar{display:none}
-  .top nav a{flex:0 0 auto}
-  .fab{display:none}
 }
 .acttabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.acttabs .chip{min-height:36px;display:inline-flex;align-items:center}
 .glosslist details summary{cursor:pointer;list-style:revert}
@@ -332,22 +328,6 @@ body.has-mp .fab{bottom:92px}
 .endfb{margin:34px 0 8px;padding-top:6px}
 @media (max-width:640px){.coll:not([open])>summary{padding:6px 0}}
 
-/* phones: the main menu folds behind a Menu button (app.js shows the button; without it the row of links stays) */
-.menubtn{display:none}
-@media (max-width:640px){
-  .top .menubtn:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer}
-  .menubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .burger,.burger::before,.burger::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .2s,opacity .2s}
-  .burger::before,.burger::after{content:"";position:absolute;left:0}
-  .burger::before{top:-6px}.burger::after{top:6px}
-  .top.open .burger{background:transparent}
-  .top.open .burger::before{transform:translateY(6px) rotate(45deg)}
-  .top.open .burger::after{transform:translateY(-6px) rotate(-45deg)}
-  .top.has-menu nav{display:none}
-  .top.has-menu.open nav{display:flex;flex-direction:column;flex-basis:100%;overflow:visible;white-space:normal;gap:0;margin-top:4px}
-  .top.has-menu.open nav a{color:var(--text);font-size:1.05rem;padding:0 4px;border-top:1px solid var(--line)}
-}
-@media (prefers-reduced-motion:reduce){.burger,.burger::before,.burger::after{transition:none}}
 /* Tags: specific labels (case, court, place, law, idea). Pages exist for tags shared by 2+ episodes. */
 .chips.tags .chip.tag{font-size:.8rem;padding:3px 10px;border-style:dashed}
 .chips.tags span.chip.tag{cursor:default}
@@ -357,3 +337,121 @@ body.has-mp .fab{bottom:92px}
 .ctag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px dashed var(--line);color:var(--muted);text-decoration:none}
 .card a.ctag{color:var(--muted)}
 .card a.ctag:hover{border-color:var(--accent);color:var(--accent)}
+
+
+/* ==== Dec 2026 frontend audit ==== */
+[hidden]{display:none!important}   /* .btn and .chip set display, which used to beat the hidden attribute */
+
+/* header: always one line. Wide screens show five links and search; below 900px everything folds behind Menu. */
+.bar{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+.brand{min-width:0}
+.nm{white-space:nowrap}
+.top nav{gap:22px;align-items:center;flex-wrap:nowrap}
+.top nav a{white-space:nowrap}
+.top nav a[aria-current]{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+.navsearch{gap:6px}
+.menubtn{display:none;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:.95rem;cursor:pointer;flex:none}
+.burger,.burger::before,.burger::after{display:block;width:18px;height:2px;border-radius:2px;background:currentColor}
+.burger{position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0;transition:transform .2s}
+.burger::before{top:-6px}.burger::after{top:6px}
+.top.open .burger{background:transparent}
+.top.open .burger::before{background:var(--text);transform:translateY(6px) rotate(45deg)}
+.top.open .burger::after{background:var(--text);transform:translateY(-6px) rotate(-45deg)}
+@media (min-width:900px){.top nav .xtra{display:none}.navsearch span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.navsearch{min-width:44px;justify-content:center;margin-right:-12px}}
+@media (max-width:899px){
+  .bar{flex-wrap:wrap}
+  .brand{flex:1 1 0}
+  .top nav{flex-basis:100%;gap:4px 16px;flex-wrap:wrap}
+  .menubtn{display:inline-flex}
+  .top.has-menu nav{display:none}
+  .top.has-menu.open nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px;margin:4px 0}
+  .top.open nav a{color:var(--text);font-size:1.02rem;min-height:48px;border-top:1px solid var(--line)}
+  .top.open nav a[aria-current]{box-shadow:none;color:var(--accent);font-weight:700}
+}
+@media (max-width:480px){.brand{gap:10px}.sub{display:none}.ml{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.menubtn{position:relative}.nm{font-size:clamp(1rem,5.3vw,1.25rem)}.menubtn{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.burger::before,.burger::after{transition:none}}
+
+/* feedback button only where there is empty margin for it; the footer has the same link on every screen */
+@media (max-width:1259px){.fab{display:none}}
+.foot nav.foot-links{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.foot-links a{min-height:32px;display:inline-flex;align-items:center}
+
+/* hero and home rows */
+.heroplay{display:flex;flex-wrap:wrap;gap:10px}
+.plats{align-items:center}
+.plats .small{margin-right:2px}
+.hero .plats .btn{border-width:1px;padding:7px 14px}
+#famous,#resume{padding-top:var(--s4)}
+#famous h2{font-size:1.25rem;margin-bottom:.6em}
+.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:12px 16px}
+.resume div{flex:1 1 220px;min-width:0}
+.resume strong{display:block;font-family:var(--serif);line-height:1.3}
+.resume a{color:inherit;text-decoration:none}.resume a:hover{text-decoration:underline}
+.resume .small{margin:0}
+.card.done .num::after{content:" · Played";color:var(--muted);font-weight:600;letter-spacing:0}
+
+/* headings: the hero text and the first section were a screen apart on tag and topic pages */
+article>.eph+#episodes{padding-top:0;margin-top:14px}
+.eph .hook:last-child{margin-bottom:.4em}
+
+/* glossary and other lists: long words wrap instead of pushing the page sideways on phones */
+.lawlist li>*{min-width:0;overflow-wrap:anywhere}
+.glosslist .lc{white-space:normal}
+@media(max-width:720px){.glosslist li{grid-template-columns:minmax(0,1fr)}}
+
+/* phones: filter chips scroll sideways in one row instead of filling the screen */
+@media (max-width:640px){
+  #themes,#rthemes,#famous .chips{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #themes::-webkit-scrollbar,#rthemes::-webkit-scrollbar,#famous .chips::-webkit-scrollbar{display:none}
+  #themes .chip,#rthemes .chip,#famous .chip{flex:none}
+  .hero{padding:var(--s4) 0}
+  .stats{margin-top:14px}
+  .azbar{position:static}
+}
+
+/* card art inside <picture> */
+picture{display:block}
+@media (max-width:640px){.card picture{grid-column:1;grid-row:1/4}.card .thumb{display:block}}
+
+/* key rulings */
+.rcase>summary{gap:10px;justify-content:space-between;list-style:none}
+.rcase>summary::-webkit-details-marker{display:none}
+.rcase>summary::after{content:"\25B8";color:var(--muted);flex:none}
+.rcase[open]>summary::after{content:"\25BE"}
+
+/* episode page: more cases like this */
+.relcards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.relcards li{margin:0;min-width:0}
+.relcards a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;height:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-decoration:none}
+.relcards a:hover{border-color:var(--accent)}
+.relcards .thumb{width:96px;height:96px;margin:0}
+.relcards .thumb.ph{aspect-ratio:1/1}.relcards .thumb.ph b{font-size:.75rem}
+.rt{min-width:0}
+.relcards strong{display:block;font-family:var(--serif);line-height:1.25;margin:2px 0 4px}
+.relcards .rh{font-size:.88rem;color:var(--muted);line-height:1.45;display:block}
+@media (max-width:640px){.relcards{grid-template-columns:1fr}}
+.upnext{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--accent)}
+
+/* tag and topic pages: rulings digest */
+.decided{list-style:none;padding:0;margin:0}
+.decided li{padding:12px 0;border-top:1px solid var(--line);margin:0}
+.decided li>a{font-weight:700}
+.decided p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.taggroup{margin:26px 0}
+.eph .tools{margin-top:14px}
+#tq{flex:1 1 260px;min-width:0;min-height:44px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+
+@media (max-width:640px){
+  .card .ctags{grid-column:1/-1;grid-row:6}
+  .plats .small{display:none}
+  .heroplay{gap:8px}.hero-play{padding:0 16px;font-size:.92rem}.heroplay .btn{padding:7px 14px;font-size:.88rem}
+  .hero .plats{gap:8px}.hero .plats .btn{padding:7px 12px;font-size:.88rem}
+  /* title and close on the first row, controls on the second */
+  .mp .mpt{order:0;flex:1 1 calc(100% - 60px)}.mp .mpx{order:1;border:0}.mp button:not(.mpx),.mp input{order:2}
+}
+.share{margin-bottom:18px}
+
+/* mini player */
+.mp .mpt a{color:var(--accent);font-weight:700}
+@media print{.mp,.fab,.menubtn,.share,#more,#tags{display:none!important}}

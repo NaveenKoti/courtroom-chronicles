@@ -57,5 +57,6 @@
   "caseFiles": {
     "pdfEnabled": false,
     "note": "Set pdfEnabled to true only when the store is ready to charge for PDFs."
-  }
+  },
+  "famousCases": ["ep054", "ep039", "ep034", "ep006", "ep012", "ep038", "ep021", "ep055", "ep041", "ep052", "ep015", "ep044", "ep049"]
 }
