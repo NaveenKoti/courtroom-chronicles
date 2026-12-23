@@ -1,0 +1,236 @@
+{
+  "id": "ep074",
+  "title": "The Telltale Typewriter: When Three Courts Convicted on an Inadmissible Expert Report",
+  "hook": "Three courts convicted two men over a distillery tender, a backdated letter, and a typewriter bought forty days later—until the Supreme Court examined what counted as admissible proof.",
+  "topics": [
+    "Criminal law",
+    "Criminal procedure",
+    "Evidence",
+    "Forgery"
+  ],
+  "laws": [
+    "Indian Penal Code, 1860, Sections 120B and 465",
+    "Indian Evidence Act, 1872, Section 45",
+    "Code of Criminal Procedure, 1898, Section 342",
+    "Constitution of India, Article 136",
+    "Bharatiya Sakshya Adhiniyam, 2023, Section 39"
+  ],
+  "facts": [
+    {
+      "label": "Court",
+      "value": "Supreme Court of India"
+    },
+    {
+      "label": "Judgment Date",
+      "value": "23 September 1952"
+    },
+    {
+      "label": "Originating Contract",
+      "value": "Four-year sealed tender notice dated 11 September 1946 for running the Seoni Government Distillery (1 April 1947 to 31 March 1951); five tenders closed on 31 October 1946"
+    },
+    {
+      "label": "Charges",
+      "value": "Criminal conspiracy (Section 120B) and two counts of forgery (Section 465) of a tender sheet and a complaint letter dated 20 November 1946 bearing an overwritten year digit"
+    },
+    {
+      "label": "Lower Courts",
+      "value": "Special Magistrate, Nagpur convicted both on 15 January 1949; Sessions Judge, Nagpur acquitted on conspiracy but upheld forgery on 24 March 1949; Nagpur High Court dismissed revisions on 9 March 1950"
+    },
+    {
+      "label": "Outcome",
+      "value": "Consolidated appeals allowed; judgments of all three lower courts set aside and both appellants acquitted on every charge"
+    }
+  ],
+  "summary": [
+    "On 11 September 1946, the Excise Commissioner of Madhya Pradesh invited sealed tenders for a four-year contract to run the Seoni Government Distillery. Five sealed tenders were submitted on 31 October 1946 and placed in the custody of the office superintendent. After the contract was awarded to a chemical engineer managing an industrial alcohol company in Nagpur, a complaint in May 1947 triggered an anti-corruption investigation. Prosecutors alleged that the commissioner had taken the sealed envelopes home on 9 November 1946, disclosed a rival bidder's rates, and allowed the winning bidder to substitute a lower tender undercutting 197 items.",
+    "A second forgery charge centred on a typed complaint letter dated 20 November 1946, surfaced in mid-August 1947, in which the winning bidder complained that his open tender file had been shown to a rival. The handwritten year digit \"6\" was overwritten over a continental \"7\", and two typewriter experts testified that the letter had been typed on a machine bought on 30 December 1946—forty days after the letter's date. In January 1949, a Special Magistrate in Nagpur convicted both men of conspiracy and two counts of forgery; the Sessions Judge dropped conspiracy in March 1949 but upheld both forgery counts, and the Nagpur High Court dismissed revisions in March 1950.",
+    "On 23 September 1952, the Supreme Court of India reversed all three lower courts in a landmark circumstantial-evidence ruling. On the tender-swap charge, the bench rejected the uncorroborated testimony of the office superintendent, who had been kept off duty without pay before testifying, received full back salary afterwards, and admitted forging and backdating an official note sheet in the same file. Finding no motive and noting that the lower rates left generous profit margins rather than shaving marginally, the court held that suspicion could not replace proof.",
+    "On the backdated letter, the court noted that no careful forger would leave a clumsy overwritten digit in plain sight, and that official memos in the same record showed routine date-slip mistakes. Crucially, typewriter-expert opinions were inadmissible under Section 45 of the Indian Evidence Act, 1872, which covered only foreign law, science, art, handwriting, and finger impressions—so the High Court could not declare them inadmissible and still rely on them. Finally, the lower courts had unlawfully split the accused bidder's statement under Section 342 of the Code of Criminal Procedure, 1898, accepting his admission about an older office machine while discarding his explanation about a dealer's trial typewriter. Because an admission must be used as a whole or not at all, both convictions collapsed."
+  ],
+  "timeline": [
+    {
+      "date": "1946-09-11",
+      "title": "Distillery Tender Notice Issued",
+      "text": "The Excise Department issues a notice inviting sealed tenders for a four-year contract to operate the Seoni Government Distillery, closing on 31 October 1946.",
+      "key": false
+    },
+    {
+      "date": "1946-11-20",
+      "title": "Disputed Complaint Letter Dated",
+      "text": "A typed complaint letter with a handwritten year digit overwritten from \"7\" to \"6\" complains that the bidder's open tender file was shown to a rival; an endorsement bears the next day's date.",
+      "key": true
+    },
+    {
+      "date": "1946-12-30",
+      "title": "Company Purchases New Typewriter",
+      "text": "The winning bidder's Nagpur company purchases a new typewriter, later labelled as a key exhibit and matched by experts against the disputed November letter.",
+      "key": false
+    },
+    {
+      "date": "1949-01-15",
+      "title": "Special Magistrate Convicts Both Men",
+      "text": "The Special Magistrate in Nagpur convicts both appellants of conspiracy and two counts of forgery; on 24 March 1949, the Sessions Judge acquits on conspiracy but upholds both forgery convictions.",
+      "key": false
+    },
+    {
+      "date": "1950-03-09",
+      "title": "Nagpur High Court Dismisses Revisions",
+      "text": "Although recognising that typewriter expert opinions were inadmissible under Section 45 of the Indian Evidence Act, 1872, the High Court still leans on them and upholds both convictions.",
+      "key": true
+    },
+    {
+      "date": "1952-09-23",
+      "title": "Supreme Court Acquits Both Appellants",
+      "text": "Setting aside all three lower courts, the Supreme Court establishes the complete-chain rule for circumstantial evidence, bars inadmissible typewriter evidence, and forbids splitting an accused person's admission.",
+      "key": true
+    }
+  ],
+  "theme": "criminal",
+  "tags": [
+    "Madhya Pradesh",
+    "Circumstantial evidence",
+    "Accomplice evidence",
+    "Burden of proof",
+    "Fraud and forgery",
+    "Conviction overturned",
+    "Flawed investigations"
+  ],
+  "keywords": [
+    "Hanumant case",
+    "Hanumant Govind Nargundkar v. State of Madhya Pradesh",
+    "The Telltale Typewriter",
+    "Seoni Government Distillery",
+    "Seoni",
+    "Nagpur",
+    "Madhya Pradesh",
+    "Indian Evidence Act Section 45",
+    "BSA 39",
+    "IPC 465",
+    "CrPC 342",
+    "typewriter expert evidence"
+  ],
+  "judgment": {
+    "outcome": "Consolidated criminal appeals allowed; convictions and sentences imposed by the Special Magistrate, Sessions Judge, and Nagpur High Court set aside, and both appellants acquitted on every charge.",
+    "points": [
+      "In a case resting on circumstantial evidence, every incriminating circumstance must be fully established and consistent only with the guilt of the accused, forming a complete chain that excludes every other reasonable hypothesis.",
+      "Uncorroborated testimony from an accomplice or tainted witness who admits forging a document in the very same file cannot sustain a criminal conviction without independent corroboration.",
+      "Under Section 45 of the Indian Evidence Act, 1872 as it stood in 1952, expert opinions on typewriters were inadmissible, and a court that rules evidence inadmissible may not rely on it indirectly.",
+      "An admission made by an accused person—whether amounting to a confession or not—cannot be split in half so that the inculpatory part is accepted while the exculpatory explanation is discarded; it must be used as a whole or not at all.",
+      "Overwritten calendar digits and neutral pricing differences cannot prove forgery in the absence of motive or admissible corroborating evidence."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Complete Chain of Circumstantial Evidence",
+      "meaning": "When no eyewitness saw the alleged crime, every circumstance must be fully proved and point exclusively toward guilt, leaving no reasonable hypothesis consistent with innocence.",
+      "inThisCase": "Without direct proof of a tender swap or antedating, scattered suspicions about lower rates and an overwritten digit failed to form a complete chain of guilt."
+    },
+    {
+      "name": "Rule Against Splitting Admissions",
+      "meaning": "An admission or statement by an accused person must be taken either as a whole or rejected altogether; a court cannot accept the harmful part while throwing away the accompanying explanation.",
+      "inThisCase": "The lower courts erred by using the accused's admission about an older office machine while discarding his explanation that the disputed letter was typed on a dealer's trial typewriter."
+    },
+    {
+      "name": "Corroboration of Accomplice Testimony",
+      "meaning": "As a settled rule of prudence, courts do not convict an accused on the uncorroborated word of an accomplice or compromised witness unless independent evidence confirms it.",
+      "inThisCase": "The office superintendent who testified against the former commissioner admitted backdating an official note in the same file and received back pay only after giving evidence."
+    },
+    {
+      "name": "Strict Exclusion of Inadmissible Evidence",
+      "meaning": "Evidence outside the statutory boundaries of admissibility cannot influence a conviction, even indirectly through commentary or inference.",
+      "inThisCase": "Because Section 45 of the Indian Evidence Act, 1872 did not include typewriting, the expert opinions had to be struck out completely from the record."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "Again, the circumstances should be of a conclusive nature and tendency and they should be such as to exclude every hypothesis but the one proposed to be proved.",
+      "by": "Supreme Court of India",
+      "context": "States the strict standard governing convictions based solely on circumstantial evidence."
+    },
+    {
+      "text": "It is settled law that an admission made by a person whether amounting to a confession or not cannot be split up and part of it used against him.",
+      "by": "Supreme Court of India",
+      "context": "Prohibits courts from accepting only the incriminating portion of an accused person's statement."
+    },
+    {
+      "text": "An admission must be used either as a whole or not at all.",
+      "by": "Supreme Court of India",
+      "context": "Summarises the indivisible-admission rule applied to overturn the third charge."
+    }
+  ],
+  "takeaways": [
+    "No matter how suspicious scattered facts appear, a circumstantial criminal case fails unless every link is proved and rules out every reasonable explanation consistent with innocence.",
+    "Courts cannot slice an accused person's statement in half—accepting the harmful admission while rejecting the innocent explanation.",
+    "Under the Bharatiya Sakshya Adhiniyam, 2023, Section 39(1) adds \"or any other field\" and Section 39(2) recognises an Examiner of Electronic Evidence, closing the textual gap that blocked typewriter experts in 1952."
+  ],
+  "lawMapping": [
+    {
+      "old": {
+        "act": "Indian Evidence Act, 1872",
+        "section": "Section 45",
+        "title": "Opinions of experts",
+        "url": "https://indiankanoon.org/doc/1025384/"
+      },
+      "new": {
+        "act": "Bharatiya Sakshya Adhiniyam, 2023",
+        "section": "Section 39",
+        "title": "Opinions of experts",
+        "url": "https://indiacode.ecourtsindia.com/bsa/section/39/"
+      },
+      "change": "Replaced effective 1 July 2024; Section 39(1) expands expert fields by adding \"or any other field\" (closing the 1952 gap for mechanical/tool-mark forensics such as typewriting), and Section 39(2) expressly incorporates opinions of an Examiner of Electronic Evidence."
+    }
+  ],
+  "lawNote": "Because these events took place in 1946–1947 and the judgment was delivered in September 1952—long before 1 July 2024—the Indian Evidence Act, 1872 (Section 45), the Indian Penal Code, 1860, and the Code of Criminal Procedure, 1898 governed the trial and appeal. Today, Section 39 of the Bharatiya Sakshya Adhiniyam, 2023 governs expert opinions, though the Supreme Court's complete-chain rule for circumstantial evidence and its ban on splitting admissions remain foundational.",
+  "sources": [
+    {
+      "label": "Judgment of the Supreme Court of India, 23 September 1952 (Circumstantial Evidence and Typewriter Experts)",
+      "url": "https://indiankanoon.org/doc/882637/"
+    },
+    {
+      "label": "Indian Evidence Act, 1872 — Section 45 (Opinions of experts)",
+      "url": "https://indiankanoon.org/doc/1025384/"
+    },
+    {
+      "label": "Bharatiya Sakshya Adhiniyam, 2023 — Section 39 (Opinions of experts)",
+      "url": "https://indiacode.ecourtsindia.com/bsa/section/39/"
+    }
+  ],
+  "social": {
+    "hook": "Three courts convicted two men over a backdated letter and a typewriter bought forty days later—until the Supreme Court intervened.",
+    "script": "Three courts convicted two men over a backdated letter and a typewriter bought forty days later—until the Supreme Court intervened. After a 1946 distillery tender changed hands, prosecutors claimed a senior commissioner rigged the bids and forged a complaint letter with an overwritten year digit. Three courts convicted both men using a compromised clerk's word, inadmissible typewriter expert opinions, and half of an accused man's statement. In 1952, the Supreme Court threw out every conviction. It ruled that circumstantial evidence must form a complete chain excluding innocence, inadmissible evidence cannot sneak back in, and an admission cannot be split in half. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "Three courts convicted two men over a disputed distillery tender, an overwritten date, and a typewriter bought forty days later. In 1952, the Supreme Court acquitted both, cementing the complete-chain rule for circumstantial evidence and barring courts from splitting admissions.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#CircumstantialEvidence",
+      "#CriminalLaw",
+      "#EvidenceLaw",
+      "#BSA39",
+      "#SupremeCourtOfIndia"
+    ],
+    "shortTitle": "The Telltale Typewriter: When Suspicion Replaced Proof",
+    "carousel": [
+      {
+        "heading": "Three Courts, One Typewriter",
+        "text": "Three courts convicted two men over a backdated letter and a typewriter bought forty days later—until the Supreme Court intervened."
+      },
+      {
+        "heading": "What Happened in 1946",
+        "text": "After a Seoni distillery tender was awarded, prosecutors alleged rigged sealed bids and a forged complaint letter with an overwritten year."
+      },
+      {
+        "heading": "The Evidentiary Question",
+        "text": "Can courts convict on inadmissible typewriter experts, an uncorroborated accomplice, and half of an accused person's statement?"
+      },
+      {
+        "heading": "The Supreme Court Ruling",
+        "text": "Both men were acquitted; circumstantial evidence must exclude innocence, inadmissible opinions stay out, and admissions must be taken whole."
+      },
+      {
+        "heading": "Why This Case Matters",
+        "text": "It remains India's foundational rule against turning suspicion into proof, even as modern law expands digital and forensic expert fields."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
