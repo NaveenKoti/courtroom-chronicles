@@ -275,7 +275,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
   - Tags: D.K. Basu case, Custodial violence, Police accountability, Arrest and detention, Compensation from the State, Sovereign immunity, Letter petitions
 
-## Season 2 (6 episodes so far)
+## Season 2 (7 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -304,15 +304,19 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
   - Outcome: Writ petitions disposed of with no order as to costs; statutory provisions preserved through a gender-equal interpretation.
   - Topics: Family law, Constitutional law, Fundamental rights
   - Tags: Hariharan case, Women's rights, Guardianship, International law
+- [EP070: Pay From Officer Salaries: When a State Housing Board Delayed a Paid-Up Flat](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep070-pay-from-officer-salaries-when-a-state-housing-board/): After a homebuyer paid every rupee upfront for a state-built flat and received an uninhabitable shell, could public officials hide behind government immunity?
+  - Outcome: Appeals dismissed with Rs. 5,000 costs in each contested appeal; housing authorities held subject to consumer jurisdiction and salary recovery ordered.
+  - Topics: Commercial law, Constitutional law, Public accountability
+  - Tags: Uttar Pradesh, Consumer Protection Act, Housing and land, Sovereign immunity, Compensation from the State
 
 ## Topics
 
 - [Administrative law](https://naveenkoti.github.io/courtroom-chronicles/topics/administrative-law/): 1 episode
 - [Article 14 equality](https://naveenkoti.github.io/courtroom-chronicles/topics/article-14-equality/): 1 episode
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
-- [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 5 episodes
+- [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 6 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 42 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 43 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 41 episodes
 - [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 29 episodes
@@ -336,6 +340,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Privacy](https://naveenkoti.github.io/courtroom-chronicles/topics/privacy/): 5 episodes
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
 - [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 6 episodes
+- [Public accountability](https://naveenkoti.github.io/courtroom-chronicles/topics/public-accountability/): 1 episode
 - [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 1 episode
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
@@ -365,13 +370,13 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Chain of custody](https://naveenkoti.github.io/courtroom-chronicles/tags/chain-of-custody/): 2 episodes
 - [Circumstantial evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/circumstantial-evidence/): 11 episodes
 - [Colonial-era laws](https://naveenkoti.github.io/courtroom-chronicles/tags/colonial-era-laws/): 2 episodes
-- [Compensation from the State](https://naveenkoti.github.io/courtroom-chronicles/tags/compensation-from-the-state/): 5 episodes
+- [Compensation from the State](https://naveenkoti.github.io/courtroom-chronicles/tags/compensation-from-the-state/): 6 episodes
 - [Concealed bodies](https://naveenkoti.github.io/courtroom-chronicles/tags/concealed-bodies/): 5 episodes
 - [Confessions](https://naveenkoti.github.io/courtroom-chronicles/tags/confessions/): 6 episodes
 - [Constitution Bench](https://naveenkoti.github.io/courtroom-chronicles/tags/constitution-bench/): 17 episodes
 - [Constitutional amendments](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-amendments/): 2 episodes
 - [Constitutional morality](https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-morality/): 2 episodes
-- [Consumer Protection Act](https://naveenkoti.github.io/courtroom-chronicles/tags/consumer-protection-act/): 2 episodes
+- [Consumer Protection Act](https://naveenkoti.github.io/courtroom-chronicles/tags/consumer-protection-act/): 3 episodes
 - [Conviction overturned](https://naveenkoti.github.io/courtroom-chronicles/tags/conviction-overturned/): 5 episodes
 - [Corporate accountability](https://naveenkoti.github.io/courtroom-chronicles/tags/corporate-accountability/): 7 episodes
 - [Corpus delicti](https://naveenkoti.github.io/courtroom-chronicles/tags/corpus-delicti/): 5 episodes
@@ -399,7 +404,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Habeas corpus](https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/): 2 episodes
 - [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 4 episodes
 - [Hostile witnesses](https://naveenkoti.github.io/courtroom-chronicles/tags/hostile-witnesses/): 4 episodes
-- [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 3 episodes
+- [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 4 episodes
 - [Identity disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/): 3 episodes
 - [Information Technology Act](https://naveenkoti.github.io/courtroom-chronicles/tags/information-technology-act/): 2 episodes
 - [International law](https://naveenkoti.github.io/courtroom-chronicles/tags/international-law/): 3 episodes
@@ -423,10 +428,10 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Religion and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/religion-and-the-law/): 3 episodes
 - [Serial killings](https://naveenkoti.github.io/courtroom-chronicles/tags/serial-killings/): 5 episodes
 - [Skull superimposition](https://naveenkoti.github.io/courtroom-chronicles/tags/skull-superimposition/): 2 episodes
-- [Sovereign immunity](https://naveenkoti.github.io/courtroom-chronicles/tags/sovereign-immunity/): 3 episodes
+- [Sovereign immunity](https://naveenkoti.github.io/courtroom-chronicles/tags/sovereign-immunity/): 4 episodes
 - [Terror attacks](https://naveenkoti.github.io/courtroom-chronicles/tags/terror-attacks/): 3 episodes
 - [Transfer of trial](https://naveenkoti.github.io/courtroom-chronicles/tags/transfer-of-trial/): 2 episodes
-- [Uttar Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/uttar-pradesh/): 3 episodes
+- [Uttar Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/uttar-pradesh/): 4 episodes
 - [Violence against women](https://naveenkoti.github.io/courtroom-chronicles/tags/violence-against-women/): 7 episodes
 - [Whole-life sentence](https://naveenkoti.github.io/courtroom-chronicles/tags/whole-life-sentence/): 2 episodes
 - [Women's rights](https://naveenkoti.github.io/courtroom-chronicles/tags/womens-rights/): 4 episodes
