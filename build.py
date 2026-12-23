@@ -235,8 +235,39 @@ def outcome(x):
     return (x.get("judgment") or {}).get("outcome") or x["hook"]
 
 
+def case_label(x):
+    """The name people search for ("26/11 Mumbai attacks"): caseName if set, else the episode's case or event tag.
+    The case tag is always first in the list (see pipeline/gemini-case-notes-tags-keywords.md). A first tag that is in no
+    group yet only counts when it reads like a case or event. Switch off with "caseTagInTitles": false in site.json."""
+    if x.get("caseName"):
+        return x["caseName"]
+    if not site.get("caseTagInTitles", True) or not x.get("tags"):
+        return ""
+    t = x["tags"][0]
+    g = tag_group(t)
+    if g == "Cases and events" or (g == "More tags" and re.search(
+            r"\b(case|cases|attacks?|murders?|killings?|tragedy|fire|scam|riots?|massacre|leak|blasts?|bombings?)\b", t, re.I)):
+        return t
+    return ""
+
+
+def nice_date(d):
+    """'2026-11-23' -> '23 Nov 2026'."""
+    m = re.match(r"^(\d{4})-(\d\d)-(\d\d)", str(d or ""))
+    if not m:
+        return str(d or "")
+    return "%d %s %s" % (int(m.group(3)), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()[int(m.group(2)) - 1], m.group(1))
+
+
+def last_date(eps):
+    """Newest publish date in a list of episodes (sitemap <lastmod> for lists)."""
+    return max([(x.get("audio") or {}).get("date") or "" for x in eps] or [""])[:10]
+
+
 def page_title(x):
     """Search-friendly <title>: lead with the plain case name people actually search for."""
+    if not x.get("caseName") and case_label(x):
+        return "%s explained: %s | %s" % (case_label(x), short(x["title"], 60), site["title"])
     if x.get("caseName"):
         return "%s: Judgment Explained | %s" % (x["caseName"], site["title"])
     return "EP%03d: %s | %s" % (x["n"], x["title"], site["title"])
@@ -245,11 +276,13 @@ def page_title(x):
 def page_desc(x):
     if x.get("caseName"):
         return short("%s explained: %s" % (x["caseName"], x["hook"]), 158)
+    if case_label(x):
+        return short("%s: %s Timeline, ruling and the law in plain English." % (case_label(x), x["hook"]), 158)
     return short(x["hook"], 158)
 
 
 def label_with_case(x):
-    return ("%s — %s" % (x["title"], x["caseName"])) if x.get("caseName") else x["title"]
+    return ("%s — %s" % (x["title"], case_label(x))) if case_label(x) else x["title"]
 
 
 # Topic pages: one page per tag in the episodes' "topics" lists.
@@ -461,6 +494,8 @@ def make_thumb(x):
 
 
 # ---------- shared page shell ----------
+# Short fingerprint of the CSS and JS, added to their links so returning visitors never see new pages with old styles.
+ASSET_VER = hashlib.md5(open("assets/style.css", "rb").read() + open("assets/app.js", "rb").read()).hexdigest()[:8]
 def ga_snippet(noindex=False):
     if not GA_ID or noindex:
         return ""
@@ -517,7 +552,8 @@ def head(title, desc, canonical, depth, extra="", og_type="website", image_path=
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <meta name="robots" content="%(robots)s">
-<meta name="theme-color" content="#7a1f2b">
+<meta name="theme-color" content="#7a1f2b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1916" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 %(seo)s<link rel="canonical" href="%(canon)s">
 <link rel="alternate" hreflang="en-IN" href="%(canon)s">
@@ -533,11 +569,13 @@ def head(title, desc, canonical, depth, extra="", og_type="website", image_path=
 <meta name="twitter:title" content="%(title)s">
 <meta name="twitter:description" content="%(desc)s">
 %(img)s<link rel="icon" type="image/svg+xml" href="%(fav)s">
-<link rel="stylesheet" href="%(root)sassets/style.css">
+<link rel="preload" href="%(root)sassets/fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="%(root)sassets/style.css?v=%(ver)s">
 %(ga)s%(extra)s</head>
 """ % dict(lang=site.get("lang", "en"), title=esc(title), desc=esc(desc), canon=esc(canonical), site=esc(site["title"]),
            ogt=og_type, card="summary_large_image" if img else "summary", img=img, pn=pn, rss=rss_tag,
-           root=root, extra=extra, robots=robots, fav=FAVICON, ga=ga_snippet(noindex), seo=seo_meta(keywords))
+           root=root, extra=extra, robots=robots, ver=ASSET_VER, fav=FAVICON, ga=ga_snippet(noindex), seo=seo_meta(keywords))
 
 
 LOGO_SHAPES = (
@@ -557,29 +595,48 @@ def logo_svg():
             ).replace('stroke="var(--accent-ink)"', 'style="stroke:var(--accent-ink)"').replace('fill="var(--accent-ink)"', 'style="fill:var(--accent-ink)"') + '</svg>'
 
 
+# Main menu: (path, label, shown in the desktop bar). The rest sit in the phone/tablet menu and in the footer, so the bar
+# stays on one line.
+NAV = [("#episodes", "Episodes", True), ("tags/", "Tags", True), ("laws/", "Law finder", True), ("key-rulings/", "Key rulings", True),
+       ("glossary/", "Glossary", True), ("case-files/", "Case files", False), ("#about", "About", False)]
+
+
 def header(depth):
     root = "../" * depth
+    links = "".join('<a%s href="%s%s">%s</a>' % ("" if bar else ' class="xtra"', root, esc(p), esc(l)) for p, l, bar in NAV)
+    # The one-line script folds the menu before the first paint, so the page does not jump when app.js arrives.
     return """<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="%(r)s" aria-label="%(t)s, home">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
-<button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden><span class="burger" aria-hidden="true"></span>Menu</button>
-<nav id="mainnav" aria-label="Main"><a href="%(r)s#episodes">Episodes</a><a href="%(r)stags/">Tags</a><a href="%(r)slaws/">Law finder</a><a href="%(r)sglossary/">Glossary</a><a href="%(r)skey-rulings/">Key rulings</a><a href="%(r)scase-files/">Case files</a><a href="%(r)s#about">About</a></nav>
+<a class="brand" href="%(r)s">%(logo)s<span class="wm"><span class="nm">%(t)s</span><span class="sub">Indian court cases, explained</span></span></a>
+<button class="menubtn" type="button" aria-expanded="false" aria-controls="mainnav" hidden><span class="burger" aria-hidden="true"></span><span class="ml">Menu</span></button>
+<nav id="mainnav" aria-label="Main">%(links)s<a class="navsearch" href="%(r)s#q"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></a></nav>
 </div></header>
-""" % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg())
+<script>(function(t){t.classList.add("has-menu");t.querySelector(".menubtn").hidden=false})(document.querySelector(".top"))</script>
+""" % dict(r=root or "./", t=esc(site["title"]), logo=logo_svg(), links=links)
 
 
-def footer(extra_disclaimer=""):
+def footer(extra_disclaimer="", depth=0):
+    root = "../" * depth
+    ext = '<a href="%s" target="_blank" rel="noopener">%s</a>'
+    more = ""
+    if FEEDBACK_URL:
+        more += ext % (esc(FEEDBACK_URL), "Send feedback") + ext % (esc(FEEDBACK_URL), "Sponsor an episode")
+    if SUPPORT_URL:
+        more += ext % (esc(SUPPORT_URL), "Support the show")
+    fab = ('<a class="fab" id="feedback" href="%s" target="_blank" rel="noopener">'
+           '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" '
+           'd="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>'
+           '<span>Feedback</span></a>\n' % esc(FEEDBACK_URL)) if FEEDBACK_URL else ""
     return """<footer class="foot"><div class="wrap">
+<nav class="foot-links" aria-label="Explore the site">%s</nav>
 <p class="foot-links">%s</p>
 <p class="disc">%s</p>
 <p class="small">© %s %s. Case notes are drawn from public court records.%s</p>
-</div></footer>
-%s""" % (platform_links(LINKS, plain=True) + (' <a href="%s" target="_blank" rel="noopener">Send feedback</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Sponsor an episode</a>' % esc(FEEDBACK_URL) if FEEDBACK_URL else "") + (' <a href="%s" target="_blank" rel="noopener">Support the show</a>' % esc(SUPPORT_URL) if SUPPORT_URL else ""), esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
-         " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "",
-         ('<a class="fab" id="feedback" href="%s" target="_blank" rel="noopener" aria-label="Send feedback or ask a question">'
-          '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" '
-          'd="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>'
-          '<span>Feedback</span></a>\n' % esc(FEEDBACK_URL)) if FEEDBACK_URL else "")
+</div>
+%s</footer>
+""" % ("".join('<a href="%s%s">%s</a>' % (root, esc(p), esc(l)) for p, l, _b in NAV),
+       platform_links(LINKS, plain=True) + more, esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
+       " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "", fab)
 
 
 PLATFORMS = [("spotify", "Spotify"), ("apple", "Apple Podcasts"), ("youtube", "YouTube"), ("rss", "RSS")]
@@ -615,8 +672,8 @@ def fb_block(x, label=False):
     """Per-episode vote: Liked it / Not for me. Hidden until app.js runs; the choice is kept in this browser and sent to Google Analytics as episode_feedback."""
     return ('<div class="fb votebox" data-ep="%s" data-n="%d" hidden>'
             '<span class="fbl">Did you like this episode?</span>'
-            '<button type="button" class="fbb" data-v="like" aria-pressed="false" aria-label="Yes, I liked this episode">&#128077; Yes, liked it</button>'
-            '<button type="button" class="fbb" data-v="dislike" aria-pressed="false" aria-label="No, not for me">&#128078; Not for me</button>'
+            '<button type="button" class="fbb" data-v="like" aria-pressed="false">&#128077; Yes, liked it</button>'
+            '<button type="button" class="fbb" data-v="dislike" aria-pressed="false">&#128078; Not for me</button>'
             '<span class="fbt small" aria-live="polite"></span></div>' % (esc(x["id"]), x["n"]))
 
 
@@ -627,10 +684,12 @@ def player_block(x):
     a = x.get("audio") or {}
     url = safe_url(a.get("url"))
     ln = x["listen"]
+    up = related_eps(x, 1)   # offered when the audio ends
     parts = ['<section class="player" id="listen" aria-label="Listen to this episode" '
-             'data-title="%s" data-num="%d" data-rss="%s" data-spotify="%s" data-apple="%s" data-id="%s">'
+             'data-title="%s" data-num="%d" data-rss="%s" data-spotify="%s" data-apple="%s" data-id="%s" data-name="%s"%s>'
              % (esc(norm(x["title"])), x["n"], esc(LINKS.get("rss") or ""), esc(ln.get("spotifyShowId") or ""),
-                esc(apple_embed(ln)), esc(x["id"]))]
+                esc(apple_embed(ln)), esc(x["id"]), esc(x["title"]),
+                (' data-next="../%s/" data-nexttitle="%s"' % (esc(up[0]["slug"]), esc("EP%03d: %s" % (up[0]["n"], up[0]["title"])))) if up else "")]
     parts.append('<h2>Listen</h2>')
     parts.append(SPEED_TIP)
     parts.append('<audio controls preload="none"%s></audio>' % ((' src="%s"' % esc(url)) if url else " hidden"))
@@ -694,9 +753,20 @@ def card_thumb(x, big=False, root=""):
     if not v:
         return placeholder(x)
     fb = "https://i.ytimg.com/vi/%s/mqdefault.jpg" % v
-    return ('<img class="thumb" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="%d" height="%d" loading="%s" alt="" '
+    # Phones show list art at 96px, so they get the 320px file instead of the 1280px one.
+    small = "" if big else '<source media="(max-width:640px)" srcset="%s">' % fb
+    return ('<picture>' + small + '<img class="thumb" src="https://i.ytimg.com/vi/%s/maxresdefault.jpg" width="%d" height="%d" loading="%s" alt="" '
             'referrerpolicy="no-referrer" onload="if(this.naturalWidth&lt;=120){this.onload=null;this.src=\'%s\'}" '
-            'onerror="this.onerror=null;this.src=\'%s\'">' % (v, 720, 720, "eager" if big else "lazy", fb, fb)).replace("&lt;", "<")
+            'onerror="this.onerror=null;this.src=\'%s\'"></picture>' % (v, 720, 720, "eager" if big else "lazy", fb, fb)).replace("&lt;", "<")
+
+
+def related_eps(x, k=4):
+    """The closest other cases: shared tags count double, then shared topics, then the nearest episode number."""
+    tg, tp = {slug_words(t) for t in x.get("tags", [])}, set(x.get("topics", []))
+
+    def score(r):
+        return 2 * len(tg & {slug_words(t) for t in r.get("tags", [])}) + len(tp & set(r.get("topics", [])))
+    return [r for r in sorted((r for r in episodes if r is not x), key=lambda r: (-score(r), abs(r["n"] - x["n"])))[:k] if score(r)]
 
 
 def render_episode(x, prev, nxt):
@@ -739,14 +809,12 @@ def render_episode(x, prev, nxt):
     meta = " · ".join(v for v in (court, year, "%d min read" % mins) if v)
     out.append('<article>\n<header class="eph"><p class="kicker"><a href="../../seasons/%d/">Season %d</a> · Episode %d%s%s%s</p><h1>%s</h1><p class="hook">%s</p>'
                '<p class="meta">%s</p>' % (x["season"], x["season"], x["sep"], (" · EP%03d" % x["n"]) if x["season"] > 1 else "",
-                                           (" · " + esc(a["date"])) if a.get("date") else "",
-                                           (" · " + esc(x["caseName"])) if x.get("caseName") else "", esc(x["title"]),
+                                           (" · " + esc(nice_date(a["date"]))) if a.get("date") else "",
+                                           (" · " + esc(case_label(x))) if case_label(x) else "", esc(x["title"]),
                                            esc(x["hook"]), esc(meta)))
     if topics:
         out.append('<p class="chips">%s</p>' % "".join(
             '<a class="chip" href="../../topics/%s/">%s</a>' % (esc(slug_words(t)), esc(t)) for t in topics))
-    if x.get("tags"):
-        out.append('<p class="chips tags" aria-label="Tags">%s</p>' % "".join(tag_chip(t, "../../") for t in x["tags"]))
     # v26: optional social block (hashtags + share links). Absent in older episodes, so their pages are unchanged.
     soc = x.get("social") if isinstance(x.get("social"), dict) else {}
     tags = [t for t in (soc.get("hashtags") or []) if isinstance(t, str) and re.fullmatch(r"#\w{2,40}", t)]
@@ -851,12 +919,13 @@ def render_episode(x, prev, nxt):
                    " ".join('<a href="#%s">%s</a>' % (i, esc(t)) for i, t in toc))
     out.extend(body)
 
-    related = sorted((r for r in episodes if r is not x),
-                     key=lambda r: (-len(set(r.get("topics", [])) & set(topics)), abs(r["n"] - x["n"])))[:3]
-    related = [r for r in related if set(r.get("topics", [])) & set(topics)]
+    if x.get("tags"):
+        out.append('<section class="sec" id="tags"><h2>Tags</h2><p class="chips tags">%s</p></section>\n' % "".join(tag_chip(t, "../../") for t in x["tags"]))
+    related = related_eps(x)
     if related:
-        out.append('<section class="sec"><h2>More episodes on these topics</h2><ul class="rel">%s</ul></section>\n' % "".join(
-            '<li><a href="../%s/"><span class="num">EP%03d</span> %s</a></li>' % (esc(r["slug"]), r["n"], esc(r["title"]))
+        out.append('<section class="sec" id="more"><h2>More cases like this</h2><ul class="relcards">%s</ul></section>\n' % "".join(
+            '<li><a href="../%s/">%s<span class="rt"><span class="num">EP%03d%s</span><strong>%s</strong><span class="rh">%s</span></span></a></li>' % (
+                esc(r["slug"]), card_thumb(r, root="../../"), r["n"], (" · " + esc(case_label(r))) if case_label(r) else "", esc(r["title"]), esc(short(r["hook"], 110)))
             for r in related))
 
     out.append('<div class="endfb">')
@@ -868,8 +937,8 @@ def render_episode(x, prev, nxt):
     out.append(('<a class="prev" href="../%s/"><small>← Previous</small><span>EP%03d · %s</span></a>' % (esc(prev["slug"]), prev["n"], esc(prev["title"]))) if prev else "<span></span>")
     out.append(('<a class="next" href="../%s/"><small>Next →</small><span>EP%03d · %s</span></a>' % (esc(nxt["slug"]), nxt["n"], esc(nxt["title"]))) if nxt else "<span></span>")
     out.append('</nav>\n</article>\n</main>\n')
-    out.append(footer(x.get("disclaimer", "")))
-    out.append('<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(x.get("disclaimer", ""), 2))
+    out.append('<script src="../../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -884,8 +953,8 @@ def ep_list(eps, depth):
 def render_topic(t):
     url = "%s/topics/%s/" % (BASE, t["slug"])
     n = len(t["eps"])
-    cases = [x["caseName"] for x in sorted(t["eps"], key=lambda r: r["n"]) if x.get("caseName")][:4]
-    desc = short("%s: %d Indian court case%s explained in plain English%s." % (
+    cases = [case_label(x) for x in sorted(t["eps"], key=lambda r: -r["n"]) if case_label(x)][:3]
+    desc = short("%s: %d Indian court case%s explained in plain English, with timelines, rulings and the law%s." % (
         t["name"], n, "" if n == 1 else "s", (", including " + ", ".join(cases)) if cases else ""), 158)
     title = "%s cases in India: judgments explained | %s" % (t["name"], site["title"])
     ld = jsonld({"@context": "https://schema.org", "@graph": [
@@ -901,13 +970,50 @@ def render_topic(t):
                % (esc(t["name"]), n, "" if n == 1 else "s"))
     out.append('<section class="sec" id="episodes"><h2>Episodes</h2><ul class="cards">%s</ul></section>\n' % "".join(
         card_html(x, "../../") for x in sorted(t["eps"], key=lambda r: -r["n"])))
+    out.append(outcome_list(sorted(t["eps"], key=lambda r: -r["n"]), "../../"))
+    out.append(law_chips(t["eps"], "../../"))
     others = [o for o in TOPICS.values() if o is not t]
     if others:
         out.append('<section class="sec"><h2>Other topics</h2><p class="chips">%s</p></section>\n' % "".join(
             '<a class="chip" href="../%s/">%s</a>' % (esc(o["slug"]), esc(o["name"])) for o in sorted(others, key=lambda o: o["name"])))
     out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=2) + '<script src="../../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
+
+
+_GLOSS = {}
+
+
+def tag_meaning(name):
+    """Plain-English meaning of a tag that is also a glossary term (same wording, or the same words in another form)."""
+    if not _GLOSS:
+        for e in glossary_entries():
+            _GLOSS[norm(e["name"])] = e["meaning"]
+        _GLOSS.setdefault("", "")
+    k = norm(name)
+    for c in (k, k.rstrip("s"), k + "s", "doctrine of " + k, "principle of " + k, k + " doctrine", k + " principle", "right to " + k, "the " + k):
+        if _GLOSS.get(c):
+            return _GLOSS[c]
+    return ""
+
+
+def outcome_list(eps, root):
+    """What the court decided in each case: gives a tag page text of its own that the episode cards do not carry."""
+    rows = ['<li><a href="%sepisodes/%s/#judgment">%s</a><p>%s</p></li>' % (root, esc(x["slug"]), esc(case_label(x) or x["title"]), esc(x["judgment"]["outcome"]))
+            for x in eps if (x.get("judgment") or {}).get("outcome")]
+    return section("decided", "What the courts decided", '<ul class="decided">%s</ul>' % "".join(rows)) if rows else ""
+
+
+def law_chips(eps, root):
+    """Provisions that came up in these cases and have their own page, most used first."""
+    c = {}
+    for x in eps:
+        for sl in {m.get("_prov") for m in x.get("lawMapping", [])}:
+            if sl in PAGES:
+                c[sl] = c.get(sl, 0) + 1
+    top = sorted(c, key=lambda sl: (-c[sl], sl))[:8]
+    return section("provisions", "Laws in these cases", '<p class="chips">%s</p>' % "".join(
+        '<a class="chip" href="%slaws/%s/">%s</a>' % (root, esc(sl), esc("%s %s" % (PAGES[sl]["section"], ACT_SHORT.get(PAGES[sl]["code"], "")))) for sl in top)) if top else ""
 
 
 def render_tag(t):
@@ -923,7 +1029,7 @@ def render_tag(t):
         lead = {"Courts": "heard in the %s" % nm, "Places": "set in %s" % nm, "Laws and acts": "involving the %s" % nm,
                 "Cases and events": "on the %s" % nm}.get(group, "on %s" % soft)
     desc = short("%d Indian court case%s %s, explained in plain English with timelines, rulings and the law: %s." % (
-        n, "" if n == 1 else "s", lead, "; ".join(x["title"] for x in eps[:3])), 158)
+        n, "" if n == 1 else "s", lead, "; ".join(case_label(x) or x["title"] for x in eps[:4])), 158)
     title = "%s: Indian court cases explained | %s" % (t["name"], site["title"])
     co = {}
     for x in eps:
@@ -946,15 +1052,18 @@ def render_tag(t):
     out.append("<body>\n" + header(2) + '<main id="main" class="wrap ep">\n')
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">%s</a> › <a href="../">Tags</a> › <span>%s</span></nav>\n'
                % (esc(site["title"]), esc(t["name"])))
-    out.append('<article><header class="eph"><p class="kicker">Tag · %s</p><h1>%s</h1><p class="hook">%d episode%s %s.</p></header>\n'
-               % (esc(group), esc(t["name"]), n, "" if n == 1 else "s", esc(lead)))
+    out.append('<article><header class="eph"><p class="kicker">Tag · %s</p><h1>%s: Indian court cases explained</h1><p class="hook">%d episode%s %s.</p>%s</header>\n'
+               % (esc(group), esc(t["name"]), n, "" if n == 1 else "s", esc(lead),
+                  ('<p><strong>What it means:</strong> %s</p>' % esc(tag_meaning(nm))) if group == "Legal ideas" and tag_meaning(nm) else ""))
     out.append('<section class="sec" id="episodes"><h2>Episodes</h2><ul class="cards">%s</ul></section>\n' % "".join(
         card_html(x, "../../") for x in eps))
+    out.append(outcome_list(eps, "../../"))
+    out.append(law_chips(eps, "../../"))
     if related:
         out.append('<section class="sec"><h2>Related tags</h2><p class="chips">%s<a class="chip" href="../">All tags →</a></p></section>\n' % "".join(
             '<a class="chip" href="../%s/">%s <small>(%d)</small></a>' % (esc(so), esc(TAG_PAGES[so]["name"]), len(TAG_PAGES[so]["eps"])) for so in related))
     out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=2) + '<script src="../../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -975,7 +1084,10 @@ def render_tags_index():
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Tags</span></nav>\n' % esc(site["title"]))
     out.append('<article><header class="eph"><p class="kicker">Browse</p><h1>Cases by tag</h1>'
                '<p class="hook">Every episode is tagged with the case or event it covers, the court, the place, the laws and the legal ideas in it. '
-               'Tags shared by several cases open a page listing them; the rest go straight to their episode.</p></header>\n')
+               'Tags shared by several cases open a page listing them; the rest go straight to their episode.</p>'
+               '<div class="tools"><label class="sr" for="tq">Find a tag</label>'
+               '<input id="tq" type="search" placeholder="Find a tag (e.g. Mumbai, death penalty, 26/11)" autocomplete="off"></div>'
+               '<p class="small" id="tempty" hidden>No tag matches. <a id="tsearch" href="../">Search the episodes instead</a>.</p></header>\n')
     for g in order:
         tl = sorted(groups.get(g, []), key=lambda tg: tg["name"].lower())
         if not tl:
@@ -987,9 +1099,9 @@ def render_tags_index():
             else:
                 x = tg["eps"][0]
                 chips.append('<a class="chip" href="../episodes/%s/">%s <small>EP%03d</small></a>' % (esc(x["slug"]), esc(tg["name"]), x["n"]))
-        out.append('<section class="sec" id="%s"><h2>%s</h2><p class="chips">%s</p></section>\n' % (esc(slug_words(g)), esc(g), "".join(chips)))
+        out.append('<section class="sec taggroup" id="%s"><h2>%s</h2><p class="chips">%s</p></section>\n' % (esc(slug_words(g)), esc(g), "".join(chips)))
     out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=1) + '<script src="../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1005,7 +1117,7 @@ def render_alias(x):
 def render_prov(p):
     label = prov_label(p)
     url = "%s/laws/%s/" % (BASE, p["slug"])
-    title = "%s: %s | %s" % (label, p["title"], site["title"])
+    title = "%s: %s | %s" % (label, short(p["title"], 60), site["title"])
     act_s = ACT_SHORT.get(p["code"], p["act"])
     if p["news"]:
         nw = ", ".join("%s of the %s" % (s, a) for a, s, _t, _u in p["news"])
@@ -1035,7 +1147,7 @@ def render_prov(p):
         out.append(section("changes", "What changed", "<ul>%s</ul>" % "".join("<li>%s</li>" % esc(c) for c in p["changes"])))
     out.append(section("episodes", "Cases on this site where it mattered (%d)" % n, ep_list(p["eps"], 2)))
     out.append('<p class="note">%s</p>\n</article></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=2) + '<script src="../../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1079,7 +1191,7 @@ def render_laws_index():
                 esc(search_norm(prov_label(p) + " " + p["title"])), link, esc(p["title"]), esc(cases)))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=1) + '<script src="../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1163,7 +1275,7 @@ def render_glossary():
                 ("Seen in " + eps) if eps else ""))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=1) + '<script src="../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1183,8 +1295,8 @@ def render_rulings():
                    '<button type="button" class="chip" data-th="%s">%s</button>' % (esc(k), esc(v)) for k, v in THEME_LABELS.items()))
     for x in eps:
         j = x.get("judgment") or {}
-        out.append('<details class="lawgroup rcase" data-th="%s"><summary><a href="../episodes/%s/">EP%03d: %s</a></summary><div class="rbody">' % (
-            esc(x.get("theme") or ""), esc(x["slug"]), x["n"], esc(label_with_case(x))))
+        out.append('<details class="lawgroup rcase" data-th="%s"><summary>EP%03d: %s</summary><div class="rbody">' % (
+            esc(x.get("theme") or ""), x["n"], esc(label_with_case(x))))
         if j.get("outcome"):
             out.append('<p><strong>Outcome:</strong> %s</p>' % esc(j["outcome"]))
         for q in (x.get("notableStatements") or []):
@@ -1202,9 +1314,9 @@ def render_rulings():
             if p.get("name") and p.get("inThisCase"):
                 out.append('<li data-s="%s"><span class="ls">%s</span><span class="lt">%s</span></li>' % (
                     esc(search_norm(p["name"] + " " + p["inThisCase"])), esc(p["name"]), esc(p["inThisCase"])))
-        out.append("</ul></div></details>\n")
+        out.append('</ul><p><a href="../episodes/%s/">Listen and read the full case notes →</a></p></div></details>\n' % esc(x["slug"]))
     out.append('<p class="note">%s</p></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=1) + '<script src="../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1247,7 +1359,7 @@ def render_casefiles(cf):
                            esc(THEME_LABELS.get(x.get("theme"), ""))))
         out.append("</ul></section>\n")
     out.append('<p class="note">%s Sources in each file are links to public judgments and official texts; check details against the original judgment before relying on them.</p></main>\n' % esc(site.get("disclaimer", "")))
-    out.append(footer() + '<script src="../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append(footer(depth=1) + '<script src="../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1279,7 +1391,7 @@ def render_season(num):
     out.append('<ul class="cards">%s</ul>' % "".join(card_html(r, "../../") for r in sorted(eps, key=lambda r: -r["n"])))
     if others:
         out.append('<p class="chips">%s</p>' % "".join('<a class="chip" href="../%d/">Season %d →</a>' % (n, n) for n in others))
-    out.append("</article>\n</main>\n" + footer() + '<script src="../../assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append("</article>\n</main>\n" + footer(depth=2) + '<script src="../../assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1322,7 +1434,8 @@ def hero_play(x):
     if not url:
         return ""
     return ('<p class="heroplay"><button type="button" class="cplay hero-play" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" '
-            'data-href="episodes/%s/"><span aria-hidden="true">&#9654;</span> Play latest episode</button></p>'
+            'data-href="episodes/%s/"><span aria-hidden="true">&#9654;</span> Play latest episode</button>'
+            '<button type="button" class="btn ghost" id="surprise" hidden>Surprise me</button></p>'
             % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), esc(x["slug"])))
 
 
@@ -1334,8 +1447,8 @@ def card_actions(x, root=""):
     play = ""
     if url:
         play = ('<button type="button" class="cplay" hidden data-src="%s" data-id="%s" data-n="%d" data-title="%s" data-href="%sepisodes/%s/" '
-                'aria-label="Play episode %d: %s"><span aria-hidden="true">&#9654;</span> Play%s</button>'
-                % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), root, esc(x["slug"]), x["n"], esc(x["title"]), (" · " + d) if d else ""))
+                '><span aria-hidden="true">&#9654;</span> <span class="pl">Play%s</span><span class="sr"> episode %d: %s</span></button>'
+                % (esc(url), esc(x["id"]), x["n"], esc(x["title"]), root, esc(x["slug"]), (" · " + d) if d else "", x["n"], esc(x["title"])))
     # Linked tags sit just above the actions on every card (home, topic, tag and season lists).
     return card_tags(x, root) + '<div class="cact">%s<a class="cnotes" href="%sepisodes/%s/">Case notes</a></div>' % (play, root, esc(x["slug"]))
 
@@ -1424,13 +1537,19 @@ def render_index():
     out.append("<body>\n" + header(0) + "<main id=\"main\">\n")
     out.append('<section class="hero"><div class="wrap herogrid"><div>'
                '<p class="kicker">Podcast · case notes · law finder</p><h1>%s</h1><p class="lead">%s</p>'
-               '%s<div class="btns">%s</div>'
+               '%s<div class="btns plats"><span class="small">Or listen on</span>%s</div>'
                '<ul class="stats"><li><strong>%d</strong> episodes</li><li><strong>%d</strong> topics</li><li><strong>%d</strong> provisions explained</li></ul>'
                '</div>'
                '<a class="latest" href="episodes/%s/">%s<span class="kicker">Latest · Season %d · Episode %d</span><strong>%s</strong>'
                '<span class="lo">%s</span><span class="go">Read the case notes →</span></a></div></section>\n'
-               % (esc(site["title"]), esc(site["tagline"]), hero_play(latest), platform_links(LINKS, primary=True), n, len(topics_all), len(prov),
+               % (esc(site["title"]), esc(site["tagline"]), hero_play(latest), platform_links({k: v for k, v in LINKS.items() if k != "rss"}), n, len(topics_all), len(prov),
                   esc(latest["slug"]), card_thumb(latest, True), latest["season"], latest["sep"], esc(latest["title"]), esc(short(latest["hook"], 200))))
+    out.append('<section class="wrap" id="resume" aria-label="Continue listening" hidden></section>\n')
+    by_id = {x["id"]: x for x in episodes}
+    famous = [by_id[i] for i in (site.get("famousCases") or []) if i in by_id and case_label(by_id[i])]
+    if famous:
+        out.append('<section class="wrap" id="famous"><h2>Start with a famous case</h2><p class="chips">%s<a class="chip" href="tags/#cases-and-events">All cases by name →</a></p></section>\n' % "".join(
+            '<a class="chip" href="episodes/%s/">%s</a>' % (esc(x["slug"]), esc(case_label(x))) for x in famous))
     out.append('<section class="wrap" id="episodes"><h2>Episodes</h2>'
                '<div class="tools"><label class="sr" for="q">Search episodes</label>'
                '<input id="q" type="search" placeholder="Search cases, laws, places (e.g. 26/11, Best Bakery, section 302, DNA)" autocomplete="off">'
@@ -1481,7 +1600,7 @@ def render_index():
                '<li><span>3</span><div><strong>Learn the law</strong>See the old provision next to what replaced it.</div></li></ol></section>\n')
     out.append('<section class="wrap" id="about"><h2>About</h2><p>%s</p>%s</section>\n</main>\n' % (esc(site["about"]), SPEED_TIP))
     out.append(footer())
-    out.append('<script src="assets/app.js" defer></script>\n</body>\n</html>\n')
+    out.append('<script src="assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     return "".join(out)
 
 
@@ -1592,24 +1711,31 @@ def main():
             fs = sorted(glob.glob("assets/og/%s-*.png" % x["id"]), key=os.path.getmtime)
             for f in fs[:-1]:
                 os.remove(f)
-    urls = [(BASE + "/", "1.0", None), (BASE + "/laws/", "0.7", None), (BASE + "/glossary/", "0.7", None), (BASE + "/key-rulings/", "0.7", None), (BASE + "/case-files/", "0.8", None)]
-    urls += [(ep_url(x), "0.8", (x.get("audio") or {}).get("date")) for x in episodes]
-    urls += [("%s/laws/%s/" % (BASE, s), "0.6", None) for s in PAGES]
-    urls += [("%s/topics/%s/" % (BASE, s), "0.6", None) for s in TOPICS]
-    urls += [(BASE + "/tags/", "0.7", None)] + [("%s/tags/%s/" % (BASE, s), "0.6", None) for s in TAG_PAGES]
-    urls += [(season_url(n), "0.7", None) for n in SEASON_EPS]
+    newest = last_date(episodes)
+    urls = [(BASE + "/", "1.0", newest)] + [("%s/%s/" % (BASE, d), pr, newest) for d, pr in (
+        ("laws", "0.7"), ("glossary", "0.7"), ("key-rulings", "0.7"), ("case-files", "0.8"), ("tags", "0.7"))]
+    urls += [(ep_url(x), "0.8", last_date([x])) for x in episodes]
+    urls += [("%s/%s/%s/" % (BASE, d, sl), "0.6", last_date(p["eps"])) for d, group in (("laws", PAGES), ("topics", TOPICS), ("tags", TAG_PAGES))
+             for sl, p in group.items()]
+    urls += [(season_url(n), "0.7", last_date(SEASON_EPS[n])) for n in SEASON_EPS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join("  <url><loc>%s</loc>%s<priority>%s</priority></url>\n" % (
               esc(u), ("<lastmod>%s</lastmod>" % d) if d else "", pr) for u, pr, d in urls) + "</urlset>\n")
+    # The same list as plain text: Search Console accepts it when it is slow to fetch the XML one.
+    write("sitemap.txt", "".join(u + "\n" for u, _pr, _d in urls))
     write("robots.txt", "User-agent: *\nAllow: /\n\n" + "".join(
         "User-agent: %s\nAllow: /\n\n" % b for b in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web",
         "anthropic-ai", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "cohere-ai", "Bingbot")) +
         "Sitemap: %s/sitemap.xml\n" % BASE)
     write("llms.txt", llms_text(False))
     write("llms-full.txt", llms_text(True))
-    write("404.html", head("Page not found | " + site["title"], "That page does not exist.", BASE + "/404.html", 0, noindex=True) +
-          "<body>\n" + header(0) + '<main id="main" class="wrap ep"><h1>Page not found</h1>'
-          '<p>That page does not exist. <a href="/">Go to all episodes</a>.</p></main>\n' + footer() + "</body>\n</html>\n")
+    # GitHub Pages serves this file at any missing address, however deep, so every link in it hangs off the site's base.
+    nf = head("Page not found | " + site["title"], "That page does not exist.", BASE + "/404.html", 0, noindex=True).replace(
+        "<head>\n", '<head>\n<base href="%s/">\n' % esc(BASE), 1)
+    write("404.html", nf + "<body>\n" + header(0).split("\n", 1)[1] + '<main id="main" class="wrap ep" style="padding-top:28px"><h1>Page not found</h1>'
+          '<p>That page has moved or never existed. Try one of these:</p>'
+          '<p class="chips"><a class="chip" href="./">All episodes</a><a class="chip" href="./#q">Search</a><a class="chip" href="tags/">Cases by tag</a>'
+          '<a class="chip" href="laws/">Law finder</a></p></main>\n' + footer() + '<script src="assets/app.js?v=' + ASSET_VER + '" defer></script>\n</body>\n</html>\n')
     write(".nojekyll", "")
     og_ok = sum(1 for x in episodes if glob.glob("assets/og/%s-*.png" % x["id"]))
     print("Built %d episode pages, %d law pages (+ law index), %d tag pages (+ tag index), share images for %d episodes." % (len(episodes), len(PAGES), len(TAG_PAGES), og_ok))

@@ -16,6 +16,10 @@
     var top = document.querySelector(".top"), btn = top && top.querySelector(".menubtn"), nav = document.getElementById("mainnav");
     if (!btn || !nav) return;
     btn.hidden = false; top.classList.add("has-menu");
+    /* mark the section the visitor is in */
+    Array.prototype.forEach.call(nav.querySelectorAll("a"), function (l) {
+      if (!l.hash && location.pathname.indexOf(l.pathname) === 0) l.setAttribute("aria-current", location.pathname === l.pathname ? "page" : "true");
+    });
     function set(open) { top.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
     btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
     nav.addEventListener("click", function (ev) { if (ev.target.closest("a")) set(false); });
@@ -51,6 +55,37 @@
       track("episode_feedback", { episode_id: id, episode_number: +box.getAttribute("data-n"), vote: next || "none", previous_vote: cur || "none", page: location.pathname });
     });
   })();
+
+  /* ---------- listening history, kept in this browser only: position, length, finished, last episode ---------- */
+  var RATES = [1, 1.25, 1.5, 1.75, 2, 0.85];
+  function savedRate() { var r = parseFloat(store("cc-rate")); return RATES.indexOf(r) > -1 ? r : 1.5; }   /* 1.5x until the visitor picks another speed */
+  function setRate(au, r) { au.defaultPlaybackRate = au.playbackRate = r; }
+  function nextRate(au) { var r = RATES[(RATES.indexOf(au.playbackRate) + 1) % RATES.length]; setRate(au, r); store("cc-rate", String(r)); return r; }
+  function minsLeft(id) {
+    var p = parseFloat(store("cc-pos-" + id)), d = parseFloat(store("cc-dur-" + id));
+    return p > 30 && d > p + 10 ? Math.max(1, Math.round((d - p) / 60)) : 0;
+  }
+  /* Watches one <audio>: resumes, saves progress, and fills the phone lock screen. ep = {id, n, title, href} */
+  function remember(au, getEp) {
+    var last = 0;
+    function save() { var e = getEp(); if (!e || !au.duration || au.ended) return; store("cc-pos-" + e.id, String(au.currentTime)); store("cc-dur-" + e.id, String(au.duration)); }
+    au.addEventListener("timeupdate", function () { var now = Date.now(); if (now - last > 4000) { last = now; save(); } });
+    au.addEventListener("pause", save);
+    window.addEventListener("pagehide", save);
+    au.addEventListener("play", function () {
+      var e = getEp(); if (!e) return;
+      store("cc-last", JSON.stringify(e));
+      if ("mediaSession" in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: e.title, artist: "Courtroom Chronicles", album: "EP" + ("00" + e.n).slice(-3) });
+        try {
+          navigator.mediaSession.setActionHandler("seekbackward", function () { au.currentTime = Math.max(0, au.currentTime - 15); });
+          navigator.mediaSession.setActionHandler("seekforward", function () { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30); });
+        } catch (x) {}
+      }
+    });
+    au.addEventListener("ended", function () { var e = getEp(); if (!e) return; store("cc-pos-" + e.id, null); store("cc-done-" + e.id, "1"); store("cc-last", null); track("episode_finished", { episode_id: e.id, page: location.pathname }); });
+    return save;
+  }
 
   var searchTimer;
   var qEl = document.getElementById("q");
@@ -121,6 +156,30 @@
     apply();
   }
 
+  /* ---------- search link in the menu: put the cursor in the search box ---------- */
+  function focusSearch() { var b = document.getElementById("q"); if (b && location.hash === "#q") b.focus(); }
+  window.addEventListener("hashchange", focusSearch); focusSearch();
+
+  /* ---------- tags page: find a tag ---------- */
+  var tq = document.getElementById("tq");
+  if (tq) {
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".taggroup"));
+    tq.addEventListener("input", function () {
+      var terms = qnorm(tq.value).split(" ").filter(Boolean), any = false;
+      groups.forEach(function (g) {
+        var hit = false;
+        Array.prototype.forEach.call(g.querySelectorAll(".chip"), function (c) {
+          var s = c.getAttribute("data-k"); if (!s) { s = norm(c.textContent) + " " + qnorm(c.textContent); c.setAttribute("data-k", s); }
+          var ok = terms.every(function (t) { return s.indexOf(t) > -1; });
+          c.hidden = !ok; if (ok) hit = true;
+        });
+        g.hidden = !hit; if (hit) any = true;
+      });
+      document.getElementById("tempty").hidden = any;
+      document.getElementById("tsearch").href = "../?q=" + encodeURIComponent(tq.value.trim());
+    });
+  }
+
   /* ---------- law finder / glossary / rulings filter ---------- */
   var lq = document.getElementById("lq");
   if (lq) {
@@ -158,62 +217,106 @@
     sh.addEventListener("click", function () { navigator.share({ title: sh.getAttribute("data-share"), url: sh.getAttribute("data-url") }).catch(function () {}); });
   }
 
-  /* ---------- home page: play from a card in a bottom mini player ---------- */
-  (function () {
-    var btns = document.querySelectorAll(".cplay");
-    if (!btns.length) return;
-    var bar = null, au = null, cur = null, last = 0, rates = [1, 1.25, 1.5, 1.75, 2, 0.85], ri = 2;   /* start at 1.5x */
+  /* ---------- the bar at the bottom: controls any <audio> ---------- */
+  function makeBar(au, onClose) {
     function fmt(t) { t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+    var bar = document.createElement("div"); bar.className = "mp"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Audio player"); bar.hidden = true;
+    bar.innerHTML = '<div class="mpt"><strong></strong><span class="mps"></span></div>' +
+      '<button type="button" class="mpb" aria-label="Back 15 seconds">-15</button>' +
+      '<button type="button" class="mpp" aria-label="Play">&#9654;</button>' +
+      '<button type="button" class="mpf" aria-label="Forward 30 seconds">+30</button>' +
+      '<input type="range" class="mpr" min="0" max="100" value="0" step="0.5" aria-label="Seek">' +
+      '<button type="button" class="mpv" aria-label="Playback speed"></button>' +
+      '<button type="button" class="mpx" aria-label="Close player">&#10005;</button>';
+    document.body.appendChild(bar);
+    var q = function (c) { return bar.querySelector(c); }, pp = q(".mpp"), rg = q(".mpr"), st = q(".mps"), sp = q(".mpv");
+    function paint() { pp.innerHTML = au.paused ? "&#9654;" : "&#10074;&#10074;"; pp.setAttribute("aria-label", au.paused ? "Play" : "Pause"); }
+    function rate() { sp.textContent = au.playbackRate + "\u00d7"; sp.setAttribute("aria-label", "Playback speed " + au.playbackRate); }
+    pp.addEventListener("click", function () { if (au.paused) au.play(); else au.pause(); });
+    q(".mpb").addEventListener("click", function () { au.currentTime = Math.max(0, au.currentTime - 15); });
+    q(".mpf").addEventListener("click", function () { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30); });
+    sp.addEventListener("click", function () { nextRate(au); });
+    rg.addEventListener("input", function () { if (au.duration) au.currentTime = au.duration * rg.value / 100; });
+    q(".mpx").addEventListener("click", function () { au.pause(); show(false); if (onClose) onClose(); });
+    au.addEventListener("play", paint); au.addEventListener("pause", paint); au.addEventListener("ratechange", rate);
+    au.addEventListener("timeupdate", function () { if (au.duration && !au.ended) { rg.value = String(au.currentTime / au.duration * 100); st.textContent = fmt(au.currentTime) + " / " + fmt(au.duration); } });
+    function show(on) { bar.hidden = !on; document.body.classList.toggle("has-mp", on); }
+    rate(); paint();
+    return { show: show, title: function (t) { q(".mpt strong").textContent = t; st.textContent = ""; }, status: st };
+  }
+  function epName(n, t) { return "EP" + ("00" + n).slice(-3) + ": " + t; }
+
+  /* ---------- lists: play from a card ---------- */
+  (function () {
+    var btns = Array.prototype.slice.call(document.querySelectorAll(".cplay"));
+    if (!btns.length) return;
+    var bar = null, au = null, cur = null, save = null;
+    function label(b) {
+      var l = b.querySelector(".pl"); if (!l) return;
+      if (!l.getAttribute("data-t")) l.setAttribute("data-t", l.textContent);
+      var id = b.getAttribute("data-id"), m = minsLeft(id), c = b.closest(".card");
+      l.textContent = m ? "Resume \u00b7 " + m + " min left" : l.getAttribute("data-t");
+      if (c) c.classList.toggle("done", !m && store("cc-done-" + id) === "1");
+    }
     function build() {
-      bar = document.createElement("div"); bar.className = "mp"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Audio player"); bar.hidden = true;
-      bar.innerHTML = '<div class="mpt"><strong></strong><span class="mps"></span></div>' +
-        '<button type="button" class="mpb" aria-label="Back 15 seconds">-15</button>' +
-        '<button type="button" class="mpp" aria-label="Play">&#9654;</button>' +
-        '<button type="button" class="mpf" aria-label="Forward 30 seconds">+30</button>' +
-        '<input type="range" class="mpr" min="0" max="100" value="0" step="1" aria-label="Seek">' +
-        '<button type="button" class="mpv" aria-label="Playback speed">1.5\u00d7</button>' +
-        '<button type="button" class="mpx" aria-label="Close player">&#10005;</button>';
-      au = document.createElement("audio"); au.preload = "none"; bar.appendChild(au);
-      document.body.appendChild(bar);
-      var pp = bar.querySelector(".mpp"), rg = bar.querySelector(".mpr"), st = bar.querySelector(".mps");
-      function paint() { pp.innerHTML = au.paused ? "&#9654;" : "&#10074;&#10074;"; pp.setAttribute("aria-label", au.paused ? "Play" : "Pause"); }
-      pp.addEventListener("click", function () { if (au.paused) au.play(); else au.pause(); });
-      bar.querySelector(".mpb").addEventListener("click", function () { au.currentTime = Math.max(0, au.currentTime - 15); });
-      bar.querySelector(".mpf").addEventListener("click", function () { au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30); });
-      bar.querySelector(".mpv").addEventListener("click", function () { ri = (ri + 1) % rates.length; au.defaultPlaybackRate = au.playbackRate = rates[ri]; this.textContent = rates[ri] + "\u00d7"; });
-      rg.addEventListener("input", function () { if (au.duration) au.currentTime = au.duration * rg.value / 100; });
-      bar.querySelector(".mpx").addEventListener("click", function () {
-        if (cur) store("cc-pos-" + cur.id, String(au.currentTime));
-        au.pause(); bar.hidden = true; document.body.classList.remove("has-mp");
-      });
-      au.addEventListener("play", paint); au.addEventListener("pause", paint);
-      au.addEventListener("timeupdate", function () {
-        if (au.duration) { rg.value = String(au.currentTime / au.duration * 100); st.textContent = fmt(au.currentTime) + " / " + fmt(au.duration); }
-        var now = Date.now(); if (cur && now - last > 4000) { last = now; store("cc-pos-" + cur.id, String(au.currentTime)); }
-      });
-      au.addEventListener("ended", function () { if (cur) store("cc-pos-" + cur.id, null); paint(); });
+      au = document.createElement("audio"); au.preload = "none"; setRate(au, savedRate()); document.body.appendChild(au);
+      save = remember(au, function () { return cur; });
+      bar = makeBar(au, function () { btns.forEach(label); });
+      /* resume where this browser stopped; one listener, so switching cards quickly cannot mix up two episodes */
+      au.addEventListener("loadedmetadata", function () { var p = cur ? parseFloat(store("cc-pos-" + cur.id)) : 0; if (p > 5 && p < au.duration - 10) au.currentTime = p; });
       /* if the file cannot load, send the visitor to the episode page, which has the Spotify and Apple fallbacks */
       au.addEventListener("error", function () { if (cur && cur.href) location.href = cur.href; });
+      au.addEventListener("ended", function () {
+        btns.forEach(label);
+        /* offer the next card on show; never start it uninvited */
+        var vis = btns.filter(function (b) { var c = b.closest(".card"); return c && !c.hidden && store("cc-done-" + b.getAttribute("data-id")) !== "1"; }), at = -1, all = btns.filter(function (b) { return b.closest(".card"); });
+        all.forEach(function (b, i) { if (b.getAttribute("data-id") === cur.id) at = i; });
+        var nx = vis.filter(function (b) { return all.indexOf(b) > at; })[0] || vis[0];
+        if (!nx) return;
+        bar.status.innerHTML = ""; var a = document.createElement("a"); a.href = nx.getAttribute("data-href"); a.textContent = "Up next: " + epName(nx.getAttribute("data-n"), nx.getAttribute("data-title"));
+        a.addEventListener("click", function (ev) { ev.preventDefault(); start(nx); track("up_next_click", { episode_id: nx.getAttribute("data-id") }); });
+        bar.status.appendChild(a);
+      });
     }
     function start(b) {
       if (!bar) build();
       var id = b.getAttribute("data-id");
       if (cur && cur.id === id && !au.paused) { au.pause(); return; }
       if (!cur || cur.id !== id) {
-        if (cur) store("cc-pos-" + cur.id, String(au.currentTime));
-        cur = { id: id, href: b.getAttribute("data-href") };
-        au.src = b.getAttribute("data-src");
-        au.defaultPlaybackRate = au.playbackRate = rates[ri];
-        var saved = parseFloat(store("cc-pos-" + id));
-        if (saved > 5) au.addEventListener("loadedmetadata", function once() { au.removeEventListener("loadedmetadata", once); if (saved < au.duration - 10) au.currentTime = saved; });
-        bar.querySelector(".mpt strong").textContent = "EP" + ("00" + b.getAttribute("data-n")).slice(-3) + ": " + b.getAttribute("data-title");
-        bar.querySelector(".mps").textContent = "";
-        track("play_click", { episode_id: id, episode_number: +b.getAttribute("data-n"), page: location.pathname });
+        if (cur) save();
+        cur = null; au.pause();
+        cur = { id: id, n: b.getAttribute("data-n"), title: b.getAttribute("data-title"), href: new URL(b.getAttribute("data-href"), location.href).pathname };
+        au.src = b.getAttribute("data-src"); setRate(au, savedRate());
+        bar.title(epName(cur.n, cur.title));
+        track("play_click", { episode_id: id, episode_number: +cur.n, page: location.pathname });
       }
-      bar.hidden = false; document.body.classList.add("has-mp");
+      bar.show(true);
       var pr = au.play(); if (pr && pr.catch) pr.catch(function () { /* autoplay blocked or load failed: the error handler covers load failures */ });
     }
-    Array.prototype.forEach.call(btns, function (b) { b.hidden = false; b.addEventListener("click", function () { start(b); }); });
+    btns.forEach(function (b) { b.hidden = false; label(b); b.addEventListener("click", function () { start(b); }); });
+
+    /* home page: carry on with the last episode */
+    var box = document.getElementById("resume"), last = null;
+    try { last = JSON.parse(store("cc-last") || "null"); } catch (e) {}
+    var lb = last && btns.filter(function (b) { return b.getAttribute("data-id") === last.id && b.closest(".card"); })[0], left = lb ? minsLeft(last.id) : 0;
+    if (box && left) {
+      box.innerHTML = '<div class="resume"><div><p class="small">Continue listening \u00b7 ' + left + ' min left</p><strong><a></a></strong></div><button type="button" class="cplay"><span aria-hidden="true">&#9654;</span> Resume</button></div>';
+      var ra = box.querySelector("a"); ra.href = lb.getAttribute("data-href"); ra.textContent = epName(lb.getAttribute("data-n"), lb.getAttribute("data-title"));
+      box.querySelector("button").addEventListener("click", function () { start(lb); box.hidden = true; track("resume_click", { episode_id: last.id }); });
+      box.hidden = false;
+    }
+    /* "Surprise me": a random case this browser has not finished */
+    var su = document.getElementById("surprise");
+    if (su) {
+      su.hidden = false;
+      su.addEventListener("click", function () {
+        var pool = btns.filter(function (b) { return b.closest(".card"); }), fresh = pool.filter(function (b) { return store("cc-done-" + b.getAttribute("data-id")) !== "1"; });
+        pool = fresh.length ? fresh : pool;
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        track("surprise_click", { episode_id: pick.getAttribute("data-id") });
+        location.href = pick.getAttribute("data-href");
+      });
+    }
   })();
 
   /* ---------- episode page: player ---------- */
@@ -267,17 +370,33 @@
   }
 
   function ready() {
-    audio.hidden = false;
-    var rates = [1, 1.25, 1.5, 1.75, 2, 0.85], i = 2;   /* start at 1.5x */
-    audio.defaultPlaybackRate = audio.playbackRate = rates[i];
+    var ep = { id: p.getAttribute("data-id"), n: p.getAttribute("data-num"), title: p.getAttribute("data-name"), href: location.pathname };
+    audio.hidden = false; setRate(audio, savedRate());
     speed.hidden = false;
-    speed.addEventListener("click", function () { i = (i + 1) % rates.length; audio.defaultPlaybackRate = audio.playbackRate = rates[i]; speed.textContent = rates[i] + "×"; });
-    var saved = parseFloat(store(key));
-    audio.addEventListener("loadedmetadata", function () { if (saved > 5 && saved < audio.duration - 10) { audio.currentTime = saved; stat.textContent = "Resumed where you left off."; } });
-    var last = 0;
-    audio.addEventListener("timeupdate", function () { var now = Date.now(); if (now - last > 4000) { last = now; store(key, String(audio.currentTime)); } });
-    audio.addEventListener("ended", function () { store(key, null); });
-    audio.addEventListener("error", function () { showEmbed("This audio file could not be loaded here. Play it on Spotify below."); });
+    function rate() { speed.textContent = audio.playbackRate + "\u00d7"; speed.setAttribute("aria-label", "Playback speed " + audio.playbackRate); }
+    rate(); audio.addEventListener("ratechange", rate);
+    speed.addEventListener("click", function () { nextRate(audio); });
+    var m = minsLeft(ep.id); if (m) stat.textContent = "Press play to carry on, " + m + " min left.";
+    audio.addEventListener("loadedmetadata", function () { var s = parseFloat(store(key)); if (s > 5 && s < audio.duration - 10) { audio.currentTime = s; stat.textContent = "Resumed where you left off."; } });
+    remember(audio, function () { return ep; });
+    audio.addEventListener("play", function () { track("play_click", { episode_id: ep.id, episode_number: +ep.n, page: location.pathname }); }, { once: true });
+    audio.addEventListener("error", function () { if (bar) bar.show(false); showEmbed("This audio file could not be loaded here. Play it on Spotify below."); });
+    /* reading on while listening: the controls follow in a bar at the bottom once the player is off the screen */
+    var bar = null, off = false, closed = false;
+    function sync() {
+      var on = off && !closed && audio.currentTime > 0 && !audio.ended;
+      if (on && !bar) { bar = makeBar(audio, function () { closed = true; }); bar.title(epName(ep.n, ep.title)); }
+      if (bar) bar.show(on);
+    }
+    audio.addEventListener("play", function () { closed = false; sync(); });
+    audio.addEventListener("ended", function () {
+      sync(); stat.textContent = "";
+      var h = p.getAttribute("data-next"); if (!h || p.querySelector(".upnext")) return;
+      var d = document.createElement("p"), l = document.createElement("a"); d.className = "upnext"; d.textContent = "Up next: ";
+      l.href = h; l.textContent = p.getAttribute("data-nexttitle"); d.appendChild(l); p.querySelector(".pbar").after(d);
+      l.addEventListener("click", function () { track("up_next_click", { from: ep.id }); });
+    });
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { off = !es[es.length - 1].isIntersecting; sync(); }).observe(audio);
   }
 
   if (audio.getAttribute("src")) { ready(); return; }

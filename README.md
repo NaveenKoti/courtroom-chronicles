@@ -29,3 +29,13 @@ Long statute links can be written as short names in the JSON (`"url": "@IPC"`); 
   carry its own `"tags": [...]` list; both are merged. Tags shared by two or more live episodes get a page at
   `/tags/<name>/`, listed on `/tags/`, in the sitemap and in llms.txt; the rest show as labels on the episode page.
   The `groups` block in the same file only orders the `/tags/` page. The build prints any live episode with no tags.
+
+## Frontend notes (Dec 2026 audit)
+
+- The menu lives in `NAV` at `header()` in `build.py`. Links marked `False` show only in the phone/tablet menu and the footer, so the
+  desktop bar stays on one line. Below 900px everything folds behind the Menu button.
+- An episode's case or event tag (always the first tag) leads its page title and description, for example
+  "26/11 Mumbai attacks explained: ...". Turn it off with `"caseTagInTitles": false` in `site.json`.
+- `"famousCases"` in `site.json` lists the episodes under "Start with a famous case" on the home page. Edit the list freely.
+- Listening history (position, finished episodes, chosen speed) is kept in the visitor's own browser only.
+- `sitemap.txt` is a plain-text copy of `sitemap.xml` for Search Console.
