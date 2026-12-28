@@ -1083,7 +1083,7 @@ def render_tags_index():
     out.append("<body>\n" + header(1) + '<main id="main" class="wrap ep">\n')
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Tags</span></nav>\n' % esc(site["title"]))
     out.append('<article><header class="eph"><p class="kicker">Browse</p><h1>Cases by tag</h1>'
-               '<p class="hook">Every episode is tagged with the case or event it covers, the court, the place, the laws and the legal ideas in it. '
+               '<p class="lead">Every episode is tagged with the case or event it covers, the court, the place, the laws and the legal ideas in it. '
                'Tags shared by several cases open a page listing them; the rest go straight to their episode.</p>'
                '<div class="tools"><label class="sr" for="tq">Find a tag</label>'
                '<input id="tq" type="search" placeholder="Find a tag (e.g. Mumbai, death penalty, 26/11)" autocomplete="off"></div>'
@@ -1338,8 +1338,8 @@ def render_casefiles(cf):
         for p in packs:
             pk = p["pack"]
             eps = ", ".join("EP%03d" % x["n"] for x in sorted(p["cases"], key=lambda r: r["n"]))
-            out.append('<li class="card"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
-                       '<p class="meta">Not on sale yet. <a href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
+            out.append('<li class="card pack"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
+                       '<p class="meta">Not on sale yet. <a class="want" href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
                            esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(FEEDBACK_URL)))
         out.append("</ul></section>\n")
     sample = max(episodes, key=lambda r: (bool(r.get("judgment", {}).get("points")), len(r.get("timeline") or []) + len(r.get("principles") or []), -r["n"]), default=None)
