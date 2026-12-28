@@ -218,6 +218,20 @@ _ga = str((site.get("analytics") or {}).get("gaMeasurementId", "")).strip()
 GA_ID = _ga if re.match(r"^G-[A-Z0-9]{6,14}$", _ga) else ""
 _fb = str(site.get("feedbackFormUrl", "")).strip()
 FEEDBACK_URL = _fb if re.match(r"^https://(docs\.google\.com/forms/|forms\.gle/)[^\s\"'<>]+$", _fb) else ""
+# Study pack requests: a separate Google Form. packField is the form's entry id, so "I want this" opens with the pack chosen.
+_pr = site.get("packRequest") or {}
+_pu = str(_pr.get("formUrl", "")).strip()
+PACK_FORM = _pu if re.match(r"^https://docs\.google\.com/forms/[^\s\"'<>?]+/viewform$", _pu) else ""
+PACK_FIELD = str(_pr.get("packField", "")).strip()
+
+
+def want_url(title=""):
+    if not PACK_FORM:
+        return FEEDBACK_URL
+    if title and re.match(r"^entry\.\d+$", PACK_FIELD):
+        return "%s?usp=pp_url&%s=%s" % (PACK_FORM, PACK_FIELD, quote(title, safe=""))
+    return PACK_FORM
+
 
 
 def ep_url(x):
@@ -636,7 +650,7 @@ def footer(extra_disclaimer="", depth=0):
 %s</footer>
 """ % ("".join('<a href="%s%s">%s</a>' % (root, esc(p), esc(l)) for p, l, _b in NAV),
        platform_links(LINKS, plain=True) + more, esc(extra_disclaimer or site.get("disclaimer", "")), date.today().year, esc(site["title"]),
-       " This site uses Google Analytics to count visits; it does not collect your name or email." if GA_ID else "", fab)
+       " This site uses Google Analytics to count visits; it does not collect your name or email. If you choose to send us a form, your answers are stored in Google Forms." if GA_ID else "", fab)
 
 
 PLATFORMS = [("spotify", "Spotify"), ("apple", "Apple Podcasts"), ("youtube", "YouTube"), ("rss", "RSS")]
@@ -1330,7 +1344,7 @@ def render_casefiles(cf):
     out.append('<nav class="crumbs" aria-label="Breadcrumb"><a href="../">%s</a> › <span>Case files</span></nav>\n' % esc(site["title"]))
     out.append('<h1>Case files and study packs</h1><p class="lead">Each case file sets out the facts, timeline, what the court decided, the principles in plain English, '
                'old and new law, and sources. Study packs group cases for revision. Both update on their own when a new episode is published. '
-               'Downloads are not on sale yet. <a href="%s" target="_blank" rel="noopener">Tell us you want them</a> and we will let you know.</p>\n' % esc(FEEDBACK_URL))
+               'Downloads are not on sale yet. <a class="want" data-pack="any" href="%s" target="_blank" rel="noopener">Tell us you want them</a> and we will let you know.</p>\n' % esc(want_url()))
     if not cases:
         out.append("<p>Case files are being prepared.</p>")
     if packs:
@@ -1339,8 +1353,8 @@ def render_casefiles(cf):
             pk = p["pack"]
             eps = ", ".join("EP%03d" % x["n"] for x in sorted(p["cases"], key=lambda r: r["n"]))
             out.append('<li class="card pack"><h3>%s</h3><p>%s</p><p class="meta">%d cases: %s</p>'
-                       '<p class="meta">Not on sale yet. <a class="want" href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
-                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(FEEDBACK_URL)))
+                       '<p class="meta">Not on sale yet. <a class="want" data-pack="%s" href="%s" target="_blank" rel="noopener">I want this</a></p></li>' % (
+                           esc(pk["title"]), esc(pk.get("blurb", "")), len(p["cases"]), esc(eps), esc(pk.get("slug", "")), esc(want_url(pk["title"]))))
         out.append("</ul></section>\n")
     sample = max(episodes, key=lambda r: (bool(r.get("judgment", {}).get("points")), len(r.get("timeline") or []) + len(r.get("principles") or []), -r["n"]), default=None)
     if sample:

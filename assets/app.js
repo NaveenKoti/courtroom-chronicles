@@ -31,6 +31,7 @@
   document.addEventListener("click", function (ev) {
     var a = ev.target.closest && ev.target.closest("a[href]");
     if (!a) return;
+    if (a.classList.contains("want")) { track("pack_interest", { pack: a.getAttribute("data-pack") || "any" }); return; }
     if (a.id === "feedback") { track("feedback_click", { page: location.pathname }); return; }
     var h = a.getAttribute("href") || "", map = [["spotify.com", "spotify"], ["apple.com", "apple"], ["youtube.com", "youtube"], ["anchor.fm", "rss"]];
     for (var i = 0; i < map.length; i++) if (h.indexOf(map[i][0]) > -1) { track("listen_click", { platform: map[i][1], page: location.pathname }); break; }
