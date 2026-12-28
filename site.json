@@ -55,8 +55,8 @@
     "note": "Paste your tip jar link (Razorpay Payment Page, UPI page, etc). The footer shows 'Support the show' once this is filled."
   },
   "packRequest": {
-    "formUrl": "",
-    "packField": "",
+    "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLScJtA6KfyxyKO_NJW8MqxdpJNULiI_At0zmllkZDgKpBJFGwg/viewform",
+    "packField": "entry.708250443",
     "note": "Paste the two values printed by setup() in pipeline/pack-requests.gs. Until then the pack links open the feedback form."
   },
   "caseFiles": {
