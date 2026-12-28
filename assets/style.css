@@ -460,3 +460,13 @@ picture{display:block}
 @media (max-width:640px){.card.pack{display:flex}}
 .card.pack p:first-of-type{-webkit-line-clamp:none}
 .card a.want{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* phones: glossary letters and law finder Acts fold; episode cards drop the small tags (they are on the episode page) */
+.gtoggle{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gtoggle::after{content:"\25BE";color:var(--muted);font-size:1.1rem;flex:none}
+.gtoggle .gcount{margin-left:auto;font:400 .88rem var(--font);color:var(--muted);white-space:nowrap}
+.shut .gtoggle::after{content:"\25B8"}
+.lawgroup.shut .lawlist{display:none}
+.lawgroup:has(.gtoggle){margin:0;border-bottom:1px solid var(--line)}
+.lawgroup:has(.gtoggle) h2{margin:0;font-size:1.25rem}
+@media (max-width:640px){.card .ctags,.acttabs{display:none}}

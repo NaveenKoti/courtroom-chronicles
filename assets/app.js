@@ -194,12 +194,36 @@
         var themeOk = !rth || g.getAttribute("data-th") === rth;
         var hit = !!g.querySelector("li:not([hidden])");
         g.hidden = !(themeOk && (hit || (!terms.length && !g.querySelector("li"))));
+        if (g.setOpen) g.setOpen(!!terms.length && hit);   /* phones: closed letters and Acts open while filtering */
         if (g.classList.contains("rcase") && terms.length) g.open = hit;   /* open matching cases while filtering */
       });
       var any = document.querySelector(".lawlist li:not([hidden])");
       if (em) em.hidden = !!any || (!terms.length && !rth);
       if (clr) clr.hidden = !terms.length;
       rthemes.forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-th") === rth); });
+    }
+    /* Phones: glossary letters and law finder Acts start closed and open on tap. Without JavaScript they stay open. */
+    if (window.matchMedia && window.matchMedia("(max-width:640px)").matches) {
+      document.querySelectorAll("section.lawgroup[id]").forEach(function (g) {
+        var h = g.querySelector("h2"), list = g.querySelector(".lawlist");
+        if (!h || !list) return;
+        var b = document.createElement("button"), n = document.createElement("span"), count = list.children.length;
+        b.type = "button"; b.className = "gtoggle"; b.textContent = h.textContent;
+        n.className = "gcount"; n.textContent = count + (g.id.indexOf("g-") === 0 ? (count === 1 ? " term" : " terms") : (count === 1 ? " provision" : " provisions"));
+        b.appendChild(n); h.textContent = ""; h.appendChild(b);
+        list.id = list.id || g.id + "-list"; b.setAttribute("aria-controls", list.id);
+        g.setOpen = function (o) { g.classList.toggle("shut", !o); b.setAttribute("aria-expanded", o ? "true" : "false"); };
+        b.addEventListener("click", function () { g.setOpen(g.classList.contains("shut")); });
+        g.setOpen(false);
+      });
+      var openHash = function () {
+        var t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        var g = t && t.closest(".lawgroup");
+        if (g && g.setOpen) { g.setOpen(true); g.scrollIntoView(); }
+      };
+      window.addEventListener("hashchange", openHash);
+      document.querySelectorAll(".azbar a,.acttabs a").forEach(function (a) { a.addEventListener("click", function () { setTimeout(openHash, 0); }); });
+      openHash();
     }
     lq.addEventListener("input", applyLaw);
     rthemes.forEach(function (c) { c.addEventListener("click", function () { rth = c.getAttribute("data-th"); applyLaw(); }); });

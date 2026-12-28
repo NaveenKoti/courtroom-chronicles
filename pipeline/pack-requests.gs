@@ -6,7 +6,7 @@
  *   2. Every request is saved as a row here. You get an email, and the person gets a short acknowledgement.
  *   3. When a pack is ready, select the row(s) and use  Study packs > Send pack to selected rows.
  *
- * Install: new Google Sheet > Extensions > Apps Script > paste this file > Save > run setup > allow access.
+ * Install: new Google Sheet > Extensions > Apps Script > paste this file > Save > choose setup in the function list > Run > allow access.
  * Emails go out from the Google account that runs setup(), so use an account whose address you are happy to show.
  */
 
@@ -34,13 +34,6 @@ var OK_TEXT = 'You may email me about this study pack';
 var COL_STATUS = 'Status';
 var COL_SENT = 'Sent on';
 
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Study packs')
-    .addItem('Send pack to selected rows', 'sendSelected')
-    .addItem('Show website settings', 'showSettings')
-    .addToUi();
-}
-
 function setup() {
   var props = PropertiesService.getDocumentProperties();
   if (props.getProperty('FORM_ID')) throw new Error('Already set up. Use Study packs > Show website settings.');
@@ -63,6 +56,13 @@ function setup() {
   props.setProperty('FORM_ID', form.getId());
   ScriptApp.newTrigger('onRequest').forSpreadsheet(ss).onFormSubmit().create();
   Logger.log(settingsText_());
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Study packs')
+    .addItem('Send pack to selected rows', 'sendSelected')
+    .addItem('Show website settings', 'showSettings')
+    .addToUi();
 }
 
 /** The two values for "packRequest" in site.json. */

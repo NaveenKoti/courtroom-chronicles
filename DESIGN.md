@@ -118,7 +118,7 @@ Don't
 
 | Width | Behaviour |
 |---|---|
-| 640px and below | One column, compact cards, filter chips scroll sideways, long sections closed |
+| 640px and below | One column, compact cards, filter chips scroll sideways, long sections, glossary letters and Acts closed, no tags on cards |
 | 641 to 899px | Menu button, cards fill the available width |
 | 900px and above | Full navigation |
 | 1260px and above | Floating feedback button appears |
