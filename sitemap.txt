@@ -75,6 +75,7 @@ https://naveenkoti.github.io/courtroom-chronicles/episodes/ep068-the-two-lakh-ca
 https://naveenkoti.github.io/courtroom-chronicles/episodes/ep069-only-after-the-father-how-a-rejected-bond-form-secured/
 https://naveenkoti.github.io/courtroom-chronicles/episodes/ep070-pay-from-officer-salaries-when-a-state-housing-board/
 https://naveenkoti.github.io/courtroom-chronicles/episodes/ep071-shadowed-truth-when-prison-officials-tried-to-stop-a/
+https://naveenkoti.github.io/courtroom-chronicles/episodes/ep072-no-one-above-the-ballot-when-parliament-tried-to-put-a/
 https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-302/
 https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-27/
 https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-3/
@@ -155,6 +156,7 @@ https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/
 https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/
 https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/
 https://naveenkoti.github.io/courtroom-chronicles/topics/public-accountability/
+https://naveenkoti.github.io/courtroom-chronicles/topics/election-law/
 https://naveenkoti.github.io/courtroom-chronicles/tags/bengaluru/
 https://naveenkoti.github.io/courtroom-chronicles/tags/karnataka/
 https://naveenkoti.github.io/courtroom-chronicles/tags/circumstantial-evidence/
@@ -213,13 +215,17 @@ https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/
 https://naveenkoti.github.io/courtroom-chronicles/tags/pre-independence-cases/
 https://naveenkoti.github.io/courtroom-chronicles/tags/patents-act/
 https://naveenkoti.github.io/courtroom-chronicles/tags/access-to-medicines/
+https://naveenkoti.github.io/courtroom-chronicles/tags/indira-gandhi-election-case/
 https://naveenkoti.github.io/courtroom-chronicles/tags/constitution-bench/
+https://naveenkoti.github.io/courtroom-chronicles/tags/election-disputes/
+https://naveenkoti.github.io/courtroom-chronicles/tags/representation-of-the-people-act/
 https://naveenkoti.github.io/courtroom-chronicles/tags/basic-structure-doctrine/
 https://naveenkoti.github.io/courtroom-chronicles/tags/constitutional-amendments/
 https://naveenkoti.github.io/courtroom-chronicles/tags/oleum-gas-leak-case/
 https://naveenkoti.github.io/courtroom-chronicles/tags/gas-leak-disasters/
 https://naveenkoti.github.io/courtroom-chronicles/tags/absolute-liability/
 https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/
+https://naveenkoti.github.io/courtroom-chronicles/tags/1975-emergency/
 https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/
 https://naveenkoti.github.io/courtroom-chronicles/tags/arrest-and-detention/
 https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/
