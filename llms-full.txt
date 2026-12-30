@@ -275,7 +275,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
   - Topics: Constitutional law, Criminal procedure, Fundamental rights, Criminal law
   - Tags: D.K. Basu case, Custodial violence, Police accountability, Arrest and detention, Compensation from the State, Sovereign immunity, Letter petitions
 
-## Season 2 (11 episodes so far)
+## Season 2 (12 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -324,6 +324,10 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
   - Outcome: Consolidated criminal appeals allowed; convictions and sentences imposed by the Special Magistrate, Sessions Judge, and Nagpur High Court set aside, and both appellants acquitted on every charge.
   - Topics: Criminal law, Criminal procedure, Evidence, Forgery
   - Tags: Madhya Pradesh, Circumstantial evidence, Accomplice evidence, Burden of proof, Fraud and forgery, Conviction overturned, Flawed investigations
+- [EP075: No Budget for Toilets: When Citizens Dragged Their Own Municipality Into Criminal Court — Ratlam Municipality case](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep075-no-budget-for-toilets-when-citizens-dragged-their-own/): After eight years of open sewage and chemical waste, residents dragged their own town council into a criminal court—and the council's main defence was that it was broke.
+  - Outcome: Special leave petition dismissed subject to practical engineering modifications; the magistrate's public-nuisance order was affirmed, a workable drainage scheme costing around six lakh rupees was approved on a strict timetable, and five supplementary public-health directions were issued.
+  - Topics: Criminal procedure, Environmental law, Constitutional law, Public health
+  - Tags: Ratlam Municipality case, Madhya Pradesh, Due process, Hazardous industries
 
 ## Topics
 
@@ -332,13 +336,13 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 6 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 45 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 46 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 43 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 31 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 32 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Election law](https://naveenkoti.github.io/courtroom-chronicles/topics/election-law/): 1 episode
-- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 5 episodes
+- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 6 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 40 episodes
 - [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 5 episodes
@@ -360,7 +364,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
 - [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 6 episodes
 - [Public accountability](https://naveenkoti.github.io/courtroom-chronicles/topics/public-accountability/): 1 episode
-- [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 1 episode
+- [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 2 episodes
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
@@ -408,7 +412,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Divorce](https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/): 2 episodes
 - [DNA evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/dna-evidence/): 7 episodes
 - [Doctors and hospitals](https://naveenkoti.github.io/courtroom-chronicles/tags/doctors-and-hospitals/): 3 episodes
-- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 3 episodes
+- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 4 episodes
 - [Dying declaration](https://naveenkoti.github.io/courtroom-chronicles/tags/dying-declaration/): 2 episodes
 - [Election disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/election-disputes/): 2 episodes
 - [Electronic evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/electronic-evidence/): 3 episodes
@@ -423,7 +427,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Governor's powers](https://naveenkoti.github.io/courtroom-chronicles/tags/governors-powers/): 2 episodes
 - [Grave and sudden provocation](https://naveenkoti.github.io/courtroom-chronicles/tags/grave-and-sudden-provocation/): 2 episodes
 - [Habeas corpus](https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/): 2 episodes
-- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 4 episodes
+- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 5 episodes
 - [Hostile witnesses](https://naveenkoti.github.io/courtroom-chronicles/tags/hostile-witnesses/): 4 episodes
 - [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 4 episodes
 - [Identity disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/): 3 episodes
@@ -434,6 +438,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Kidnapping](https://naveenkoti.github.io/courtroom-chronicles/tags/kidnapping/): 2 episodes
 - [Last seen together](https://naveenkoti.github.io/courtroom-chronicles/tags/last-seen-together/): 2 episodes
 - [Letter petitions](https://naveenkoti.github.io/courtroom-chronicles/tags/letter-petitions/): 2 episodes
+- [Madhya Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/madhya-pradesh/): 2 episodes
 - [Maharashtra](https://naveenkoti.github.io/courtroom-chronicles/tags/maharashtra/): 6 episodes
 - [Mental illness and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/mental-illness-and-the-law/): 2 episodes
 - [Mob violence](https://naveenkoti.github.io/courtroom-chronicles/tags/mob-violence/): 2 episodes

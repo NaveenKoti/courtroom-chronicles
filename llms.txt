@@ -89,7 +89,7 @@ Season 1 of Courtroom Chronicles: 63 Indian court cases retold as stories, with 
 - [EP062: The Rain on the Footpath and the Right to Livelihood — Olga Tellis case](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep062-the-rain-on-the-footpath-and-the-right-to-livelihood/): When monsoon bulldozers tore down roadside shelters in Bombay, the Supreme Court held that stripping away a person's livelihood deprives them of life itself.
 - [EP063: The Eleven Commandments of the Lock-Up and Custodial Accountability — D.K. Basu case](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep063-the-eleven-commandments-of-the-lock-up-and-custodial/): Prompted by a lawyer's letter about unexplained deaths in police lock-ups, the Supreme Court issued eleven mandatory arrest rules backed by contempt.
 
-## Season 2 (11 episodes so far)
+## Season 2 (12 episodes so far)
 
 Season 2 of Courtroom Chronicles: two new Indian court cases a week, from constitutional landmarks to criminal trials and the odd case that is stranger than fiction, each with plain-English case notes.
 
@@ -105,6 +105,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [EP072: No One Above the Ballot: When Parliament Tried to Put a Prime Minister's Election Beyond the Courts — Indira Gandhi election case](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep072-no-one-above-the-ballot-when-parliament-tried-to-put-a/): When Parliament passed a constitutional amendment declaring a sitting Prime Minister's election valid, could it wipe out a High Court's unseating order and…
 - [EP073: Empty Oxygen Cylinder: When Hospital Equipment Failed and Doctors Faced Criminal Charges](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep073-empty-oxygen-cylinder-when-hospital-equipment-failed-and/): When a dying patient gasped for air beside an empty hospital oxygen cylinder, could the attending doctors be prosecuted criminally for causing death by…
 - [EP074: The Telltale Typewriter: When Three Courts Convicted on an Inadmissible Expert Report](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep074-the-telltale-typewriter-when-three-courts-convicted-on/): Three courts convicted two men over a distillery tender, a backdated letter, and a typewriter bought forty days later—until the Supreme Court examined what…
+- [EP075: No Budget for Toilets: When Citizens Dragged Their Own Municipality Into Criminal Court — Ratlam Municipality case](https://naveenkoti.github.io/courtroom-chronicles/episodes/ep075-no-budget-for-toilets-when-citizens-dragged-their-own/): After eight years of open sewage and chemical waste, residents dragged their own town council into a criminal court—and the council's main defence was that it…
 
 ## Topics
 
@@ -113,13 +114,13 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Article 21 jurisprudence](https://naveenkoti.github.io/courtroom-chronicles/topics/article-21-jurisprudence/): 1 episode
 - [Commercial law](https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/): 6 episodes
 - [Company law](https://naveenkoti.github.io/courtroom-chronicles/topics/company-law/): 1 episode
-- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 45 episodes
+- [Constitutional law](https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/): 46 episodes
 - [Corporate governance](https://naveenkoti.github.io/courtroom-chronicles/topics/corporate-governance/): 1 episode
 - [Criminal law](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/): 43 episodes
-- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 31 episodes
+- [Criminal procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/): 32 episodes
 - [Custodial torture](https://naveenkoti.github.io/courtroom-chronicles/topics/custodial-torture/): 1 episode
 - [Election law](https://naveenkoti.github.io/courtroom-chronicles/topics/election-law/): 1 episode
-- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 5 episodes
+- [Environmental law](https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/): 6 episodes
 - [Evidence](https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/): 40 episodes
 - [Executive power](https://naveenkoti.github.io/courtroom-chronicles/topics/executive-power/): 2 episodes
 - [Family law](https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/): 5 episodes
@@ -141,7 +142,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Procedure](https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/): 2 episodes
 - [Property law](https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/): 6 episodes
 - [Public accountability](https://naveenkoti.github.io/courtroom-chronicles/topics/public-accountability/): 1 episode
-- [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 1 episode
+- [Public health](https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/): 2 episodes
 - [Public interest litigation](https://naveenkoti.github.io/courtroom-chronicles/topics/public-interest-litigation/): 2 episodes
 - [Public law remedies](https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/): 1 episode
 - [Securities regulation](https://naveenkoti.github.io/courtroom-chronicles/topics/securities-regulation/): 1 episode
@@ -189,7 +190,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Divorce](https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/): 2 episodes
 - [DNA evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/dna-evidence/): 7 episodes
 - [Doctors and hospitals](https://naveenkoti.github.io/courtroom-chronicles/tags/doctors-and-hospitals/): 3 episodes
-- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 3 episodes
+- [Due process](https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/): 4 episodes
 - [Dying declaration](https://naveenkoti.github.io/courtroom-chronicles/tags/dying-declaration/): 2 episodes
 - [Election disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/election-disputes/): 2 episodes
 - [Electronic evidence](https://naveenkoti.github.io/courtroom-chronicles/tags/electronic-evidence/): 3 episodes
@@ -204,7 +205,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Governor's powers](https://naveenkoti.github.io/courtroom-chronicles/tags/governors-powers/): 2 episodes
 - [Grave and sudden provocation](https://naveenkoti.github.io/courtroom-chronicles/tags/grave-and-sudden-provocation/): 2 episodes
 - [Habeas corpus](https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/): 2 episodes
-- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 4 episodes
+- [Hazardous industries](https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/): 5 episodes
 - [Hostile witnesses](https://naveenkoti.github.io/courtroom-chronicles/tags/hostile-witnesses/): 4 episodes
 - [Housing and land](https://naveenkoti.github.io/courtroom-chronicles/tags/housing-and-land/): 4 episodes
 - [Identity disputes](https://naveenkoti.github.io/courtroom-chronicles/tags/identity-disputes/): 3 episodes
@@ -215,6 +216,7 @@ Season 2 of Courtroom Chronicles: two new Indian court cases a week, from consti
 - [Kidnapping](https://naveenkoti.github.io/courtroom-chronicles/tags/kidnapping/): 2 episodes
 - [Last seen together](https://naveenkoti.github.io/courtroom-chronicles/tags/last-seen-together/): 2 episodes
 - [Letter petitions](https://naveenkoti.github.io/courtroom-chronicles/tags/letter-petitions/): 2 episodes
+- [Madhya Pradesh](https://naveenkoti.github.io/courtroom-chronicles/tags/madhya-pradesh/): 2 episodes
 - [Maharashtra](https://naveenkoti.github.io/courtroom-chronicles/tags/maharashtra/): 6 episodes
 - [Mental illness and the law](https://naveenkoti.github.io/courtroom-chronicles/tags/mental-illness-and-the-law/): 2 episodes
 - [Mob violence](https://naveenkoti.github.io/courtroom-chronicles/tags/mob-violence/): 2 episodes

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/glossary/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/key-rulings/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/case-files/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/glossary/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/key-rulings/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/case-files/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep001-the-courtyard-casket-and-the-meaning-of-life/</loc><lastmod>2026-10-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep002-the-poison-without-a-trace-and-the-paupers-cremation/</loc><lastmod>2026-10-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep003-the-winter-courtyard-stove-and-the-conflicting-dying/</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
@@ -80,6 +80,7 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep072-no-one-above-the-ballot-when-parliament-tried-to-put-a/</loc><lastmod>2026-12-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep073-empty-oxygen-cylinder-when-hospital-equipment-failed-and/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep074-the-telltale-typewriter-when-three-courts-convicted-on/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/episodes/ep075-no-budget-for-toilets-when-citizens-dragged-their-own/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/ipc-section-302/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-27/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-3/</loc><lastmod>2026-10-13</lastmod><priority>0.6</priority></url>
@@ -111,7 +112,7 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-313/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/iea-section-123/</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-19-1-a/</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-133/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-133/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-32/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/constitution-article-14/</loc><lastmod>2026-11-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/laws/crpc-section-41/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
@@ -126,12 +127,12 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-law/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/sentencing/</loc><lastmod>2026-12-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/evidence/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/criminal-procedure/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/family-law/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/constitutional-law/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/property-law/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/commercial-law/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/environmental-law/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/natural-justice/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/procedure/</loc><lastmod>2026-10-18</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/forensic-science/</loc><lastmod>2026-11-01</lastmod><priority>0.6</priority></url>
@@ -158,7 +159,7 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/judicial-review/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/public-law-remedies/</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/separation-of-powers/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/public-health/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/public-accountability/</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/election-law/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/topics/medical-negligence/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
@@ -230,14 +231,14 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/oleum-gas-leak-case/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/gas-leak-disasters/</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/absolute-liability/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/hazardous-industries/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/1975-emergency/</loc><lastmod>2026-12-28</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/habeas-corpus/</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/arrest-and-detention/</loc><lastmod>2026-12-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/divorce/</loc><lastmod>2026-11-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/womens-rights/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/religion-and-the-law/</loc><lastmod>2026-11-19</lastmod><priority>0.6</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/</loc><lastmod>2026-11-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/due-process/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/international-law/</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/punjab/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/information-technology-act/</loc><lastmod>2026-11-18</lastmod><priority>0.6</priority></url>
@@ -254,6 +255,7 @@
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/governors-powers/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/bihar/</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/rajasthan/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/tags/madhya-pradesh/</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://naveenkoti.github.io/courtroom-chronicles/seasons/1/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
-  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/seasons/2/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://naveenkoti.github.io/courtroom-chronicles/seasons/2/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
 </urlset>
