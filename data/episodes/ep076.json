@@ -1,0 +1,239 @@
+{
+  "id": "ep076",
+  "title": "One Offshore Share, an $11 Billion Telecom Deal, and the Limits of Indian Tax Reach",
+  "hook": "Can India tax an $11 billion sale of a single foreign share solely because the underlying telecom business operates in India?",
+  "topics": [
+    "Commercial law",
+    "Taxation",
+    "Statutory interpretation",
+    "Corporate law"
+  ],
+  "laws": [
+    "Income-tax Act, 1961 — Section 9(1)(i) (Income deemed to accrue or arise in India)",
+    "Income-tax Act, 1961 — Section 195 (Tax deduction at source on payments to non-residents)",
+    "Income-tax Act, 1961 — Sections 201(1) and 201(1A) (Consequences of failure to deduct or pay tax)",
+    "Income-tax Act, 1961 — Section 163 (Who may be regarded as agent / representative assessee)",
+    "Finance Act, 2012 (retrospective Explanations 4 and 5 to Section 9(1)(i))",
+    "Taxation Laws (Amendment) Act, 2021 (nullifying pre-28 May 2012 indirect-transfer demands)"
+  ],
+  "facts": [
+    "In 1992, a Hong Kong telecom group entered the Indian market through a domestic joint venture. It secured a Mumbai cellular licence in 1994 and began commercial operations in 1995.",
+    "On 12 January 1998, an exempted holding company was incorporated in the Cayman Islands. Through downstream Mauritian and Indian holding entities, this structure controlled 51.96% of the Indian telecom operator (42.34% directly through Mauritian subsidiaries and 9.62% indirectly pro-rata), with an additional 15.03% held under call and subscription options via Indian partners (4.68%, 7.577%, and 2.77%) and 33% held by a domestic partner.",
+    "In November 2005, government policy raised the foreign direct investment cap in Indian telecom from 49% to 74%.",
+    "Between 2002–03 and 2010–11, the Indian operating joint venture paid Rs. 20,242 crores in direct and indirect taxes in India.",
+    "On 11 February 2007, a Dutch holding company agreed to acquire the entire issued share capital of the Cayman Islands holding company—one share—for US $11.076 billion (reflecting an enterprise value of US $18.80 billion for a 67% effective economic interest and assigned loans). A same-day due diligence report noted that the Cayman company was not originally within the target group.",
+    "On 15 March 2007, the buyer signed a settlement agreement paying US $415 million to the domestic partner to waive right-of-first-refusal, tag-along rights, and regulatory objections, with a term sheet allocating 8 of 12 board seats to the buyer and 4 to the domestic partner.",
+    "After Foreign Investment Promotion Board approval on 7 May 2007, the deal closed on 8 May 2007: the buyer wired US $10,854,229,859.05, share certificate No. 002 was cancelled, the buyer was entered on the Cayman Islands register of members, and a call-centre unit was hived off.",
+    "On 31 May 2010, the Income Tax Department passed an order treating the Dutch buyer as an assessee in default under Sections 201(1) and 201(1A) for failing to deduct tax under Section 195, and also invoked Section 163 to treat it as a representative assessee.",
+    "On 8 September 2010, the Bombay High Court dismissed the buyer's writ petition, holding that the transaction involved the transfer of rights and entitlements situated in India."
+  ],
+  "summary": [
+    "When a Dutch telecom group bought the single share of a Cayman Islands holding company from a Hong Kong telecom group in 2007 for roughly US $11.08 billion, control of a major Indian telecom operator shifted hands outside India. The Income Tax Department asserted jurisdiction over the offshore transfer, issuing an order in May 2010 for failure to deduct withholding tax under Section 195 of the Income-tax Act, 1961. After the Bombay High Court upheld the department's jurisdiction, the buyer appealed to the Supreme Court of India.",
+    "The central legal question was whether Section 9(1)(i) of the Income-tax Act, 1961 reached an indirect transfer abroad—that is, whether the tax authority could 'look through' a foreign corporate chain to tax the transfer of a Cayman Islands share simply because the underlying operating assets were situated in India. The Revenue argued that the deal really transferred a bundle of valuable Indian rights and a controlling interest, while the buyer contended that the sale was strictly a transfer of a capital asset located outside India between two non-residents.",
+    "On 20 January 2012, a unanimous three-judge bench of the Supreme Court set aside the High Court's ruling and held that the Indian revenue authorities lacked jurisdiction to tax the offshore share transfer. Emphasising the need to 'look at' the transaction holistically rather than dissect it, the Court ruled that Section 9(1)(i) is not a 'look through' provision and does not cover indirect transfers of capital assets situated in India. It further clarified that a controlling interest is not a distinct capital asset separate from the holding of shares, and that a legitimate holding structure in place since 1998 was not a sham or colourable device.",
+    "The Court ordered the refund of the buyer's interim deposit of Rs. 2,500 crores within two months with 4% per annum interest, and directed the return of its bank guarantee within four weeks. Four months later, Parliament enacted the Finance Act, 2012 to add Explanations 4 and 5 to Section 9(1)(i) retrospectively from 1962, deeming foreign shares situated in India if they derive substantial value from Indian assets. After adverse international investment arbitration awards in 2020, Parliament passed the Taxation Laws (Amendment) Act, 2021, nullifying retrospective indirect-transfer demands for deals completed before 28 May 2012 while keeping the prospective rule in place for later transactions."
+  ],
+  "timeline": [
+    {
+      "date": "1992",
+      "event": "Hong Kong telecom group first invested in the Indian telecom joint venture."
+    },
+    {
+      "date": "1994–1995",
+      "event": "The Indian venture obtained a Mumbai cellular licence (1994) and launched commercial operations (1995)."
+    },
+    {
+      "date": "12 January 1998",
+      "event": "Exempted holding company incorporated in the Cayman Islands."
+    },
+    {
+      "date": "3 November 2005",
+      "event": "Government policy raised the telecom foreign direct investment cap from 49% to 74%."
+    },
+    {
+      "date": "22 December 2006",
+      "event": "Non-binding open offer submitted to acquire the offshore telecom holding."
+    },
+    {
+      "date": "11 February 2007",
+      "event": "Share and Purchase Agreement executed for US $11.076 billion (enterprise value US $18.80 billion)."
+    },
+    {
+      "date": "15 March 2007",
+      "event": "Settlement agreement reached with domestic partner for US $415 million, resolving pre-emption and objection issues."
+    },
+    {
+      "date": "7–8 May 2007",
+      "event": "Foreign Investment Promotion Board approved the deal (7 May); closing completed with wire of US $10,854,229,859.05 (8 May)."
+    },
+    {
+      "date": "31 May 2010",
+      "event": "Income Tax Department issued order under Sections 201(1) and 201(1A) for non-deduction of tax under Section 195."
+    },
+    {
+      "date": "8 September 2010",
+      "event": "Bombay High Court dismissed the buyer's writ petition challenging tax jurisdiction."
+    },
+    {
+      "date": "20 January 2012",
+      "event": "Supreme Court allowed the appeal, set aside the High Court judgment, and ordered refund of Rs. 2,500 crores with 4% interest."
+    },
+    {
+      "date": "28 May 2012",
+      "event": "Finance Act, 2012 enacted, retrospectively amending Section 9(1)(i) from 1962 to tax indirect transfers."
+    },
+    {
+      "date": "September 2020",
+      "event": "International arbitration tribunal issued a partial award favouring the Dutch buyer under a bilateral investment treaty."
+    },
+    {
+      "date": "13 August 2021",
+      "event": "Taxation Laws (Amendment) Act, 2021 received presidential assent, nullifying indirect-transfer tax demands for pre-28 May 2012 deals."
+    }
+  ],
+  "theme": "commercial",
+  "tags": [
+    "Vodafone tax case",
+    "Bombay High Court",
+    "Mumbai",
+    "Maharashtra",
+    "Income-tax Act"
+  ],
+  "keywords": [
+    "Vodafone tax case",
+    "Vodafone International Holdings B.V. v. Union of India",
+    "One Cayman Share",
+    "Hutchison Essar",
+    "CGP Investments",
+    "Cayman Islands",
+    "Mumbai",
+    "Section 9(1)(i)",
+    "Section 195",
+    "Section 201",
+    "Section 163",
+    "Taxation Laws Amendment Act 2021"
+  ],
+  "judgment": {
+    "outcome": "Appeal allowed; Bombay High Court judgment set aside. The offshore transfer of a Cayman Islands share between two non-residents was held outside the reach of Section 9(1)(i) and Section 195 of the Income-tax Act, 1961.",
+    "points": [
+      "Section 9(1)(i) of the Income-tax Act, 1961 is not a 'look through' provision and did not cover indirect transfers of capital assets situated in India.",
+      "Courts must apply a 'look at' test to assess a genuine corporate structure holistically rather than dissecting individual steps.",
+      "A controlling interest is not an identifiable or distinct capital asset independent of the holding of shares.",
+      "Legitimate offshore holding structures established over time for commercial reasons cannot be ignored as sham or colourable devices without evidence of pre-ordained tax avoidance.",
+      "Because the underlying payment was not chargeable to tax in India, the buyer had no obligation to deduct withholding tax under Section 195.",
+      "The interim deposit of Rs. 2,500 crores was ordered refunded within two months with 4% per annum interest, and the bank guarantee returned within four weeks."
+    ]
+  },
+  "principles": [
+    {
+      "name": "Look at versus Look through",
+      "meaning": "A court examines a commercial transaction as a whole to understand its genuine legal nature, rather than disregarding corporate layers to tax underlying assets directly without statutory authority.",
+      "inThisCase": "Because the Cayman Islands holding structure had existed since 1998 for genuine business operations, the bench refused to look through it under Section 9(1)(i)."
+    },
+    {
+      "name": "Separate legal personality",
+      "meaning": "A parent company and its subsidiary are distinct legal entities; ownership of shares in a holding company does not confer direct ownership of the subsidiary's underlying assets.",
+      "inThisCase": "Transferring the share of the Cayman Islands holding company shifted shareholding control, not direct legal title to the Indian telecom operator's licences or assets."
+    },
+    {
+      "name": "Strict construction of taxing statutes",
+      "meaning": "Tax liability cannot be extended by implication or judicial rewriting; the charging provision must clearly bring the transaction within its scope.",
+      "inThisCase": "The Supreme Court held that Section 9(1)(i) taxed transfers of capital assets situate in India, and could not be stretched to cover foreign shares without an explicit legislative amendment."
+    },
+    {
+      "name": "Tax certainty and rule of law",
+      "meaning": "Predictable, stable fiscal rules allow domestic and foreign investors to plan long-term commercial transactions without sudden, unforeseen tax exposure.",
+      "inThisCase": "The bench underscored that certainty and stability form the foundation of a sound fiscal system."
+    }
+  ],
+  "notableStatements": [
+    {
+      "text": "Certainty is integral to rule of law. Certainty and stability form the basic foundation of any fiscal system.",
+      "by": "Supreme Court of India",
+      "context": "Lead opinion emphasising why predictable statutory boundaries matter for cross-border investment and tax administration."
+    },
+    {
+      "text": "For the foregoing reasons, we hold that Section 9(1)(i) is not a \"look through\" provision.",
+      "by": "Supreme Court of India",
+      "context": "Core statutory holding rejecting the Revenue's argument that indirect offshore transfers fell within Section 9(1)(i) as enacted."
+    },
+    {
+      "text": "A controlling interest is, therefore, not an identifiable or distinct capital asset independent of the holding of shares.",
+      "by": "Supreme Court of India",
+      "context": "Rejecting the contention that transfer of management control constituted a separately taxable Indian asset."
+    }
+  ],
+  "takeaways": [
+    "Under the pre-2012 text of Section 9(1)(i), transferring a foreign holding company's share between two non-residents did not trigger Indian capital gains tax or Section 195 withholding obligations.",
+    "Tax authorities cannot treat a genuine, longstanding holding structure as a sham simply because a buyer acquires control over an Indian subsidiary.",
+    "Following the 2012 and 2021 amendments, indirect transfers completed before 28 May 2012 are closed out under the statutory amnesty conditions, while deals on or after that date are taxable if Indian assets exceed Rs. 10 crore and represent at least 50% of the foreign entity's total assets.",
+    "Predictability in tax statutes is central to cross-border investor confidence and reduces protracted international treaty arbitration."
+  ],
+  "lawMapping": [
+    {
+      "old": "Income-tax Act, 1961 — Section 9(1)(i)",
+      "change": "Unchanged."
+    },
+    {
+      "old": "Income-tax Act, 1961 — Section 195",
+      "change": "Unchanged."
+    }
+  ],
+  "lawNote": "The Income-tax Act, 1961 was not replaced by the 2023 criminal law reforms. However, Parliament directly responded to this January 2012 ruling through the Finance Act, 2012 (28 May 2012), which inserted Explanations 4 and 5 to Section 9(1)(i) retrospectively from 1962 to deem foreign shares situated in India if they derive substantial value from Indian assets. After adverse international investment treaty arbitration awards in 2020, Parliament enacted the Taxation Laws (Amendment) Act, 2021 (assent on 13 August 2021), nullifying retrospective indirect-transfer demands for deals completed before 28 May 2012—subject to withdrawing pending litigation and waiving interest or damages, with principal refunded without interest. For deals on or after 28 May 2012, the prospective indirect-transfer rule remains in force under Explanation 6: tax applies where Indian assets exceed Rs. 10 crore and represent at least 50% of all assets owned by the foreign company or entity.",
+  "sources": [
+    {
+      "label": "Supreme Court of India — Judgment dated 20 January 2012 (Indian Kanoon)",
+      "url": "https://indiankanoon.org/doc/115852355/"
+    },
+    {
+      "label": "Income-tax Act, 1961 — Section 9 (Indian Kanoon)",
+      "url": "https://indiankanoon.org/doc/1369261/"
+    },
+    {
+      "label": "Income-tax Act, 1961 — Section 195 (Indian Kanoon)",
+      "url": "https://indiankanoon.org/doc/1329583/"
+    },
+    {
+      "label": "Taxation Laws (Amendment) Act, 2021 Analysis (CBCL, NLIU Bhopal)",
+      "url": "https://cbcl.nliu.ac.in/taxation/taxation-laws-amendment-act-2021-in-reference-to-cairn-and-vodafone-dispute/"
+    }
+  ],
+  "social": {
+    "hook": "One Cayman Islands share changed hands abroad for eleven billion dollars, and India wanted tax.",
+    "script": "One Cayman Islands share changed hands abroad for eleven billion dollars, and India wanted tax. In 2007, a Dutch telecom group bought a single offshore share from a Hong Kong group, shifting control of a major Indian mobile network. The tax department demanded withholding tax under Section 195, arguing the real assets sat in India. The Bombay High Court agreed with the government. In 2012, the Supreme Court reversed, ruling Section 9(1)(i) is not a look-through provision and ordering a 2,500 crore rupee deposit refunded with interest. Parliament responded with a retrospective law, later rolled back in 2021 for older deals. You be the judge. Full case notes are on the Courtroom Chronicles website.",
+    "caption": "In 2007, a single offshore share changed hands for about $11 billion, shifting control of an Indian telecom giant. Could India tax a deal signed outside its borders? Here is how the Supreme Court drew the line—and how Parliament responded.",
+    "hashtags": [
+      "#CourtroomChronicles",
+      "#IndianLaw",
+      "#TaxLaw",
+      "#SupremeCourtOfIndia",
+      "#CrossBorderTax",
+      "#CorporateLaw",
+      "#LegalHistory"
+    ],
+    "shortTitle": "One Cayman Share & India's $11B Tax Battle",
+    "carousel": [
+      {
+        "heading": "One Share, Eleven Billion",
+        "text": "In 2007, a single Cayman Islands share shifted control of a major Indian telecom network between two foreign companies."
+      },
+      {
+        "heading": "What Happened",
+        "text": "India's tax department ordered withholding tax on the offshore buyer in 2010, and the Bombay High Court upheld tax jurisdiction."
+      },
+      {
+        "heading": "The Legal Question",
+        "text": "Could Section 9(1)(i) look through a foreign holding chain to tax an offshore share transfer based on Indian assets?"
+      },
+      {
+        "heading": "The Ruling",
+        "text": "In January 2012, the Supreme Court said no, holding Section 9(1)(i) is not a look-through provision and ordering a deposit refunded."
+      },
+      {
+        "heading": "Why It Matters",
+        "text": "Parliament passed a retrospective tax law in 2012 and rolled it back for older deals in 2021, keeping prospective rules for newer transactions."
+      }
+    ]
+  },
+  "disclaimer": "This episode and its case notes were prepared with the help of AI from public court records and legal sources. They are for education only and are not legal advice. Statute and source links point to official or primary sources, but please check every section and holding against the original judgment or bare act before relying on it."
+}
